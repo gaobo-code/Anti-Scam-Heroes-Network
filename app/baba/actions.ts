@@ -1,11 +1,14 @@
 "use server";
 
 import { and, eq, isNull, lte, or, sql } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { verifyPassword } from "@/lib/admin-password.mjs";
 import { administrators } from "@/lib/admin-schema.mts";
-import { endAdminSession, startAdminSession } from "@/lib/admin-session";
+import { endAdminSession, requireAdmin, startAdminSession } from "@/lib/admin-session";
 import { getDatabase } from "@/lib/db";
+import { memorialHistory } from "@/lib/memorial-schema.mts";
+import { saveMemorialOffering } from "@/lib/save-memorial-offering";
 
 type LoginState = { error: string } | null;
 
@@ -64,4 +67,34 @@ export async function login(_previous: LoginState, formData: FormData): Promise<
 export async function logout() {
   await endAdminSession();
   redirect("/baba/login");
+}
+
+export async function approveMemorialOffering(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id < 1 || id > 2147483647) return;
+
+  await getDatabase().execute(sql`
+    WITH accepted AS (
+      UPDATE ${memorialHistory}
+      SET approved = TRUE
+      WHERE id = ${id} AND approved IS NULL
+      RETURNING date_time
+    )
+    UPDATE ${memorialHistory}
+    SET approved = FALSE
+    FROM accepted
+    WHERE approved IS NULL AND ${memorialHistory.dateTime} < accepted.date_time
+  `);
+
+  revalidatePath("/baba");
+  revalidatePath("/heroes/huijian/memorial/history");
+}
+
+export async function addApprovedMemorialOffering(formData: FormData) {
+  await requireAdmin();
+  const error = await saveMemorialOffering(formData.get("flower"), formData.get("tribute"), true);
+  if (error) return error;
+
+  revalidatePath("/heroes/huijian/memorial/history");
 }

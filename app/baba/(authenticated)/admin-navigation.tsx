@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
-export default function AdminNavigation() {
+export default function AdminNavigation({ children }: { children: ReactNode }) {
   const drawer = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const closeMenu = () => drawer.current?.close();
@@ -20,7 +20,7 @@ export default function AdminNavigation() {
 
   const workbench = (
     <Link className="admin-nav-current" href="/baba" aria-current="page" onClick={closeMenu}>
-      <span className="admin-nav-icon" aria-hidden="true" />工作台
+      <span className="admin-nav-icon" aria-hidden="true" />祭奠记录审核
     </Link>
   );
 
@@ -54,6 +54,7 @@ export default function AdminNavigation() {
           <button type="button" className="admin-menu-close" onClick={closeMenu}>关闭</button>
         </header>
         <nav aria-label="后台导航">{workbench}</nav>
+        {children}
       </dialog>
     </>
   );

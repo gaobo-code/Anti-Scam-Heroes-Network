@@ -14,21 +14,24 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
 
 async function DashboardShell({ children }: Readonly<{ children: ReactNode }>) {
   const admin = await requireAdmin();
+  const account = (
+    <div className="admin-account">
+      <span className="admin-avatar" aria-hidden="true">{admin.username.slice(0, 1).toUpperCase()}</span>
+      <span>{admin.username}</span>
+      <form action={logout}><button type="submit">退出登录</button></form>
+    </div>
+  );
 
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <p className="admin-brand"><span className="admin-mark" aria-hidden="true" />网站管理后台</p>
-        <AdminNavigation />
+        <AdminNavigation>{account}</AdminNavigation>
         <Link className="admin-back" href="/"><span aria-hidden="true">←</span> 返回网站</Link>
       </aside>
       <header className="admin-topbar">
-        <h1>工作台</h1>
-        <div className="admin-account">
-          <span className="admin-avatar" aria-hidden="true">{admin.username.slice(0, 1).toUpperCase()}</span>
-          <span>{admin.username}</span>
-          <form action={logout}><button type="submit">退出登录</button></form>
-        </div>
+        <h1>祭奠记录审核</h1>
+        {account}
       </header>
       <main className="admin-content">{children}</main>
     </div>

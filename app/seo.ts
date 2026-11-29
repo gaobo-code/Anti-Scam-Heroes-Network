@@ -31,7 +31,7 @@ export const seoPages = {
   },
   "/heroes/huijian/memorial/history": {
     title: "徽剑（吴恺）祭奠历史",
-    description: "查看徽剑（吴恺）祭奠历史中的示例献花记录与悼词，或前往线上祭奠园献花寄语。",
+    description: "查看徽剑（吴恺）祭奠历史中的献花记录与悼词，或前往线上祭奠园献花寄语。",
     image: memorialImage,
   },
   "/criminals/liu-ren": {

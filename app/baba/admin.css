@@ -267,7 +267,8 @@
 
 .admin-shell {
   display: grid;
-  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
   grid-template-columns: 244px minmax(0, 1fr);
   grid-template-rows: auto 1fr;
 }
@@ -428,7 +429,279 @@
   background: #f5f2ff;
 }
 
+.admin-memorial {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 0 clamp(16px, 3vw, 28px);
+}
+
+.admin-review-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.admin-review-scroll:focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: -2px;
+}
+
+.admin-memorial h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.admin-review-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.admin-review-table :is(th, td) {
+  padding: 12px clamp(6px, 1.4vw, 16px);
+  text-align: center;
+  border-bottom: 1px solid var(--admin-border);
+  overflow-wrap: anywhere;
+}
+
+.admin-review-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f5f5fb;
+  color: var(--admin-muted);
+  white-space: nowrap;
+}
+
+.admin-review-table th:first-child { width: 8rem; }
+.admin-review-table th.admin-review-flower { width: 5rem; }
+.admin-review-table .admin-review-flower { padding-inline: 6px; }
+.admin-review-table .admin-review-tribute { text-align: left; }
+.admin-review-table th:last-child { width: 1%; }
+
+@media (min-width: 721px) {
+  .admin-review-table th:first-child { width: 9.5rem; }
+  .admin-review-table th.admin-review-flower { width: 5.5rem; }
+}
+
+.admin-review-table .admin-review-empty {
+  padding-block: 32px;
+  text-align: center;
+  color: var(--admin-muted);
+}
+
+.admin-memorial-heading,
+.admin-add-dialog header,
+.admin-add-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-memorial-heading {
+  flex-wrap: nowrap;
+  margin-bottom: clamp(12px, 2vh, 16px);
+}
+
+.admin-memorial-heading > h2,
+.admin-memorial-add > button {
+  white-space: nowrap;
+}
+
+.admin-memorial-heading h2 { margin: 0; }
+
+.admin-add-dialog {
+  --dialog-gutter: 28px;
+  --dialog-field-gap: 20px;
+  position: fixed;
+  inset: 0;
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--admin-border);
+  border-radius: 18px;
+  background: white;
+  color: var(--admin-ink);
+  box-shadow: 0 24px 80px #171b3240;
+}
+
+.admin-add-dialog::backdrop {
+  background: #15172d80;
+  backdrop-filter: blur(3px);
+}
+
+.admin-add-dialog header {
+  padding: 14px var(--dialog-gutter);
+  border-bottom: 1px solid var(--admin-border);
+  background: linear-gradient(115deg, #f2f0ff, #fff);
+}
+
+.admin-add-dialog form,
+.admin-add-dialog label {
+  display: grid;
+}
+
+.admin-add-dialog form {
+  gap: var(--dialog-field-gap);
+  padding-top: var(--dialog-field-gap);
+}
+
+.admin-add-dialog form > :is(label, [role="alert"]) {
+  margin: 0 var(--dialog-gutter);
+}
+
+.admin-add-dialog label {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-add-label small {
+  font-weight: 400;
+  color: var(--admin-muted);
+}
+
+.admin-add-dialog :is(select, textarea) {
+  width: 100%;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 11px 12px;
+  background: #fafaff;
+  color: var(--admin-ink);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.admin-add-dialog textarea { resize: vertical; }
+.admin-add-dialog [role="alert"] { color: #a52b36; }
+.admin-add-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 14px var(--dialog-gutter);
+  border-top: 1px solid #eaeaf2;
+  background: #fafafe;
+}
+
+.admin-memorial-add button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--admin-border);
+  border-radius: 9px;
+  background: white;
+  color: var(--admin-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-memorial-add .admin-add-primary {
+  background: var(--admin-accent);
+  border-color: var(--admin-accent);
+  color: white;
+}
+
+.admin-memorial-add .admin-add-close {
+  width: 40px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--admin-muted);
+  font-size: 24px;
+}
+
+.admin-memorial-add button:disabled { opacity: .55; cursor: default; }
+.admin-memorial-add :is(button, select, textarea):focus-visible { outline: 2px solid var(--admin-accent); outline-offset: 2px; }
+
+.admin-review-table button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: #f1efff;
+  color: var(--admin-accent);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.admin-memorial-add button:hover:not(:disabled),
+.admin-review-table button:hover {
+  border-color: currentColor;
+}
+
+.admin-add-dialog .admin-add-actions button {
+  min-width: 80px;
+  min-height: 44px;
+  padding-inline: 20px;
+  border: 0;
+  border-radius: 11px;
+  background: #ededf5;
+  color: #47495d;
+  font-size: 15px;
+}
+
+.admin-add-dialog .admin-add-actions .admin-add-primary {
+  min-width: 120px;
+  background: linear-gradient(115deg, #634add, #4836bc);
+  box-shadow: 0 2px 5px #4432a52b;
+  color: #fff;
+}
+
+.admin-add-actions button:hover:not(:disabled) { filter: brightness(.95); }
+.admin-add-actions button:active:not(:disabled) { transform: translateY(1px); }
+
+.admin-add-dialog .admin-add-actions .admin-add-primary:disabled {
+  background: #e3e1f0;
+  color: #625c78;
+  box-shadow: none;
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .admin-memorial {
+    padding-inline: 0;
+  }
+
+  .admin-memorial-heading {
+    gap: 8px;
+  }
+
+  .admin-memorial-heading > h2 {
+    font-size: 17px;
+  }
+
+  .admin-memorial-add > button {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+
+  .admin-add-dialog {
+    --dialog-gutter: 18px;
+    --dialog-field-gap: 16px;
+  }
+
+  .admin-add-actions {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 10px;
+  }
+
+  .admin-add-dialog .admin-add-actions button {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+}
+
 .admin-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   min-width: 0;
   margin: clamp(14px, 3vw, 36px);
   padding: clamp(16px, 3vw, 32px);
@@ -436,6 +709,11 @@
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 2px 5px #22254306;
+}
+
+.admin-content:has(> .admin-memorial) {
+  margin-block: clamp(10px, 2vh, 20px);
+  padding-block: clamp(14px, 2.5vh, 24px);
 }
 
 @media (max-width: 720px), (max-height: 500px) and (pointer: coarse) {
@@ -481,9 +759,26 @@
 }
 
 @media (max-width: 720px) {
+  .admin-content:has(> .admin-memorial) {
+    margin-inline: 0;
+    padding-inline: 0;
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .admin-memorial { padding-inline: 0; }
+  .admin-memorial-heading { margin-inline: 12px; }
+
+  .admin-review-table .admin-review-flower { display: none; }
+  .admin-review-table :is(th, td) { padding-inline: 4px; }
+  .admin-review-table :is(th, td):nth-child(4) { padding-inline-end: 12px; }
+  .admin-review-table th:first-child { width: 4rem; }
+  .admin-review-table button { min-width: 44px; padding-inline: 6px; }
+  .admin-review-table td.admin-review-tribute { line-height: 1.65; }
+
   .admin-shell {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto 1fr;
   }
 
   .admin-sidebar {
@@ -514,7 +809,28 @@
   }
 
   .admin-topbar {
-    min-height: 62px;
+    display: none;
+  }
+
+  .admin-menu-drawer[open] {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .admin-menu-drawer .admin-account {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--admin-border);
+    overflow-wrap: anywhere;
+  }
+
+  .admin-menu-drawer .admin-account form {
+    margin-left: auto;
+  }
+
+  .admin-menu-drawer .admin-account button {
+    min-height: 44px;
   }
 }
 

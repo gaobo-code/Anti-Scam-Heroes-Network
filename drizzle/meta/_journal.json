@@ -15,6 +15,27 @@
       "when": 1795842843330,
       "tag": "0001_admin_login_lockout",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795931033629,
+      "tag": "0002_memorial_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795935102431,
+      "tag": "0003_memorial_history_approval",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795962887147,
+      "tag": "0004_memorial_review_states",
+      "breakpoints": true
     }
   ]
 }

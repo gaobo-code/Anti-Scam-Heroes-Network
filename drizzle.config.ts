@@ -4,7 +4,7 @@ const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
 
 export default defineConfig({
   dialect: "postgresql",
-  schema: "./lib/admin-schema.mts",
+  schema: ["./lib/admin-schema.mts", "./lib/memorial-schema.mts"],
   out: "./drizzle",
   ...(url ? { dbCredentials: { url } } : {}),
 });

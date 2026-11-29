@@ -1,0 +1,2 @@
+ALTER TABLE "memorial_history" ADD COLUMN "approved" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+CREATE INDEX "memorial_history_approved_order_idx" ON "memorial_history" USING btree ("date_time" DESC NULLS LAST,"id" DESC NULLS LAST) WHERE "memorial_history"."approved";

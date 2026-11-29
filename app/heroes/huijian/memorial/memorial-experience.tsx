@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { startMemorialMusic } from "./memorial-music";
 import { flowers, type FlowerId } from "./flowers";
 import { offerFlower, type FlowerBed } from "./flower-bed";
+import { recordMemorialOffering } from "./actions";
 
 const Memorial3D = dynamic(() => import("./memorial-3d"), { ssr: false, loading: () => <div className="webgl-fallback">正在构建三维纪念园…</div> });
 
@@ -34,6 +35,8 @@ function MemorialVisit() {
   const [ritual, setRitual] = useState<RitualState>("idle");
   const [musicOn, setMusicOn] = useState(true);
   const [tribute, setTribute] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const [ceremonyTribute, setCeremonyTribute] = useState("");
   const [visibleTribute, setVisibleTribute] = useState("");
   const ritualTimers = useRef<number[]>([]);
@@ -88,9 +91,34 @@ function MemorialVisit() {
     }
   }
 
-  function beginRitual() {
-    if (ritual !== "idle" || !tribute.trim()) return;
+  async function submitOffering(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (saving || ritual !== "idle" || !tribute.trim()) return;
+
     const text = tribute.trim();
+    setSaving(true);
+    setSaveError("");
+
+    try {
+      const error = await recordMemorialOffering(selected, text);
+      if (error) {
+        setSaveError(error);
+        return;
+      }
+    } catch {
+      setSaveError("祭奠记录保存失败，请重试。");
+      return;
+    } finally {
+      setSaving(false);
+    }
+
+    const dialog = tributeDialog.current;
+    if (!dialog?.open) return;
+    dialog.close();
+    beginRitual(text);
+  }
+
+  function beginRitual(text: string) {
     const characters = Array.from(text);
     setCeremonyTribute(text);
     setVisibleTribute("");
@@ -130,16 +158,17 @@ function MemorialVisit() {
       <button className="ceremony-button" type="button" onClick={() => { const dialog = tributeDialog.current; if (!dialog) return; dialog.showModal(); dialog.focus({ preventScroll: true }); }} disabled={ritual !== "idle"}><strong>{ritual === "idle" ? "开始祭奠" : ritual === "complete" ? "祭奠完成" : "仪式进行中"}</strong></button>
     </div>
     </aside>
-    <dialog className="tribute-dialog" ref={tributeDialog} aria-labelledby="tribute-title" tabIndex={-1}>
-      <form className="tribute-editor" onSubmit={(event) => { event.preventDefault(); if (!tribute.trim()) return; tributeDialog.current?.close(); beginRitual(); }}>
-        <button className="tribute-close" type="button" onClick={() => tributeDialog.current?.close()} aria-label="关闭悼词窗口">×</button><div className="tribute-ornament" aria-hidden="true">✧</div><p className="tribute-eyebrow">一笺追思 · 寄予山河</p><h2 id="tribute-title">写下悼词</h2><p className="tribute-subtitle tribute-desktop-detail">把未尽的话，轻轻留在这里。</p>
+    <dialog className="tribute-dialog" ref={tributeDialog} aria-labelledby="tribute-title" tabIndex={-1} onCancel={(event) => { if (saving) event.preventDefault(); }}>
+      <form className="tribute-editor" onSubmit={submitOffering}>
+        <button className="tribute-close" type="button" disabled={saving} onClick={() => tributeDialog.current?.close()} aria-label="关闭悼词窗口">×</button><div className="tribute-ornament" aria-hidden="true">✧</div><p className="tribute-eyebrow">一笺追思 · 寄予山河</p><h2 id="tribute-title">写下悼词</h2><p className="tribute-subtitle tribute-desktop-detail">把未尽的话，轻轻留在这里。</p>
         <label className="tribute-input" htmlFor="memorial-tribute">
           <span className="tribute-input-heading"><span>谨以此言，致敬英雄</span><small>{tribute.length}/40</small></span>
           
-          <textarea id="memorial-tribute" aria-label="悼词（40字以内）" value={tribute} onChange={(event) => setTribute(event.target.value)} maxLength={40} required rows={3} placeholder="英名长存，山河铭记。" />
+          <textarea id="memorial-tribute" aria-label="悼词（40字以内）" value={tribute} onChange={(event) => setTribute(event.target.value)} maxLength={40} required readOnly={saving} rows={3} placeholder="英名长存，山河铭记。" />
           <small className="tribute-desktop-detail">{tribute.length}/40 · 祭奠时将展示悼词</small>
         </label>
-        <button className="tribute-done" type="submit" disabled={!tribute.trim() || ritual !== "idle"}>献花祭奠 <span aria-hidden="true">→</span></button>
+        {saveError && <p role="alert">{saveError}</p>}
+        <button className="tribute-done" type="submit" disabled={saving || !tribute.trim() || ritual !== "idle"}>{saving ? "正在保存…" : "献花祭奠"} <span aria-hidden="true">→</span></button>
       </form>
     </dialog>
   </section>;
