@@ -428,7 +428,12 @@
   color: var(--case-accent);
 }
 
-.criminals-support button:hover {
+.criminals-support button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.criminals-support button:hover:not(:disabled) {
   filter: brightness(1.12);
 }
 

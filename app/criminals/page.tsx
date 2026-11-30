@@ -1,8 +1,11 @@
 import Image from "next/image";
+import { connection } from "next/server";
+import { Suspense, type CSSProperties, type ReactNode } from "react";
+import { getCachedProposalSupportCounts } from "@/lib/sentencing-proposal-counts";
+import { defaultSupportCount, sentencingProposals } from "@/lib/sentencing-proposals";
 import { pageMetadata } from "../seo";
 import SiteFooter from "../site-footer";
 import SiteHeader from "../site-header";
-import type { CSSProperties, ReactNode } from "react";
 import LiuRenLink from "./liu-ren-link";
 import { caseReport, liuRenInvestigation } from "./sources";
 import SupportButton from "./support-button";
@@ -16,19 +19,20 @@ const rumorReport = "https://www.sina.cn/news/detail/5358597815141061.html";
 const convictedCount = verdictGroups.reduce((total, group) => total + group.people.length, 0);
 
 const cases = {
-  liu: { id: "liu-ren", label: "罪犯一", title: <LiuRenLink from="criminals" />, statuses: ["徽剑曝光对象"], initialSupport: 2864 },
-  major: { id: "major", label: "罪犯二", title: "代号“少校”", statuses: ["策划者", "未归案"], initialSupport: 2417 },
-  zhao: { id: "zhao-bing", label: "罪犯三", title: "赵冰及其他获刑人员", statuses: ["实际执行者"], initialSupport: 3296 },
-  rumor: { id: "rumor", label: "罪犯四", title: "转账截图传播者", statuses: ["栽赃者", "身份未明"], initialSupport: 1782 },
+  liu: { ...sentencingProposals.liu, label: "罪犯一", title: <LiuRenLink from="criminals" />, statuses: ["徽剑曝光对象"] },
+  major: { ...sentencingProposals.major, label: "罪犯二", title: sentencingProposals.major.name, statuses: ["策划者", "未归案"] },
+  zhao: { ...sentencingProposals.zhao, label: "罪犯三", title: sentencingProposals.zhao.name, statuses: ["实际执行者"] },
+  rumor: { ...sentencingProposals.rumor, label: "罪犯四", title: sentencingProposals.rumor.name, statuses: ["栽赃者", "身份未明"] },
 };
 
 type CaseSectionProps = (typeof cases)[keyof typeof cases] & {
+  counts: ReadonlyMap<string, number>;
   proposal: ReactNode;
   children: ReactNode;
   records?: ReactNode;
 };
 
-function CaseSection({ id, label, title, statuses, initialSupport, proposal, children, records }: CaseSectionProps) {
+function CaseSection({ id, label, title, statuses, proposal, children, records, counts }: CaseSectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="criminals-card">
       <header className="criminals-card-heading">
@@ -52,7 +56,7 @@ function CaseSection({ id, label, title, statuses, initialSupport, proposal, chi
         <div className="criminals-proposal">
           <h3>判刑主张</h3>
           <div className="criminals-proposal-text">{proposal}</div>
-          <SupportButton caseId={id} caseLabel={label} initialCount={initialSupport} />
+          <SupportButton caseId={id} caseLabel={label} initialCount={counts.get(id) ?? defaultSupportCount} />
         </div>
       </div>
     </section>
@@ -102,6 +106,31 @@ function VerdictTable() {
 
 export default function CriminalsPage() {
   return (
+    <Suspense fallback={<main className="criminals-page"><p className="criminals-container" role="status">正在加载罪犯名单…</p></main>}>
+      <CriminalsContent />
+    </Suspense>
+  );
+}
+
+async function CriminalsContent() {
+  await connection();
+  let counts: ReadonlyMap<string, number>;
+  try {
+    counts = await getCachedProposalSupportCounts();
+  } catch (error) {
+    console.error("Failed to load sentencing proposal support counts", error);
+    return (
+      <main className="criminals-page">
+        <div className="criminals-container">
+          <h1>罪犯名单暂时无法显示</h1>
+          <p role="alert">支持人数读取失败，请重新加载。</p>
+          <form action="/criminals" method="get"><button className="criminals-source" type="submit">重新加载</button></form>
+        </div>
+      </main>
+    );
+  }
+
+  return (
     <div className="criminals-page">
       <SiteHeader action={{ href: "/heroes/huijian", label: "返回徽剑生平" }} />
 
@@ -114,7 +143,7 @@ export default function CriminalsPage() {
         </section>
 
         <div className="criminals-cases">
-          <CaseSection {...cases.liu} proposal={<p>刘忍应判处死刑</p>}>
+          <CaseSection {...cases.liu} counts={counts} proposal={<p>刘忍应判处死刑</p>}>
             <div className="criminals-gallery criminals-liu-gallery">
               <a href="/criminals/liu-ren-1.webp" target="_blank" rel="noopener" aria-label="在新标签页查看刘忍第一张照片原图">
                 <Image src="/criminals/liu-ren-1.webp" alt="刘忍的资料照片，会场画面" fill sizes="(max-width: 720px) 45vw, 390px" />
@@ -128,7 +157,7 @@ export default function CriminalsPage() {
             <a className="criminals-source" href={liuRenInvestigation} target="_blank" rel="noopener">来源：界面新闻对刘忍与金贝园区的调查</a>
           </CaseSection>
 
-          <CaseSection {...cases.major} proposal={<p>“少校”应判处死刑</p>}>
+          <CaseSection {...cases.major} counts={counts} proposal={<p>“少校”应判处死刑</p>}>
             <p>据裁定书相关报道，“少校”通过境外加密平台发布悬赏，金额从 30 万元增至 100 万元，要求逼问吴恺公众号的幕后人员并删除相关文章，向接单者提供了吴恺的住址和车牌等信息。</p>
             <p>截至二审审结，其姓名、性别及所在地点均未查实。已到案人员均未与其线下见面。</p>
             <a className="criminals-source" href={followUpReport} target="_blank" rel="noopener">来源：界面新闻对庭审的跟进报道</a>
@@ -136,6 +165,7 @@ export default function CriminalsPage() {
 
           <CaseSection
             {...cases.zhao}
+            counts={counts}
             proposal={<><p>赵冰应判处死刑</p><p>其他人员应按照原刑期加倍</p></>}
             records={<VerdictTable />}
           >
@@ -153,7 +183,7 @@ export default function CriminalsPage() {
             </div>
           </CaseSection>
 
-          <CaseSection {...cases.rumor} proposal={<p>涉事者应判处八年徒刑</p>}>
+          <CaseSection {...cases.rumor} counts={counts} proposal={<p>涉事者应判处八年徒刑</p>}>
             <p>据界面新闻引述知情者说法，吴恺遇害后，有人向其支付宝账户转入 1.1 万元，并在境外平台传播收款截图，声称吴恺因敲诈勒索被警方带走。材料中的转账者及传播者身份尚未核实。</p>
             <a className="criminals-source" href={rumorReport} target="_blank" rel="noopener">来源：界面新闻发布的知情者说法</a>
           </CaseSection>

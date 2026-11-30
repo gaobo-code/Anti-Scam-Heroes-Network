@@ -252,6 +252,30 @@
   font-size: .875rem;
 }
 
+.admin-toast {
+  position: fixed;
+  z-index: 20;
+  inset-inline: 16px;
+  inset-block-start: max(20px, calc(env(safe-area-inset-top) + 12px));
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.admin-toast-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #cce7d6;
+  border-radius: 10px;
+  background: #effaf3;
+  color: #205c38;
+  box-shadow: 0 6px 20px #171b3226;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
 .admin-back {
   display: inline-flex;
   width: fit-content;
@@ -299,21 +323,22 @@
   border-radius: 10px;
 }
 
-.admin-nav-current {
+.admin-nav-link {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 43px;
   padding: 8px 12px;
   border-radius: 9px;
-  background: #eeebff;
-  color: var(--admin-accent);
+  color: var(--admin-muted);
   font-size: .875rem;
   font-weight: 700;
 }
 
-.admin-nav-current:hover {
+.admin-nav-link[aria-current="page"],
+.admin-nav-link:hover {
   background: #e6e0ff;
+  color: var(--admin-accent);
 }
 
 .admin-sidebar .admin-back {
@@ -711,9 +736,24 @@
   box-shadow: 0 2px 5px #22254306;
 }
 
-.admin-content:has(> .admin-memorial) {
+.admin-content[data-admin-page="memorial-review"] {
   margin-block: clamp(10px, 2vh, 20px);
   padding-block: clamp(14px, 2.5vh, 24px);
+}
+
+.admin-content[data-admin-page="sentencing-proposals"] {
+  overflow: auto;
+  padding-inline-start: calc(clamp(16px, 3vw, 32px) + 16px);
+}
+
+.admin-support h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.admin-support-form {
+  max-width: 420px;
 }
 
 @media (max-width: 720px), (max-height: 500px) and (pointer: coarse) {
@@ -759,7 +799,12 @@
 }
 
 @media (max-width: 720px) {
-  .admin-content:has(> .admin-memorial) {
+  .admin-content[data-admin-page="sentencing-proposals"] {
+    margin-inline: 16px;
+    padding-inline: 20px;
+  }
+
+  .admin-content[data-admin-page="memorial-review"] {
     margin-inline: 0;
     padding-inline: 0;
     border-inline: 0;

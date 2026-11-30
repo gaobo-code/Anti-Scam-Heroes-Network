@@ -1,9 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 
+const adminPages = [
+  { href: "/baba", label: "祭奠记录审核" },
+  { href: "/baba/sentencing-proposals", label: "判刑主张" },
+];
+
+export function AdminPageTitle() {
+  const pathname = usePathname();
+  return <h1>{adminPages.find(({ href }) => href === pathname)?.label ?? "网站管理后台"}</h1>;
+}
+
 export default function AdminNavigation({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const drawer = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const closeMenu = () => drawer.current?.close();
@@ -18,15 +30,15 @@ export default function AdminNavigation({ children }: { children: ReactNode }) {
     return () => mobile.removeEventListener("change", closeOnDesktop);
   }, []);
 
-  const workbench = (
-    <Link className="admin-nav-current" href="/baba" aria-current="page" onClick={closeMenu}>
-      <span className="admin-nav-icon" aria-hidden="true" />祭奠记录审核
+  const links = adminPages.map(({ href, label }) => (
+    <Link className="admin-nav-link" key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeMenu}>
+      <span className="admin-nav-icon" aria-hidden="true" />{label}
     </Link>
-  );
+  ));
 
   return (
     <>
-      <nav className="admin-desktop-nav" aria-label="后台导航">{workbench}</nav>
+      <nav className="admin-desktop-nav" aria-label="后台导航">{links}</nav>
       <button
         ref={trigger}
         type="button"
@@ -53,7 +65,7 @@ export default function AdminNavigation({ children }: { children: ReactNode }) {
           <h2 id="admin-menu-title">后台菜单</h2>
           <button type="button" className="admin-menu-close" onClick={closeMenu}>关闭</button>
         </header>
-        <nav aria-label="后台导航">{workbench}</nav>
+        <nav aria-label="后台导航">{links}</nav>
         {children}
       </dialog>
     </>

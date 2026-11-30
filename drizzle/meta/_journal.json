@@ -36,6 +36,27 @@
       "when": 1795962887147,
       "tag": "0004_memorial_review_states",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796045550872,
+      "tag": "0005_sentencing_proposal_support",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796047870807,
+      "tag": "0006_sentencing_proposal_votes",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796050630802,
+      "tag": "0007_drop_sentencing_proposal_votes",
+      "breakpoints": true
     }
   ]
 }

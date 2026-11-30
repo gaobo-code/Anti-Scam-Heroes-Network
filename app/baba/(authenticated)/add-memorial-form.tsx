@@ -3,8 +3,10 @@
 import { useRef, useState, type FormEvent } from "react";
 import { flowers } from "@/app/heroes/huijian/memorial/flowers";
 import { addApprovedMemorialOffering } from "../actions";
+import { useAdminToast } from "./admin-toast";
 
 export default function AddMemorialForm() {
+  const showToast = useAdminToast();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [tribute, setTribute] = useState("");
@@ -23,6 +25,7 @@ export default function AddMemorialForm() {
         setMessage(error);
       } else {
         dialog.current?.close();
+        showToast("祭奠记录添加成功");
       }
     } catch {
       setMessage("提交失败，请刷新页面确认记录后重试。");

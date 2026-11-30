@@ -2,7 +2,9 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { requireAdmin } from "@/lib/admin-session";
 import { logout } from "../actions";
-import AdminNavigation from "./admin-navigation";
+import AdminContent from "./admin-content";
+import AdminNavigation, { AdminPageTitle } from "./admin-navigation";
+import { AdminToastProvider } from "./admin-toast";
 
 export default function DashboardLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
@@ -30,10 +32,12 @@ async function DashboardShell({ children }: Readonly<{ children: ReactNode }>) {
         <Link className="admin-back" href="/"><span aria-hidden="true">←</span> 返回网站</Link>
       </aside>
       <header className="admin-topbar">
-        <h1>祭奠记录审核</h1>
+        <AdminPageTitle />
         {account}
       </header>
-      <main className="admin-content">{children}</main>
+      <AdminToastProvider>
+        <AdminContent>{children}</AdminContent>
+      </AdminToastProvider>
     </div>
   );
 }
