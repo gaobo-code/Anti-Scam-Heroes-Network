@@ -17,16 +17,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="zh-CN">
       <head>
+        <style id="history-refresh-layout" />
         <script dangerouslySetInnerHTML={{ __html: `
           if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
             const previousRestoration = history.scrollRestoration;
             history.scrollRestoration = "manual";
+
+            const isMobileHistory = location.pathname === "/heroes/huijian/memorial/history" &&
+              matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)").matches;
+            const refreshLayout = isMobileHistory ? document.getElementById("history-refresh-layout")?.sheet : null;
+            // Keep the first paint out of the old scroll range while the document finishes reloading.
+            refreshLayout?.insertRule(".history-page { position: fixed; inset: 0 0 auto; }");
 
             const resetScroll = () => {
               window.scrollTo({ top: 0, left: 0, behavior: "instant" });
               // The browser can still adjust the scroll position after pageshow.
               requestAnimationFrame(() => {
                 window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+                refreshLayout?.deleteRule(0);
                 history.scrollRestoration = previousRestoration;
               });
             };

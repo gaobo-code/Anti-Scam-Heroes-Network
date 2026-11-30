@@ -1,10 +1,13 @@
+import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
+import { userAgent } from "next/server";
 import { Suspense } from "react";
 import { pageMetadata } from "../../../../seo";
 import SiteFooter from "../../../../site-footer";
 import SiteHeader from "../../../../site-header";
-import HistoryRecords from "./history-records";
+import { HistoryLoading, HistoryResults } from "./history-results";
+import MobileHistoryRecords from "./mobile-history-records";
 import { getApprovedHistoryPage } from "./queries";
 import "./history.css";
 
@@ -38,7 +41,7 @@ export default function MemorialHistoryPage({ searchParams }: { searchParams: Hi
             </div>
           </section>
 
-          <Suspense fallback={<HistoryRecords records={[]} loading />}>
+          <Suspense fallback={<HistoryLoading waiting />}>
             <MemorialHistoryRecords searchParams={searchParams} />
           </Suspense>
         </div>
@@ -49,10 +52,22 @@ export default function MemorialHistoryPage({ searchParams }: { searchParams: Hi
 }
 
 async function MemorialHistoryRecords({ searchParams }: { searchParams: HistorySearchParams }) {
-  const { page } = await searchParams;
+  const [{ page }, requestHeaders] = await Promise.all([searchParams, headers()]);
   const number = typeof page === "string" && /^\d+$/.test(page) ? Number(page) : 1;
-  const history = await getApprovedHistoryPage(Number.isSafeInteger(number) && number > 0 ? number : 1);
+  const requestedPage = Number.isSafeInteger(number) && number > 0 ? number : 1;
+  const { device, isBot } = userAgent({ headers: requestHeaders });
+  const isMobile = requestHeaders.get("sec-ch-ua-mobile") === "?1" ||
+    device.type === "mobile" || device.type === "tablet";
 
-  const pageKey = [history.page, history.total, ...history.records.map(({ id }) => id)].join(":");
-  return <HistoryRecords key={pageKey} {...history} />;
+  if (isMobile && !isBot) return <MobileHistoryRecords key={requestedPage} page={requestedPage} />;
+
+  return (
+    <Suspense fallback={<HistoryLoading />}>
+      <ServerHistoryRecords page={requestedPage} />
+    </Suspense>
+  );
+}
+
+async function ServerHistoryRecords({ page }: { page: number }) {
+  return <HistoryResults history={await getApprovedHistoryPage(page)} />;
 }

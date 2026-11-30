@@ -6,6 +6,7 @@ import { startMemorialMusic } from "./memorial-music";
 import { flowers, type FlowerId } from "./flowers";
 import { offerFlower, type FlowerBed } from "./flower-bed";
 import { recordMemorialOffering } from "./actions";
+import { hasMinimumTributeLength, minimumTributeLength } from "./tribute-length";
 
 const Memorial3D = dynamic(() => import("./memorial-3d"), { ssr: false, loading: () => <div className="webgl-fallback">正在构建三维纪念园…</div> });
 
@@ -35,6 +36,7 @@ function MemorialVisit() {
   const [ritual, setRitual] = useState<RitualState>("idle");
   const [musicOn, setMusicOn] = useState(true);
   const [tribute, setTribute] = useState("");
+  const tributeIsLongEnough = hasMinimumTributeLength(tribute);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [ceremonyTribute, setCeremonyTribute] = useState("");
@@ -45,10 +47,39 @@ function MemorialVisit() {
 
   useLayoutEffect(() => {
     const dialog = tributeDialog.current;
+    const page = dialog?.closest<HTMLElement>(".memorial-page");
+    const pathname = window.location.pathname;
     const timers = ritualTimers.current;
-    return () => {
+    function clearTimers() {
       timers.forEach(window.clearTimeout);
       timers.length = 0;
+    }
+
+    function cancelRitual() {
+      clearTimers();
+      setRitual("idle");
+    }
+
+    function cancelOnLinkNavigation(event: MouseEvent) {
+      if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const target = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+      if (!target || target.hasAttribute("download") || (target.target && target.target !== "_self")) return;
+      if (target.origin !== window.location.origin || target.pathname !== pathname) cancelRitual();
+    }
+
+    function cancelOnHistoryNavigation() {
+      if (window.location.pathname !== pathname) cancelRitual();
+    }
+
+    // A Next.js link may start navigating before the current route is hidden.
+    page?.addEventListener("click", cancelOnLinkNavigation, true);
+    window.addEventListener("popstate", cancelOnHistoryNavigation);
+    window.addEventListener("pagehide", cancelRitual);
+    return () => {
+      page?.removeEventListener("click", cancelOnLinkNavigation, true);
+      window.removeEventListener("popstate", cancelOnHistoryNavigation);
+      window.removeEventListener("pagehide", cancelRitual);
+      clearTimers();
       if (dialog?.open) dialog.close();
     };
   }, []);
@@ -91,34 +122,30 @@ function MemorialVisit() {
     }
   }
 
-  async function submitOffering(event: FormEvent<HTMLFormElement>) {
+  function submitOffering(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (saving || ritual !== "idle" || !tribute.trim()) return;
-
+    const dialog = tributeDialog.current;
     const text = tribute.trim();
-    setSaving(true);
-    setSaveError("");
+    if (!dialog?.open || saving || ritual !== "idle" || !tributeIsLongEnough) return;
 
+    dialog.close();
+    setSaveError("");
+    beginRitual(selected, text);
+  }
+
+  async function saveCompletedOffering(flower: FlowerId, text: string) {
+    setSaving(true);
     try {
-      const error = await recordMemorialOffering(selected, text);
-      if (error) {
-        setSaveError(error);
-        return;
-      }
+      const error = await recordMemorialOffering(flower, text);
+      if (error) setSaveError(error);
     } catch {
       setSaveError("祭奠记录保存失败，请重试。");
-      return;
     } finally {
       setSaving(false);
     }
-
-    const dialog = tributeDialog.current;
-    if (!dialog?.open) return;
-    dialog.close();
-    beginRitual(text);
   }
 
-  function beginRitual(text: string) {
+  function beginRitual(flower: FlowerId, text: string) {
     const characters = Array.from(text);
     setCeremonyTribute(text);
     setVisibleTribute("");
@@ -138,8 +165,9 @@ function MemorialVisit() {
     schedule(() => setRitual("bow"), bowAt);
     schedule(() => setRitual("place"), bowAt + 1800);
     schedule(() => {
-      setBed((current) => offerFlower(current, selected));
+      setBed((current) => offerFlower(current, flower));
       setRitual("complete");
+      void saveCompletedOffering(flower, text);
     }, bowAt + 3100);
     schedule(() => setRitual("idle"), bowAt + 7300);
   }
@@ -152,23 +180,22 @@ function MemorialVisit() {
     {(ritual === "tribute" || ritual === "bow" || ritual === "place") && <blockquote className="ceremony-tribute" aria-label={ceremonyTribute}><p aria-hidden="true">{visibleTribute || "\u00a0"}</p></blockquote>}
     <div className="world-stage-spacer" aria-label={`徽剑三维山水纪念园，碑前已有 ${offerings.length} 束鲜花`} />
     <aside className="ritual-panel" aria-label="献花祭奠">
-    <div className="ritual-status" role="status" aria-live="polite"><span>{ritual === "complete" ? "✓" : "·"}</span>{ritualText}</div>
+    <div className="ritual-status" role="status" aria-live="polite"><span>{saveError ? "!" : ritual === "complete" ? "✓" : "·"}</span>{saveError || ritualText}</div>
     <div className="world-controls">
       <div className="world-flower-options" role="radiogroup" aria-label="选择祭奠鲜花">{flowers.map((item) => <button key={item.id} type="button" role="radio" aria-checked={selected === item.id} className={selected === item.id ? "selected" : ""} onClick={() => setSelected(item.id)} disabled={ritual !== "idle" && ritual !== "complete"}><span className={`world-flower-icon flower-${item.id}`} style={{ color: `#${item.color.toString(16).padStart(6, "0")}` }}>{item.icon}</span><span><strong>{item.name}</strong><small>{item.meaning}</small></span></button>)}</div>
-      <button className="ceremony-button" type="button" onClick={() => { const dialog = tributeDialog.current; if (!dialog) return; dialog.showModal(); dialog.focus({ preventScroll: true }); }} disabled={ritual !== "idle"}><strong>{ritual === "idle" ? "开始祭奠" : ritual === "complete" ? "祭奠完成" : "仪式进行中"}</strong></button>
+      <button className="ceremony-button" type="button" onClick={() => { const dialog = tributeDialog.current; if (!dialog) return; dialog.showModal(); dialog.focus({ preventScroll: true }); }} disabled={saving || ritual !== "idle"}><strong>{ritual === "idle" ? (saving ? "正在保存…" : "开始祭奠") : ritual === "complete" ? "祭奠完成" : "仪式进行中"}</strong></button>
     </div>
     </aside>
-    <dialog className="tribute-dialog" ref={tributeDialog} aria-labelledby="tribute-title" tabIndex={-1} onCancel={(event) => { if (saving) event.preventDefault(); }}>
+    <dialog className="tribute-dialog" ref={tributeDialog} aria-labelledby="tribute-title" tabIndex={-1}>
       <form className="tribute-editor" onSubmit={submitOffering}>
-        <button className="tribute-close" type="button" disabled={saving} onClick={() => tributeDialog.current?.close()} aria-label="关闭悼词窗口">×</button><div className="tribute-ornament" aria-hidden="true">✧</div><p className="tribute-eyebrow">一笺追思 · 寄予山河</p><h2 id="tribute-title">写下悼词</h2><p className="tribute-subtitle tribute-desktop-detail">把未尽的话，轻轻留在这里。</p>
+        <button className="tribute-close" type="button" onClick={() => tributeDialog.current?.close()} aria-label="关闭悼词窗口">×</button><div className="tribute-ornament" aria-hidden="true">✧</div><p className="tribute-eyebrow">一笺追思 · 寄予山河</p><h2 id="tribute-title">写下悼词</h2><p className="tribute-subtitle tribute-desktop-detail">把未尽的话，轻轻留在这里。</p>
         <label className="tribute-input" htmlFor="memorial-tribute">
-          <span className="tribute-input-heading"><span>谨以此言，致敬英雄</span><small>{tribute.length}/40</small></span>
+          <span className="tribute-input-heading"><span>悼词（至少 {minimumTributeLength} 字）</span><small>{tribute.length}/40</small></span>
           
-          <textarea id="memorial-tribute" aria-label="悼词（40字以内）" value={tribute} onChange={(event) => setTribute(event.target.value)} maxLength={40} required readOnly={saving} rows={3} placeholder="英名长存，山河铭记。" />
+          <textarea id="memorial-tribute" aria-label={`悼词（${minimumTributeLength}–40 字）`} value={tribute} onChange={(event) => setTribute(event.target.value)} maxLength={40} required rows={3} placeholder="英名长存，山河铭记。" />
           <small className="tribute-desktop-detail">{tribute.length}/40 · 祭奠时将展示悼词</small>
         </label>
-        {saveError && <p role="alert">{saveError}</p>}
-        <button className="tribute-done" type="submit" disabled={saving || !tribute.trim() || ritual !== "idle"}>{saving ? "正在保存…" : "献花祭奠"} <span aria-hidden="true">→</span></button>
+        <button className="tribute-done" type="submit" disabled={!tributeIsLongEnough || ritual !== "idle"}>献花祭奠 <span aria-hidden="true">→</span></button>
       </form>
     </dialog>
   </section>;

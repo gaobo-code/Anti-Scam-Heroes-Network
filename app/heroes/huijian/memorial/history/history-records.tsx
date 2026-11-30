@@ -41,14 +41,13 @@ function pageHref(page: number) {
 }
 
 export default function HistoryRecords({
-  records, page = 1, pageCount = 0, start = 0, total = 0, loading = false,
+  records, page = 1, pageCount = 0, start = 0, total = 0,
 }: {
   records: HistoryRecord[];
   page?: number;
   pageCount?: number;
   start?: number;
   total?: number;
-  loading?: boolean;
 }) {
   const isMobile = useSyncExternalStore(subscribeToMobileQuery, isMobileLayout, isMobileOnServer);
   const [older, setOlder] = useState<HistoryRecord[]>([]);
@@ -61,6 +60,7 @@ export default function HistoryRecords({
   const lastPageNumber = Math.min(pageCount, page + 2);
   const pageNumbers = Array.from({ length: lastPageNumber - firstPageNumber + 1 }, (_, index) => firstPageNumber + index);
   const visibleRecords = isMobile ? [...records, ...older] : records;
+  const showMobileTotal = start === 0 && !hasMore && !loadingMore;
   const lastId = visibleRecords.at(-1)?.id;
 
   const loadMore = useCallback(async () => {
@@ -99,29 +99,14 @@ export default function HistoryRecords({
     <section className="history-records" id="history-records" aria-label="祭奠记录">
       <div className="history-table-frame">
         <table className="history-table" aria-label="祭奠记录">
-          <colgroup>
-            <col className="history-date-column" />
-            <col className="history-flower-column" />
-            <col />
-          </colgroup>
-          <thead className="history-table-head">
+          <thead>
             <tr>
-              <th scope="col" aria-sort="descending">日期</th>
-              <th scope="col">鲜花</th>
+              <th className="history-date-column" scope="col" aria-sort="descending">日期</th>
+              <th className="history-flower-column" scope="col">鲜花</th>
               <th scope="col">悼词</th>
             </tr>
           </thead>
           <tbody>
-            {records.length === 0 && (
-              <tr>
-                <td className="history-empty-cell" colSpan={3}>
-                  <div className="history-empty" role="status">
-                    <span className="history-empty-flower" aria-hidden="true">✿</span>
-                    <p>{loading ? "正在加载祭奠记录…" : "暂无祭奠记录"}</p>
-                  </div>
-                </td>
-              </tr>
-            )}
             {visibleRecords.map((record) => {
               const date = new Date(record.dateTime);
               const flower = flowers.find(({ id }) => id === record.flower);
@@ -170,19 +155,22 @@ export default function HistoryRecords({
         )}
       </div>}
 
-      {total > 0 && <div className="history-mobile-controls">
-        <p role="status">已显示 {visibleRecords.length} 条{loadError && "，加载失败，请重试。"}</p>
-        {hasMore && (
-          <button
-            type="button"
-            ref={loadMoreRef}
-            disabled={loadingMore}
-            onClick={() => void loadMore()}
-          >
-            {loadingMore ? "正在加载…" : "加载更多"}
-          </button>
-        )}
-      </div>}
+      {(hasMore || showMobileTotal) && (
+        <div className="history-mobile-controls">
+          {loadError && <p role="status">加载失败，请重试。</p>}
+          {hasMore && (
+            <button
+              type="button"
+              ref={loadMoreRef}
+              disabled={loadingMore}
+              onClick={() => void loadMore()}
+            >
+              {loadingMore ? "正在加载…" : "加载更多"}
+            </button>
+          )}
+          {showMobileTotal && <p role="status">共 {visibleRecords.length} 条祭奠记录</p>}
+        </div>
+      )}
     </section>
   );
 }

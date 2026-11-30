@@ -32,6 +32,8 @@ export async function getApprovedHistoryPage(requestedPage: number) {
   };
 }
 
+export type ApprovedHistoryPage = Awaited<ReturnType<typeof getApprovedHistoryPage>>;
+
 export async function getOlderApprovedHistory(lastId: number) {
   const db = getDatabase();
   const cursor = alias(memorialHistory, "history_cursor");
