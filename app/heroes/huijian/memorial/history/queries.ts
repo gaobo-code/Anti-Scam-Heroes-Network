@@ -1,9 +1,11 @@
 import "server-only";
 
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { getDatabase } from "@/lib/db";
 import { memorialHistory } from "@/lib/memorial-schema.mts";
+import { historyFlowerLimit } from "../flower-bed";
+import { flowers, type FlowerId } from "../flowers";
 
 const pageSize = 10;
 const approvedOnly = sql`${memorialHistory.approved}`;
@@ -13,6 +15,19 @@ const historyFields = {
   flower: memorialHistory.flower,
   tribute: memorialHistory.tribute,
 };
+
+export async function getRecentMemorialFlowers() {
+  const records = await getDatabase()
+    .select({ flower: sql<FlowerId>`${memorialHistory.flower}` })
+    .from(memorialHistory)
+    .where(and(
+      inArray(memorialHistory.flower, flowers.map(({ id }) => id)),
+      sql`${memorialHistory.dateTime} BETWEEN CURRENT_TIMESTAMP - INTERVAL '240 hours' AND CURRENT_TIMESTAMP`,
+    ))
+    .orderBy(desc(memorialHistory.dateTime), desc(memorialHistory.id))
+    .limit(historyFlowerLimit);
+  return records.map(({ flower }) => flower);
+}
 
 export async function getApprovedHistoryPage(requestedPage: number) {
   const db = getDatabase();

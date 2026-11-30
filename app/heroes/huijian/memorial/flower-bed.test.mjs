@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { offerFlower } from "./flower-bed.ts";
+import { initializeFlowerBed, offerFlower } from "./flower-bed.ts";
 
 test("fills 24 slots, then replaces slots in order without shifting the rest", () => {
   let bed = { offerings: [], nextSlot: 0, revision: 0 };
@@ -28,4 +28,24 @@ test("continues from the saved cursor after reloading, even for the same flower"
   assert.equal(bed.nextSlot, 8);
   assert.equal(bed.revision, 1);
   assert.equal(bed.offerings.length, 24);
+});
+
+test("history fills the original slots chronologically and a live offering uses the next free slot", () => {
+  const bed = initializeFlowerBed(["lily", "chrysanthemum"]);
+  assert.deepEqual(bed.offerings, ["chrysanthemum", "lily"]);
+  assert.deepEqual(offerFlower(bed, "pink-rose").offerings, ["chrysanthemum", "lily", "pink-rose"]);
+});
+
+test("history wraps at 24 and live offerings resume at the next slot", () => {
+  const older = Array(24).fill("chrysanthemum");
+  const partial = initializeFlowerBed(["lily", ...older]);
+  assert.equal(partial.nextSlot, 1);
+  assert.deepEqual(partial.offerings, ["lily", ...older.slice(1)]);
+  assert.deepEqual(offerFlower(partial, "pink-rose").offerings, ["lily", "pink-rose", ...older.slice(2)]);
+
+  const latest = ["sunflower", ...Array(23).fill("lily")];
+  const full = initializeFlowerBed([...latest, ...older]);
+  assert.equal(full.nextSlot, 0);
+  assert.deepEqual(full.offerings, [...latest].reverse());
+  assert.deepEqual(offerFlower(full, "pink-rose").offerings, ["pink-rose", ...Array(22).fill("lily"), "sunflower"]);
 });

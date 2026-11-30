@@ -3,6 +3,7 @@
 
 import { useEffect, useRef } from "react";
 import * as ThreeVendor from "./vendor/three.module.min.js";
+import { offeringSlotCount } from "./flower-bed";
 import { flowers } from "./flowers";
 
 const THREE: any = ThreeVendor;
@@ -140,10 +141,22 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
       const flowerLayer = new THREE.Group(); scene.add(flowerLayer);
       const flowerColors:Record<string,number>=Object.fromEntries(flowers.map(flower=>[flower.id,flower.color]));
       const offeredFlowerScale=.96;
+      const flowerStemLength=.32;
+      const flowerStemTrimPerRow=.03;
+      function flowerRow(index:number) {
+        return Math.floor(index/8);
+      }
       function flowerPosition(index:number) {
-        const slot=Math.min(index,23), row=Math.floor(slot/8);
-        const column=[3,4,2,5,1,6,0,7][slot%8];
-        return new THREE.Vector3((column-3.5)*.40+(row%2?.055:0),.225,-1.90+row*.85);
+        const row=flowerRow(index);
+        const column=[3,4,2,5,1,6,0,7][index%8];
+        return new THREE.Vector3((column-3.5)*.40,.225,-1.90+row*.85);
+      }
+      function trimFlowerStem(g:any, trim:number) {
+        const length=flowerStemLength-trim;
+        const {stem, head}=g.userData;
+        stem.scale.y=length/flowerStemLength;
+        stem.position.y=length/2;
+        head.position.y=-trim;
       }
       function styleFlower(g:any,id:string) {
         const shape=flowers.find(flower=>flower.id===id)?.shape??"chrysanthemum";
@@ -165,17 +178,18 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
         center.scale.setScalar(rose?.40:chrysanthemum?.60:lily?.45:.90);
         g.userData.kind=id;
       }
-      function createFlower(id:string,index:number) {
+      function createFlower(id:string,index?:number) {
         const g=new THREE.Group();
-        const stem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,.32,6),mat(0x315c37,.9));
-        stem.position.y=.16; g.add(stem);
+        const stem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,flowerStemLength,6),mat(0x315c37,.9));
+        const head=new THREE.Group();
+        g.add(stem,head);
         const center=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),mat(id==="sunflower"?0x694317:0xd6b857,.7));
-        center.position.set(0,.39,.035); center.scale.z=.65; g.add(center);
+        center.position.set(0,.39,.035); center.scale.z=.65; head.add(center);
         const petals:any[]=[], petalGeometry=new THREE.SphereGeometry(1,12,8);
         const petalMaterial=mat(flowerColors[id]??0xffffff,.78);
         for(let p=0;p<24;p++) {
           const petal=new THREE.Mesh(petalGeometry,petalMaterial);
-          petals.push(petal); g.add(petal);
+          petals.push(petal); head.add(petal);
         }
         const leafMaterial=mat(0x426743,.95);
         [-1,1].forEach(side=>{
@@ -184,9 +198,11 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
           leaf.position.set(side*.045,side===1?.16:.11,.005); g.add(leaf);
         });
         g.userData.petals=petals; g.userData.center=center;
+        g.userData.stem=stem; g.userData.head=head;
         styleFlower(g,id);
-        g.children.forEach((part:any)=>{part.castShadow=true;part.receiveShadow=true;});
-        g.position.copy(flowerPosition(index));
+        g.traverse((part:any)=>{if(part.isMesh){part.castShadow=true;part.receiveShadow=true;}});
+        trimFlowerStem(g,index===undefined?0:flowerRow(index)*flowerStemTrimPerRow);
+        if(index!==undefined)g.position.copy(flowerPosition(index));
         g.scale.setScalar(offeredFlowerScale);
         flowerLayer.add(g); return g;
       }
@@ -294,8 +310,8 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
         const hand=new THREE.Mesh(new THREE.SphereGeometry(.095,10,8),skin); hand.position.y=-.72; arm.add(hand);
         arm.rotation.z=side*.16;
       });
-      const heldFlower=createFlower("chrysanthemum",99); flowerLayer.remove(heldFlower); heldFlower.position.set(0,-.77,-.1); heldFlower.scale.setScalar(.8); arms[1].add(heldFlower);
-      const placingFlower=createFlower("chrysanthemum",99); flowerLayer.remove(placingFlower); placingFlower.visible=false; scene.add(placingFlower);
+      const heldFlower=createFlower("chrysanthemum"); flowerLayer.remove(heldFlower); heldFlower.position.set(0,-.77,-.1); heldFlower.scale.setScalar(.8); arms[1].add(heldFlower);
+      const placingFlower=createFlower("chrysanthemum"); flowerLayer.remove(placingFlower); placingFlower.visible=false; scene.add(placingFlower);
       const flowerRelease=new THREE.Vector3();
       // Shorten the upper body above the waist without changing head or neck proportions.
       upper.children.forEach((part:any)=>{
@@ -519,10 +535,14 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
 
       function animate(now:number){ if(disposed)return; const dt=Math.min((now-last)/1000,.05); last=now; if ((mount?.clientWidth ?? 0) < 1280) { mx=0; my=0; targetX=0; targetY=0; } mx+=(targetX-mx)*.035; my+=(targetY-my)*.035; camera.position.x=mx*2.3; camera.position.y=3.7-my*.55; camera.position.z=11.5-Math.abs(mx)*.25; camera.lookAt(0,1.7,-1.4);
         lake.material.opacity=.82+Math.sin(now*.0007)*.04;
-        const current=stateRef.current; while(flowerCount<current.offerings.length){ const f=createFlower(current.offerings[flowerCount],flowerCount); f.scale.setScalar(.01); f.userData.born=now; flowerCount++; }
+        const current=stateRef.current;
+        while(flowerCount<current.offerings.length) {
+          createFlower(current.offerings[flowerCount],flowerCount);
+          flowerCount++;
+        }
         if(renderedRevision!==current.revision) {
-          if(renderedRevision>=0&&current.revision>0&&current.offerings.length===24) {
-            const slot=(current.nextSlot+23)%24;
+          if(renderedRevision>=0&&current.revision>0) {
+            const slot=(current.nextSlot+offeringSlotCount-1)%offeringSlotCount;
             const flower=flowerLayer.children[slot];
             styleFlower(flower,current.offerings[slot]);
             flower.userData.born=now;
@@ -649,6 +669,7 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
             flowerRelease.z+(destination.z-flowerRelease.z)*ease
           );
           placingFlower.scale.setScalar(.8+(offeredFlowerScale-.8)*ease);
+          trimFlowerStem(placingFlower,flowerRow(current.nextSlot)*flowerStemTrimPerRow*ease);
         }
         if(current.ritual==="complete"||current.ritual==="idle") placingFlower.visible=false;
         heldFlower.visible=!flowerReleased;

@@ -4,7 +4,7 @@ import { type FormEvent, useEffect, useLayoutEffect, useRef, useState } from "re
 import dynamic from "next/dynamic";
 import { startMemorialMusic } from "./memorial-music";
 import { flowers, type FlowerId } from "./flowers";
-import { offerFlower, type FlowerBed } from "./flower-bed";
+import { initializeFlowerBed, offerFlower } from "./flower-bed";
 import { recordMemorialOffering } from "./actions";
 import { hasMinimumTributeLength, minimumTributeLength } from "./tribute-length";
 
@@ -12,7 +12,7 @@ const Memorial3D = dynamic(() => import("./memorial-3d"), { ssr: false, loading:
 
 type RitualState = "idle" | "approach" | "tribute" | "bow" | "place" | "complete";
 
-export default function MemorialExperience() {
+export default function MemorialExperience({ initialFlowers }: { initialFlowers: FlowerId[] }) {
   const [visit, setVisit] = useState(0);
 
   useLayoutEffect(() => {
@@ -26,12 +26,12 @@ export default function MemorialExperience() {
     };
   }, []);
 
-  return <MemorialVisit key={visit} />;
+  return <MemorialVisit key={visit} initialFlowers={initialFlowers} />;
 }
 
-function MemorialVisit() {
+function MemorialVisit({ initialFlowers }: { initialFlowers: FlowerId[] }) {
   const [selected, setSelected] = useState<FlowerId>("chrysanthemum");
-  const [bed, setBed] = useState<FlowerBed>({ offerings: [], nextSlot: 0, revision: 0 });
+  const [bed, setBed] = useState(() => initializeFlowerBed(initialFlowers));
   const { offerings, nextSlot, revision } = bed;
   const [ritual, setRitual] = useState<RitualState>("idle");
   const [musicOn, setMusicOn] = useState(true);
