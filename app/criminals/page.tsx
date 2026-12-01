@@ -138,7 +138,7 @@ export default async function CriminalsPage() {
           <CaseSection {...cases.liu} counts={counts} proposal={<p>刘忍应判处死刑</p>}>
             <div className="criminals-gallery criminals-liu-gallery">
               <a href="/criminals/liu-ren-1.webp" target="_blank" rel="noopener" aria-label="在新标签页查看刘忍第一张照片原图">
-                <Image src="/criminals/liu-ren-1.webp" alt="刘忍的资料照片，会场画面" fill sizes="(max-width: 720px) 45vw, 390px" />
+                <Image src="/criminals/liu-ren-1.webp" alt="刘忍的资料照片，会场画面" loading="eager" fill sizes="(max-width: 720px) 45vw, 390px" />
               </a>
               <a href="/criminals/liu-ren-2.webp" target="_blank" rel="noopener" aria-label="在新标签页查看刘忍第二张照片原图">
                 <Image src="/criminals/liu-ren-2.webp" alt="刘忍的第二张资料照片" fill sizes="(max-width: 720px) 45vw, 390px" />
