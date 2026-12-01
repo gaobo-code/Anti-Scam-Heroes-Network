@@ -35,7 +35,11 @@ async function ReturnNavigation({
 export default function LiuRenPage({ searchParams }: LiuRenPageProps) {
   return (
     <div className="criminals-page">
-      <Suspense>
+      <Suspense fallback={
+        <div inert>
+          <SiteHeader action={backToList} />
+        </div>
+      }>
         <ReturnNavigation Navigation={SiteHeader} searchParams={searchParams} />
       </Suspense>
 

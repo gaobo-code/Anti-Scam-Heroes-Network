@@ -15,7 +15,7 @@ export const viewport: Viewport = { themeColor: "#171c20" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" data-scroll-behavior="smooth">
       <head>
         <style id="history-refresh-layout" />
         <script dangerouslySetInnerHTML={{ __html: `
