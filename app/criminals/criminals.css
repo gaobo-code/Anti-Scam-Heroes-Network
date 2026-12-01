@@ -13,6 +13,41 @@
   line-height: 1.75;
 }
 
+.criminals-loading {
+  display: grid;
+  place-items: center;
+}
+
+.criminals-loading-icon {
+  display: grid;
+  width: 72px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--case-accent) 18%, transparent);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #30262e, var(--case-panel));
+  box-shadow: 0 12px 32px #08080d80, 0 0 28px #ffbe9f14;
+}
+
+.criminals-loading-icon::before {
+  width: 34px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(#ffbe9f26 16%, #ffbe9f66 54%, var(--case-accent) 94%, #fff0e5);
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .criminals-loading-icon::before {
+    animation: criminals-loading-spin 0.9s linear infinite;
+  }
+}
+
+@keyframes criminals-loading-spin {
+  to { transform: rotate(1turn); }
+}
+
 .criminals-page .site-header-action {
   --header-accent: var(--case-accent);
   --header-action-border: color-mix(in srgb, var(--case-accent) 32%, transparent);

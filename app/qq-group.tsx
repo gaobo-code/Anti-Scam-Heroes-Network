@@ -2,7 +2,7 @@ import Image from "next/image";
 import "./qq-group.css";
 
 const groupName = "反诈英雄网";
-const groupNumber = "123456789";
+const groupNumber = "1124140415";
 
 export default function QqGroup({ placement }: { placement: "header" | "content" }) {
   const icon = <Image src="/tencent-qq.png" alt="QQ 群" width={30} height={30} loading="eager" unoptimized />;

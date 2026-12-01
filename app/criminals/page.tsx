@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { connection } from "next/server";
-import { Suspense, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { getCachedProposalSupportCounts } from "@/lib/sentencing-proposal-counts";
 import { defaultSupportCount, sentencingProposals } from "@/lib/sentencing-proposals";
 import { pageMetadata } from "../seo";
@@ -104,15 +104,7 @@ function VerdictTable() {
   );
 }
 
-export default function CriminalsPage() {
-  return (
-    <Suspense fallback={<main className="criminals-page"><p className="criminals-container" role="status">正在加载罪犯名单…</p></main>}>
-      <CriminalsContent />
-    </Suspense>
-  );
-}
-
-async function CriminalsContent() {
+export default async function CriminalsPage() {
   await connection();
   let counts: ReadonlyMap<string, number>;
   try {
