@@ -16,7 +16,7 @@ export const seoPages = {
   },
   "/heroes/huijian": {
     title: "徽剑反诈经历",
-    description: "记录徽剑（吴恺）生前的反诈经历。他持续搜集并公开缅北、柬埔寨等地电诈园区的线索，实名举报刘忍团伙，并拒绝高价删帖的要求，在2024年11月，被犯罪分子杀害。",
+    description: "记录吴恺生前的反诈经历。他持续搜集并公开缅北、柬埔寨等地电诈园区的线索，实名举报刘忍团伙，并拒绝高价删帖的要求，在2024年11月，被犯罪分子杀害。",
     image: { url: "/wukai.webp", alt: "徽剑（吴恺）生前照片" }
   },
   "/criminals": {
@@ -26,12 +26,12 @@ export const seoPages = {
   },
   "/heroes/huijian/memorial": {
     title: "徽剑祭奠园",
-    description: "在徽剑（吴恺）的线上祭奠园献上一束花，写下悼词，纪念这位为揭露电信诈骗而站出来的民间反诈人士。",
+    description: "在吴恺的线上祭奠园献上一束花，写下悼词，纪念这位为揭露电信诈骗而站出来的民间反诈人士。",
     image: memorialImage,
   },
   "/heroes/huijian/memorial/history": {
     title: "徽剑祭奠历史",
-    description: "查看徽剑（吴恺）的线上祭奠园的祭奠历史，包括献花记录与悼词。",
+    description: "查看吴恺的线上祭奠园的祭奠历史，包括献花记录与悼词。",
     image: memorialImage,
   },
   "/criminals/liu-ren": {
