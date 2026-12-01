@@ -4,46 +4,46 @@ export const siteUrl = new URL("https://www.fanzhahero.com");
 export const siteName = "反诈英雄网";
 
 const memorialImage = {
-  url: "/memorial-landscape.webp",
+  url: "/memorial-flowers.webp",
   alt: "徽剑祭奠园风景",
 };
 
 export const seoPages = {
   "/": {
-    title: "纪念反诈英雄",
-    description: "反诈英雄网记录为揭露电信诈骗而站出来的人。阅读徽剑（吴恺）的反诈故事，了解吴恺遇害案的裁判结果，也可以在祭奠园献花寄语。",
-    image: memorialImage,
+    title: "反诈英雄网",
+    description: "反诈英雄网记录那些挺身揭露电信诈骗、为受害者发声的人。他们直面威胁与暴力，有人因此付出了生命。我们记录他们的故事，因为他们不该被遗忘。",
+    image: { url: "/anti-fraud-heroes-icon.webp", alt: siteName }
   },
   "/heroes/huijian": {
-    title: "徽剑（吴恺）生平与反诈经历",
-    description: "了解民间反诈人士徽剑（吴恺）的生平，以及他调查电诈园区、公开举报的经历。页面按时间整理吴恺遇害案的一审和二审进展。",
-    image: { url: "/wukai.webp", alt: "徽剑（吴恺）生前照片" },
+    title: "徽剑反诈经历",
+    description: "记录徽剑（吴恺）生前的反诈经历。他持续搜集并公开缅北、柬埔寨等地电诈园区的线索，实名举报刘忍团伙，并拒绝高价删帖的要求，在2024年11月，被犯罪分子杀害。",
+    image: { url: "/wukai.webp", alt: "徽剑（吴恺）生前照片" }
   },
   "/criminals": {
-    title: "徽剑案罪犯名单与判决结果",
-    description: "查阅吴恺（徽剑）遇害案中赵冰等 14 名获刑人员的罪名与刑罚。页面同时整理案情报道和站内判刑主张。",
+    title: "徽剑案罪犯名单",
+    description: "记录徽剑案的罪犯名单、罪名及判决结果，并列出反诈英雄网对相关人员的判刑主张。",
     image: { url: "/anti-fraud-heroes-icon.webp", alt: siteName },
   },
   "/heroes/huijian/memorial": {
-    title: "徽剑（吴恺）线上祭奠园",
+    title: "徽剑祭奠园",
     description: "在徽剑（吴恺）的线上祭奠园献上一束花，写下悼词，纪念这位为揭露电信诈骗而站出来的民间反诈人士。",
     image: memorialImage,
   },
   "/heroes/huijian/memorial/history": {
-    title: "徽剑（吴恺）祭奠历史",
-    description: "查看徽剑（吴恺）祭奠历史中的献花记录与悼词，或前往线上祭奠园献花寄语。",
+    title: "徽剑祭奠历史",
+    description: "查看徽剑（吴恺）的线上祭奠园的祭奠历史，包括献花记录与悼词。",
     image: memorialImage,
   },
   "/criminals/liu-ren": {
-    title: "刘忍资料与金贝集团案公开进展",
-    description: "根据公开报道与官方文件，整理刘忍在柬埔寨的商业及商会活动、金贝集团案侦办信息，以及吴恺（徽剑）公开举报的相关报道。",
+    title: "罪犯刘忍资料",
+    description: "刘忍曾任柬埔寨安徽商会会长，参与创立金贝集团，自2020年起在柬埔寨经营电诈园区，实施电信网络诈骗，在2026年被押解回国。",
     image: { url: "/criminals/liu-ren-1.webp", alt: "刘忍在会场的资料照片" },
   },
 };
 
 export function pageMetadata(path: keyof typeof seoPages): Metadata {
   const { title, description, image } = seoPages[path];
-  const fullTitle = path === "/" ? `${siteName}｜${title}` : `${title}｜${siteName}`;
+  const fullTitle = `${title}`;
 
   return {
     title: { absolute: fullTitle },
