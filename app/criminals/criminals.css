@@ -19,33 +19,42 @@
 }
 
 .criminals-loading-icon {
-  display: grid;
-  width: 72px;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--case-accent) 18%, transparent);
-  border-radius: 24px;
-  background: linear-gradient(145deg, #30262e, var(--case-panel));
-  box-shadow: 0 12px 32px #08080d80, 0 0 28px #ffbe9f14;
+  display: flex;
+  gap: 8px;
 }
 
-.criminals-loading-icon::before {
-  width: 34px;
+.criminals-loading-icon span {
+  width: 7px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: conic-gradient(#ffbe9f26 16%, #ffbe9f66 54%, var(--case-accent) 94%, #fff0e5);
-  mask-image: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-  content: "";
+  background: var(--case-accent);
+  opacity: 0.5;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .criminals-loading-icon::before {
-    animation: criminals-loading-spin 0.9s linear infinite;
+  .criminals-loading-icon span {
+    animation: criminals-loading-pulse 1.25s ease-in-out infinite;
   }
-}
 
-@keyframes criminals-loading-spin {
-  to { transform: rotate(1turn); }
+  .criminals-loading-icon span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .criminals-loading-icon span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  @keyframes criminals-loading-pulse {
+    0%, 60%, 100% {
+      opacity: 0.35;
+      transform: scale(0.85);
+    }
+
+    30% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
 }
 
 .criminals-page .site-header-action {
