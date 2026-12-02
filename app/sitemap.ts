@@ -8,12 +8,12 @@ type SitemapDetails = Required<Pick<
 
 // Update lastModified when the corresponding page's main content changes.
 const sitemapDetails = {
-  "/": { lastModified: "2026-11-28", changeFrequency: "weekly", priority: 1 },
-  "/heroes/huijian": { lastModified: "2026-11-28", changeFrequency: "monthly", priority: 0.9 },
-  "/criminals": { lastModified: "2026-12-01", changeFrequency: "weekly", priority: 0.9 },
-  "/heroes/huijian/memorial": { lastModified: "2026-11-30", changeFrequency: "weekly", priority: 0.8 },
-  "/heroes/huijian/memorial/history": { lastModified: "2026-11-30", changeFrequency: "daily", priority: 0.6 },
-  "/criminals/liu-ren": { lastModified: "2026-12-01", changeFrequency: "monthly", priority: 0.7 },
+  "/": { lastModified: "2026-12-02", changeFrequency: "weekly", priority: 1 },
+  "/heroes/huijian": { lastModified: "2026-12-02", changeFrequency: "monthly", priority: 0.9 },
+  "/criminals": { lastModified: "2026-12-02", changeFrequency: "weekly", priority: 0.9 },
+  "/heroes/huijian/memorial": { lastModified: "2026-12-02", changeFrequency: "weekly", priority: 0.8 },
+  "/heroes/huijian/memorial/history": { lastModified: "2026-12-02", changeFrequency: "daily", priority: 0.6 },
+  "/criminals/liu-ren": { lastModified: "2026-12-02", changeFrequency: "monthly", priority: 0.7 },
 } satisfies Record<keyof typeof seoPages, SitemapDetails>;
 
 export default function sitemap(): MetadataRoute.Sitemap {
