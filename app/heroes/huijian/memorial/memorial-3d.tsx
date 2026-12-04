@@ -554,7 +554,7 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
         if(current.ritual==="approach"&&previousRitual!=="approach") {
           chooseVisitor();
           approachX=(Math.random()-.5)*4.2;
-          tributeX=grave.position.x+(Math.random()-.5)*.44;
+          tributeX=grave.position.x+(Math.random()-.5)*.30;
           visitor.position.set(approachX,0,6.5);
           visitor.rotation.y=0;
           previousWalkPosition.copy(visitor.position); walkPhase=0;
