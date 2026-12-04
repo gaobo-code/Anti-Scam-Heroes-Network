@@ -9,6 +9,9 @@ export function startMemorialMusic() {
   const master = context.createGain();
   // Boost the quiet synthesized theme on phone speakers.
   master.gain.value = window.matchMedia("(width < 1280px)").matches ? 2.6 : .65;
+  if (window.matchMedia("(width < 1280px) and (pointer: coarse)").matches) {
+    master.gain.value = 2.9;
+  }
   master.connect(context.destination);
   let disposed = false;
   let step = 0;
