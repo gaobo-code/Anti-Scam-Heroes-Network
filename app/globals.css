@@ -46,27 +46,27 @@ a { color:inherit; text-decoration:none; } button { font:inherit; }
 .memorial-world-3d .world-heading { position:absolute; z-index:7; top:132px; left:50%; width:min(680px,calc(100% - 96px)); transform:translateX(-50%); pointer-events:none; }
 .memorial-world-3d .world-heading h1 { margin:0; font-size:clamp(28px,3vw,42px); line-height:1.4; letter-spacing:.16em; text-wrap:balance; }
 .webgl-memorial,.webgl-fallback { position:absolute; z-index:0; inset:0; overflow:hidden; background:linear-gradient(#8ba9af,#d8d3b8); }
-.memorial-loading {
+.webgl-loading {
+  position: fixed;
+  z-index: 19;
+  inset: 0;
   display: grid;
   place-items: center;
+  pointer-events: none;
 }
-.memorial-loading-spinner {
-  width: 34px;
-  height: 34px;
-  border: 3px solid #324f3f40;
-  border-top-color: #324f3f;
+.webgl-loading-spinner {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-top-color: white;
   border-radius: 50%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .memorial-loading-spinner {
-    animation: memorial-loading-spin .8s linear infinite;
+  .webgl-loading-spinner {
+    animation: webgl-spin 1.2s linear infinite;
   }
 }
-@keyframes memorial-loading-spin {
-  to { transform: rotate(1turn); }
-}
 .webgl-memorial canvas { display:block; width:100%; height:100%; cursor:grab; }.webgl-memorial canvas:active { cursor:grabbing; }
-.webgl-loading { position:absolute; z-index:-1; inset:0; display:grid; place-items:center; color:white; font:13px SimSun,serif; letter-spacing:.2em; }.webgl-loading span { position:absolute; width:46px; height:46px; border:1px solid rgba(255,255,255,.35); border-top-color:white; border-radius:50%; animation:webgl-spin 1.2s linear infinite; }
 .webgl-depth-hint { position:absolute; z-index:4; right:28px; bottom:195px; padding:8px 12px; color:rgba(255,255,255,.75); background:rgba(13,36,30,.32); border:1px solid rgba(255,255,255,.18); border-radius:999px; backdrop-filter:blur(8px); font-size:9px; letter-spacing:.16em; pointer-events:none; }
 .world-stage-spacer { position:relative; z-index:1; width:100%; height:515px; pointer-events:none; }
 .memorial-world-3d .music-toggle { top:112px; }

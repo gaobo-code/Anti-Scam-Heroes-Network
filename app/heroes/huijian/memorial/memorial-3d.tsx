@@ -9,9 +9,9 @@ import { memorialPortraitSrc } from "./memorial-portrait";
 
 const THREE: any = ThreeVendor;
 
-type Props = { ritual: string; selected: string; offerings: string[]; nextSlot: number; revision: number };
+type Props = { ritual: string; selected: string; offerings: string[]; nextSlot: number; revision: number; onSceneStatus: (status: "ready" | "error") => void };
 
-export default function Memorial3D({ ritual, selected, offerings, nextSlot, revision }: Props) {
+export default function Memorial3D({ ritual, selected, offerings, nextSlot, revision, onSceneStatus }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef({ ritual, selected, offerings, nextSlot, revision });
   useEffect(() => { stateRef.current = { ritual, selected, offerings, nextSlot, revision }; }, [ritual, selected, offerings, nextSlot, revision]);
@@ -679,12 +679,20 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
           if(flower.userData.kind!==current.selected)styleFlower(flower,current.selected);
         });
         renderer.render(scene,camera); frame=requestAnimationFrame(animate); }
-      frame=requestAnimationFrame(animate);
+      frame = requestAnimationFrame((now) => {
+        if (disposed) return;
+        try {
+          animate(now);
+          onSceneStatus("ready");
+        } catch {
+          onSceneStatus("error");
+        }
+      });
       cleanup=()=>{ cancelAnimationFrame(frame); observer.disconnect(); mount.removeEventListener("pointermove",pointer); renderer.dispose(); renderer.domElement.remove(); maleTorsoGeometry.dispose(); femaleTorsoGeometry.dispose(); faceTexture.dispose(); femaleFaceTexture.dispose(); scene.traverse((o:any)=>{o.geometry?.dispose?.(); if(o.material){const list=Array.isArray(o.material)?o.material:[o.material]; list.forEach((m:any)=>{m.map?.dispose?.();m.dispose?.();});}}); };
     }
-    void start();
+    void start().catch(() => { if (!disposed) onSceneStatus("error"); });
     return()=>{disposed=true;cleanup();};
-  },[]);
+  },[onSceneStatus]);
 
-  return <div className="webgl-memorial" ref={mountRef}><div className="webgl-loading"><span />正在进入纪念园</div><div className="webgl-depth-hint">移动指针 · 环望纪念园</div></div>;
+  return <div className="webgl-memorial" ref={mountRef}><div className="webgl-depth-hint">移动指针 · 环望纪念园</div></div>;
 }

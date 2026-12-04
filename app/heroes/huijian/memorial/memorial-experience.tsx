@@ -8,14 +8,17 @@ import { initializeFlowerBed, offerFlower } from "./flower-bed";
 import { loadMemorialFlowers, recordMemorialOffering } from "./actions";
 import { hasMinimumTributeLength, minimumTributeLength } from "./tribute-length";
 
-const Memorial3D = dynamic(() => import("./memorial-3d"), { ssr: false, loading: MemorialLoading });
+const Memorial3D = dynamic(() => import("./memorial-3d"), {
+  ssr: false,
+  loading: () => <div className="webgl-memorial" aria-hidden="true" />,
+});
 
 type RitualState = "idle" | "approach" | "tribute" | "bow" | "place" | "complete";
 
 function MemorialLoading() {
   return (
-    <div className="webgl-fallback memorial-loading" role="status">
-      <span className="memorial-loading-spinner" aria-hidden="true" />
+    <div className="webgl-loading" role="status">
+      <span className="webgl-loading-spinner" aria-hidden="true" />
       <span className="sr-only">正在加载祭奠园</span>
     </div>
   );
@@ -23,6 +26,7 @@ function MemorialLoading() {
 
 export default function MemorialExperience() {
   const [flowers, setFlowers] = useState<FlowerId[] | "error" | null>(null);
+  const [sceneStatus, setSceneStatus] = useState<"ready" | "error" | null>(null);
   const [attempt, setAttempt] = useState(0);
 
   useLayoutEffect(() => {
@@ -33,6 +37,7 @@ export default function MemorialExperience() {
     function restoreFromBrowserCache(event: PageTransitionEvent) {
       if (!event.persisted) return;
       setFlowers(null);
+      setSceneStatus(null);
       setAttempt((current) => current + 1);
     }
 
@@ -42,6 +47,7 @@ export default function MemorialExperience() {
       window.removeEventListener("pageshow", restoreFromBrowserCache);
       // Activity keeps this component mounted when the route is hidden.
       setFlowers(null);
+      setSceneStatus(null);
     };
   }, []);
 
@@ -54,27 +60,36 @@ export default function MemorialExperience() {
     return () => { active = false; };
   }, [attempt]);
 
-  if (flowers === null) {
-    return <div className="memorial-world memorial-world-3d"><MemorialLoading /></div>;
+  if (flowers === "error" || sceneStatus === "error") {
+    return (
+      <div className="memorial-world memorial-world-3d">
+        <div className="webgl-fallback" />
+        <div className="ritual-panel">
+          <p className="ritual-status" role="alert">{flowers === "error" ? "鲜花加载失败" : "三维场景加载失败"}</p>
+          <button className="ceremony-button" type="button" onClick={() => {
+            setFlowers(null);
+            setSceneStatus(null);
+            setAttempt((current) => current + 1);
+          }}>重试</button>
+        </div>
+      </div>
+    );
   }
 
-  if (flowers !== "error") return <MemorialVisit initialFlowers={flowers} />;
-
   return (
-    <div className="memorial-world memorial-world-3d">
-      <div className="webgl-fallback" />
-      <div className="ritual-panel">
-        <p className="ritual-status" role="alert">鲜花加载失败</p>
-        <button className="ceremony-button" type="button" onClick={() => {
-          setFlowers(null);
-          setAttempt((current) => current + 1);
-        }}>重试</button>
-      </div>
-    </div>
+    <>
+      {sceneStatus === null && <MemorialLoading />}
+      {flowers === null ? (
+        <div className="memorial-world memorial-world-3d"><div className="webgl-fallback" /></div>
+      ) : <MemorialVisit initialFlowers={flowers} onSceneStatus={setSceneStatus} />}
+    </>
   );
 }
 
-function MemorialVisit({ initialFlowers }: { initialFlowers: FlowerId[] }) {
+function MemorialVisit({ initialFlowers, onSceneStatus }: {
+  initialFlowers: FlowerId[];
+  onSceneStatus: (status: "ready" | "error") => void;
+}) {
   const [selected, setSelected] = useState<FlowerId>("chrysanthemum");
   const [bed, setBed] = useState(() => initializeFlowerBed(initialFlowers));
   const { offerings, nextSlot, revision } = bed;
@@ -219,7 +234,7 @@ function MemorialVisit({ initialFlowers }: { initialFlowers: FlowerId[] }) {
   const ritualText = { idle: "选择鲜花，开始祭奠", approach: "缓步上前……", tribute: "悼词播放中……", bow: "静默鞠躬……", place: "敬献鲜花……", complete: "祭奠完成 · 愿英雄安息" }[ritual];
 
   return <section className={`memorial-world memorial-world-3d ritual-${ritual}`}>
-    <Memorial3D ritual={ritual} selected={selected} offerings={offerings} nextSlot={nextSlot} revision={revision} />
+    <Memorial3D ritual={ritual} selected={selected} offerings={offerings} nextSlot={nextSlot} revision={revision} onSceneStatus={onSceneStatus} />
     <header className="world-heading"><h1>山河为证，英名长存</h1></header>
     <button className={`music-toggle ${musicOn ? "playing" : ""}`} type="button" onClick={toggleMusic} aria-label={musicOn ? "关闭音乐" : "开启音乐"} aria-pressed={musicOn}><span className="music-bars" aria-hidden="true"><i /><i /><i /></span><span className="music-label-desktop">{musicOn ? "关闭音乐" : "开启音乐"}</span><span className="music-label-mobile"><svg className="music-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" />{musicOn ? <><path d="M15 8a6 6 0 0 1 0 8" /><path d="M18 5a10 10 0 0 1 0 14" /></> : <path d="m16 9 5 6m0-6-5 6" />}</svg>{musicOn ? "音乐" : "静音"}</span></button>
     {(ritual === "tribute" || ritual === "bow" || ritual === "place") && <blockquote className="ceremony-tribute" aria-label={ceremonyTribute}><p aria-hidden="true">{visibleTribute || "\u00a0"}</p></blockquote>}
