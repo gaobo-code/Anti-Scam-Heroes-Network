@@ -19,7 +19,7 @@ function MemorialLoading() {
   return (
     <div className="webgl-loading" role="status">
       <span className="webgl-loading-spinner" aria-hidden="true" />
-      <span className="sr-only">正在加载祭奠园</span>
+      <span className="webgl-loading-label">正在加载祭奠园</span>
     </div>
   );
 }
