@@ -5,28 +5,73 @@ import dynamic from "next/dynamic";
 import { startMemorialMusic } from "./memorial-music";
 import { flowers, type FlowerId } from "./flowers";
 import { initializeFlowerBed, offerFlower } from "./flower-bed";
-import { recordMemorialOffering } from "./actions";
+import { loadMemorialFlowers, recordMemorialOffering } from "./actions";
 import { hasMinimumTributeLength, minimumTributeLength } from "./tribute-length";
 
-const Memorial3D = dynamic(() => import("./memorial-3d"), { ssr: false, loading: () => <div className="webgl-fallback">正在构建三维纪念园…</div> });
+const Memorial3D = dynamic(() => import("./memorial-3d"), { ssr: false, loading: MemorialLoading });
 
 type RitualState = "idle" | "approach" | "tribute" | "bow" | "place" | "complete";
 
-export default function MemorialExperience({ initialFlowers }: { initialFlowers: FlowerId[] }) {
-  const [visit, setVisit] = useState(0);
+function MemorialLoading() {
+  return (
+    <div className="webgl-fallback memorial-loading" role="status">
+      <span className="memorial-loading-spinner" aria-hidden="true" />
+      <span className="sr-only">正在加载祭奠园</span>
+    </div>
+  );
+}
+
+export default function MemorialExperience() {
+  const [flowers, setFlowers] = useState<FlowerId[] | "error" | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-memorial-active", "");
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+    function restoreFromBrowserCache(event: PageTransitionEvent) {
+      if (!event.persisted) return;
+      setFlowers(null);
+      setAttempt((current) => current + 1);
+    }
+
+    window.addEventListener("pageshow", restoreFromBrowserCache);
     return () => {
       root.removeAttribute("data-memorial-active");
-      // Next.js can hide this route while keeping its component state alive.
-      setVisit((current) => current + 1);
+      window.removeEventListener("pageshow", restoreFromBrowserCache);
+      // Activity keeps this component mounted when the route is hidden.
+      setFlowers(null);
     };
   }, []);
 
-  return <MemorialVisit key={visit} initialFlowers={initialFlowers} />;
+  useEffect(() => {
+    let active = true;
+    void loadMemorialFlowers().then(
+      (recentFlowers) => { if (active) setFlowers(recentFlowers); },
+      () => { if (active) setFlowers("error"); },
+    );
+    return () => { active = false; };
+  }, [attempt]);
+
+  if (flowers === null) {
+    return <div className="memorial-world memorial-world-3d"><MemorialLoading /></div>;
+  }
+
+  if (flowers !== "error") return <MemorialVisit initialFlowers={flowers} />;
+
+  return (
+    <div className="memorial-world memorial-world-3d">
+      <div className="webgl-fallback" />
+      <div className="ritual-panel">
+        <p className="ritual-status" role="alert">鲜花加载失败</p>
+        <button className="ceremony-button" type="button" onClick={() => {
+          setFlowers(null);
+          setAttempt((current) => current + 1);
+        }}>重试</button>
+      </div>
+    </div>
+  );
 }
 
 function MemorialVisit({ initialFlowers }: { initialFlowers: FlowerId[] }) {

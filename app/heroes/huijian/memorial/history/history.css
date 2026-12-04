@@ -114,8 +114,25 @@
   line-height: 1;
 }
 
+.history-approval-note {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.history-approval-note svg {
+  flex: none;
+  color: var(--accent);
+  opacity: .8;
+}
+
 .history-records {
-  margin-top: 16px;
+  margin-top: 8px;
   scroll-margin-top: 18px;
 }
 

@@ -17,17 +17,27 @@ export function HistoryLoading({ waiting = false }: { waiting?: boolean }) {
 }
 
 export function HistoryResults({ history }: { history: ApprovedHistoryPage }) {
-  if (history.records.length === 0) {
-    return (
-      <div className="history-records history-table-frame" id="history-records">
-        <div className="history-empty" role="status">
-          <span className="history-empty-flower" aria-hidden="true">✿</span>
-          <p>暂无祭奠记录</p>
-        </div>
-      </div>
-    );
-  }
-
   const pageKey = [history.page, history.total, ...history.records.map(({ id }) => id)].join(":");
-  return <HistoryRecords key={pageKey} {...history} />;
+
+  return (
+    <>
+      <p className="history-approval-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5m0-8h.01" />
+        </svg>
+        悼词经过审批后才显示
+      </p>
+      {history.records.length > 0 ? (
+        <HistoryRecords key={pageKey} {...history} />
+      ) : (
+        <div className="history-records history-table-frame" id="history-records">
+          <div className="history-empty" role="status">
+            <span className="history-empty-flower" aria-hidden="true">✿</span>
+            <p>暂无祭奠记录</p>
+          </div>
+        </div>
+      )}
+    </>
+  );
 }
