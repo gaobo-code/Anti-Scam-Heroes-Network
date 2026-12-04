@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import * as ThreeVendor from "./vendor/three.module.min.js";
 import { offeringSlotCount } from "./flower-bed";
 import { flowers } from "./flowers";
+import { memorialPortraitSrc } from "./memorial-portrait";
 
 const THREE: any = ThreeVendor;
 
@@ -118,7 +119,7 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
       const labelCanvas = document.createElement("canvas"); labelCanvas.width=768; labelCanvas.height=1024; const ctx=labelCanvas.getContext("2d")!;
       ctx.fillStyle="rgba(0,0,0,0)"; ctx.fillRect(0,0,768,1024); ctx.textAlign="center"; ctx.fillStyle="#27352f";
       ctx.font="600 52px SimSun"; ctx.fillText("反 诈 英 雄",384,110);
-      ctx.fillStyle="#e6e7de"; ctx.fillRect(266,154,236,276);
+      ctx.fillStyle="#a7afa8"; ctx.fillRect(266,154,236,276);
       ctx.strokeStyle="#657169"; ctx.lineWidth=3; ctx.strokeRect(266,154,236,276);
       ctx.fillStyle="#27352f";
       ctx.font="700 120px SimSun"; ctx.fillText("吴  恺",384,575);
@@ -126,16 +127,16 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
       ctx.font="600 46px SimSun"; ctx.fillText("以微光刺破黑暗",384,710); ctx.fillText("以孤勇守护人间",384,780);
       ctx.font="600 42px SimSun"; ctx.fillText("永远怀念",384,900);
       const labelTexture=new THREE.CanvasTexture(labelCanvas); labelTexture.colorSpace=THREE.SRGBColorSpace;
-      const portrait=new window.Image();
-      portrait.onload=()=>{
-        if(disposed)return;
-        const cropHeight=portrait.naturalHeight*.66;
-        const cropWidth=cropHeight*220/260;
-        const cropX=Math.max(0,Math.min(portrait.naturalWidth-cropWidth,portrait.naturalWidth*.48-cropWidth/2));
-        ctx.drawImage(portrait,cropX,portrait.naturalHeight*.25,cropWidth,cropHeight,274,162,220,260);
-        labelTexture.needsUpdate=true;
+      const portrait = new window.Image();
+      portrait.fetchPriority = "high";
+      portrait.src = memorialPortraitSrc;
+      const drawPortrait = () => {
+        if (disposed) return;
+        ctx.drawImage(portrait, 274, 162, 220, 260);
+        labelTexture.needsUpdate = true;
       };
-      portrait.src="/wukai.webp";
+      if (portrait.complete && portrait.naturalWidth > 0) drawPortrait();
+      else portrait.addEventListener("load", drawPortrait, { once: true });
       const label=new THREE.Mesh(new THREE.PlaneGeometry(2.15,2.88),new THREE.MeshBasicMaterial({map:labelTexture,transparent:true,depthWrite:false})); label.position.set(0,2.37,.66); label.renderOrder=5; grave.add(label);
 
       const flowerLayer = new THREE.Group(); scene.add(flowerLayer);
