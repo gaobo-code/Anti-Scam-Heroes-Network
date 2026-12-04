@@ -12,8 +12,10 @@ export function startMemorialMusic() {
   if (window.matchMedia("(width < 1280px) and (pointer: coarse)").matches) {
     master.gain.value = 2.9;
   }
+  const volume = master.gain.value;
   master.connect(context.destination);
   let disposed = false;
+  let pageHidden = false;
   let step = 0;
   let nextNote = context.currentTime + .08;
 
@@ -36,7 +38,7 @@ export function startMemorialMusic() {
   }
 
   function schedule() {
-    if (disposed || context.state !== "running") return;
+    if (disposed || pageHidden || document.hidden || context.state !== "running") return;
     if (nextNote < context.currentTime) nextNote = context.currentTime + .05;
     while (nextNote < context.currentTime + .3) {
       const position = step % melody.length;
@@ -50,22 +52,48 @@ export function startMemorialMusic() {
   }
 
   function resume(event?: Event) {
-    if (disposed || context.state === "closed") return;
+    if (disposed || pageHidden || document.hidden || context.state === "closed") return;
     if (event?.target instanceof Element && event.target.closest(".music-toggle")) return;
     void context.resume().then(schedule).catch(() => {});
+  }
+
+  function syncVisibility() {
+    if (pageHidden || document.hidden) {
+      master.gain.value = 0;
+      void context.suspend().catch(() => {});
+    } else {
+      master.gain.value = volume;
+      resume();
+    }
+  }
+
+  function hidePage() {
+    pageHidden = true;
+    syncVisibility();
+  }
+
+  function showPage() {
+    pageHidden = false;
+    syncVisibility();
   }
 
   context.onstatechange = schedule;
   const timer = window.setInterval(schedule, 150);
   window.addEventListener("pointerdown", resume);
   window.addEventListener("keydown", resume);
-  resume();
+  document.addEventListener("visibilitychange", syncVisibility);
+  window.addEventListener("pagehide", hidePage);
+  window.addEventListener("pageshow", showPage);
+  syncVisibility();
 
   return () => {
     disposed = true;
     window.clearInterval(timer);
     window.removeEventListener("pointerdown", resume);
     window.removeEventListener("keydown", resume);
+    document.removeEventListener("visibilitychange", syncVisibility);
+    window.removeEventListener("pagehide", hidePage);
+    window.removeEventListener("pageshow", showPage);
     context.onstatechange = null;
     master.disconnect();
     void context.close().catch(() => {});

@@ -519,7 +519,7 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
 
       let flowerCount=0, mx=0, my=0, targetX=0, targetY=0, frame=0, last=performance.now();
       let renderedRevision=-1;
-      let previousRitual="idle", approachX=-.7, tributeX=-.35, phaseStarted=performance.now(), flowerReleased=false;
+      let previousRitual="idle", approachX=-.7, tributeX=grave.position.x, phaseStarted=performance.now(), flowerReleased=false;
       const exitStart=new THREE.Vector3();
       const previousWalkPosition=new THREE.Vector3();
       let walkPhase=0;
@@ -554,7 +554,7 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
         if(current.ritual==="approach"&&previousRitual!=="approach") {
           chooseVisitor();
           approachX=(Math.random()-.5)*4.2;
-          tributeX=(Math.random()-.5)*1.3;
+          tributeX=grave.position.x+(Math.random()-.5)*.44;
           visitor.position.set(approachX,0,6.5);
           visitor.rotation.y=0;
           previousWalkPosition.copy(visitor.position); walkPhase=0;

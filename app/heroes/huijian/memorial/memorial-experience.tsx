@@ -103,6 +103,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
   const [visibleTribute, setVisibleTribute] = useState("");
   const ritualTimers = useRef<number[]>([]);
   const tributeDialog = useRef<HTMLDialogElement>(null);
+  const composingTribute = useRef(false);
   const stopMusic = useRef<(() => void) | null>(null);
 
   useLayoutEffect(() => {
@@ -186,9 +187,10 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
     event.preventDefault();
     const dialog = tributeDialog.current;
     const text = tribute.trim();
-    if (!dialog?.open || saving || ritual !== "idle" || !tributeIsLongEnough) return;
+    if (!dialog?.open || composingTribute.current || saving || ritual !== "idle" || !tributeIsLongEnough) return;
 
     dialog.close();
+    event.currentTarget.reset();
     setSaveError("");
     beginRitual(selected, text);
   }
@@ -252,7 +254,22 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
         <label className="tribute-input" htmlFor="memorial-tribute">
           <span className="tribute-input-heading"><span>悼词（至少 {minimumTributeLength} 字）</span><small>{tribute.length}/40</small></span>
           
-          <textarea id="memorial-tribute" aria-label={`悼词（${minimumTributeLength}–40 字）`} value={tribute} onChange={(event) => setTribute(event.target.value)} maxLength={40} required rows={3} placeholder="英名长存，山河铭记。" />
+          <textarea
+            id="memorial-tribute"
+            aria-label={`悼词（${minimumTributeLength}–40 字）`}
+            onCompositionStart={() => { composingTribute.current = true; }}
+            onCompositionEnd={(event) => {
+              composingTribute.current = false;
+              setTribute(event.currentTarget.value);
+            }}
+            onChange={(event) => {
+              if (!composingTribute.current) setTribute(event.currentTarget.value);
+            }}
+            maxLength={40}
+            required
+            rows={3}
+            placeholder="英名长存，山河铭记。"
+          />
           <small className="tribute-desktop-detail">{tribute.length}/40 · 祭奠时将展示悼词</small>
         </label>
         <button className="tribute-done" type="submit" disabled={!tributeIsLongEnough || ritual !== "idle"}>献花祭奠 <span aria-hidden="true">→</span></button>
