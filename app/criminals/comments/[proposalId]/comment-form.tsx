@@ -1,26 +1,38 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getCommentLength, maxCommentLength, minCommentLength } from "@/lib/sentencing-proposals";
 import { postComment } from "./actions";
 
 export default function CommentForm({ proposalId }: { proposalId: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const pageVisit = useRef(0);
   const [body, setBody] = useState("");
   const [successNotice, setSuccessNotice] = useState(0);
   const [bodyBeforeComposition, setBodyBeforeComposition] = useState<string | null>(null);
   const composing = bodyBeforeComposition !== null;
   const length = getCommentLength(bodyBeforeComposition ?? body);
   const [error, action, pending] = useActionState(async (_previousError: string, formData: FormData) => {
+    const submittedDuringVisit = pageVisit.current;
     const result = await postComment(proposalId, formData);
     if (result) return result;
 
     dialog.current?.close();
-    window.scrollTo({ top: 0, behavior: "instant" });
     setBody("");
-    setSuccessNotice((notice) => notice + 1);
+    if (pageVisit.current === submittedDuringVisit) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      setSuccessNotice((notice) => notice + 1);
+    }
     return "";
   }, "");
+
+  useLayoutEffect(() => {
+    return () => {
+      // Next.js preserves component state when its route is hidden.
+      pageVisit.current += 1;
+      setSuccessNotice(0);
+    };
+  }, []);
 
   useEffect(() => {
     if (successNotice === 0) return;
