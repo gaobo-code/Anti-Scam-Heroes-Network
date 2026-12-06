@@ -240,7 +240,7 @@
   position:relative;
   z-index:1;
   display:grid;
-  gap:12px;
+  gap:9px;
   margin-top:-10px;
   padding:22px 24px 17px;
   border-radius:19px 19px 0 0;
@@ -250,8 +250,8 @@
   margin:0;
   color:#354239;
   font-size:16px;
-  line-height:1.7;
-  letter-spacing:.02em;
+  line-height:1.85;
+  letter-spacing:.05em;
   white-space:pre-wrap;
 }
 .landing-friends-content:focus-visible {
@@ -340,7 +340,7 @@
     white-space:nowrap;
   }
   .landing-friends-content {
-    gap:14px;
+    gap:12px;
     padding:22px var(--friends-side-padding) 19px;
     border-radius:21px 21px 0 0;
     background:linear-gradient(155deg, #fdfcf6, #f6f7ee);
@@ -409,6 +409,7 @@
   }
   .landing-friends-content {
     min-height:0;
+    gap:9px;
     margin-top:-8px;
     padding:15px 16px 14px;
     overflow:auto;
@@ -417,7 +418,7 @@
     scrollbar-color:#829687 transparent;
     border-radius:17px 17px 0 0;
   }
-  .landing-friends-content p { line-height:1.65; }
+  .landing-friends-content p { font-size:16px; line-height:1.72; }
   .landing-friend-link {
     position:relative;
     z-index:2;
