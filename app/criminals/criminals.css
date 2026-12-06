@@ -408,6 +408,7 @@
 .criminals-proposal {
   grid-column: 2;
   grid-row: 1;
+  scroll-margin-block-start: clamp(128px, 20svh, 208px);
   padding: clamp(16px, 2.2vw, 25px);
   border: 1px solid #75524e;
   border-radius: 16px;
@@ -419,6 +420,42 @@
   font-size: .875rem;
   font-weight: 650;
   letter-spacing: .08em;
+}
+
+.criminals-proposal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.criminals-comment-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1px solid #a2756a;
+  border-radius: 999px;
+  background: #ffbe9f13;
+  color: var(--case-accent);
+  font-size: .875rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.criminals-comment-button:hover:not(:disabled) {
+  background: #ffbe9f26;
+}
+
+.criminals-comment-button span {
+  min-width: 1.65em;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: #ffbe9f26;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .criminals-proposal-text {
@@ -446,6 +483,8 @@
 }
 
 .criminals-support button {
+  --supported-background: #ffbe9f13;
+  --supported-border: #a2756a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -453,10 +492,10 @@
   min-width: 94px;
   min-height: 44px;
   padding: 5px 13px;
-  border: 1px solid #ffd0b7;
+  border: 1px solid var(--loading-support-border, #ffd0b7);
   border-radius: 999px;
-  background: linear-gradient(120deg, #ffd0b0, #ffab90);
-  color: #231c1a;
+  background: var(--loading-support-background, linear-gradient(120deg, #ffd0b0, #ffab90));
+  color: var(--loading-support-color, #231c1a);
   font-weight: 750;
   cursor: pointer;
 }
@@ -468,8 +507,8 @@
 }
 
 .criminals-support button[aria-pressed="true"] {
-  border-color: #a2756a;
-  background: #ffbe9f13;
+  border-color: var(--supported-border);
+  background: var(--supported-background);
   color: var(--case-accent);
 }
 

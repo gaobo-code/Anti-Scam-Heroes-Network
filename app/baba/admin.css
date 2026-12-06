@@ -508,6 +508,14 @@
 .admin-review-table .admin-review-tribute { text-align: left; }
 .admin-review-table th:last-child { width: 1%; }
 
+.admin-review-table th.admin-review-proposal { width: 8.5rem; }
+.admin-review-comment { white-space: pre-wrap; }
+
+.admin-review-comment-form button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
 @media (min-width: 721px) {
   .admin-review-table th:first-child { width: 9.5rem; }
   .admin-review-table th.admin-review-flower { width: 5.5rem; }
@@ -736,7 +744,7 @@
   box-shadow: 0 2px 5px #22254306;
 }
 
-.admin-content[data-admin-page="memorial-review"] {
+.admin-content:is([data-admin-page="memorial-review"], [data-admin-page="comment-review"]) {
   margin-block: clamp(10px, 2vh, 20px);
   padding-block: clamp(14px, 2.5vh, 24px);
 }
@@ -804,7 +812,7 @@
     padding-inline: 20px;
   }
 
-  .admin-content[data-admin-page="memorial-review"] {
+  .admin-content:is([data-admin-page="memorial-review"], [data-admin-page="comment-review"]) {
     margin-inline: 0;
     padding-inline: 0;
     border-inline: 0;
@@ -818,6 +826,7 @@
   .admin-review-table :is(th, td) { padding-inline: 4px; }
   .admin-review-table :is(th, td):nth-child(4) { padding-inline-end: 12px; }
   .admin-review-table th:first-child { width: 4rem; }
+  .admin-review-table th.admin-review-proposal { width: 3rem; }
   .admin-review-table button { min-width: 44px; padding-inline: 6px; }
   .admin-review-table td.admin-review-tribute { line-height: 1.65; }
 

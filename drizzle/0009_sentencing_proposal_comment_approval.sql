@@ -1,0 +1,1 @@
+ALTER TABLE "sentencing_proposal_comments" ADD COLUMN "approved" boolean;

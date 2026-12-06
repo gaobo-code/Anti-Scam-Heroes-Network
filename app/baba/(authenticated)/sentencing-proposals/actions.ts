@@ -12,12 +12,12 @@ export async function saveProposalSupportCounts(form: FormData): Promise<string 
   await requireAdmin();
 
   const rows = [];
-  for (const { id, name } of proposalList) {
-    const count = form.get(id);
+  for (const { id, legacyId, name } of proposalList) {
+    const count = form.get(id) ?? form.get(legacyId);
     if (typeof count !== "string" || !/^\d+$/.test(count) || Number(count) > maxSupportCount) {
       return `请为「${name}」输入 0 至 ${maxSupportCount} 之间的整数。`;
     }
-    rows.push({ proposalId: id, supportCount: Number(count) });
+    rows.push({ proposalId: legacyId, supportCount: Number(count) });
   }
 
   try {

@@ -57,6 +57,41 @@
       "when": 1796050630802,
       "tag": "0007_drop_sentencing_proposal_votes",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796543121328,
+      "tag": "0008_sentencing_proposal_comments",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796556580047,
+      "tag": "0009_sentencing_proposal_comment_approval",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796558875420,
+      "tag": "0010_shorten_comment_proposal_ids",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796559397363,
+      "tag": "0011_memorial_history_approved_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796559660457,
+      "tag": "0012_index_comment_columns",
+      "breakpoints": true
     }
   ]
 }

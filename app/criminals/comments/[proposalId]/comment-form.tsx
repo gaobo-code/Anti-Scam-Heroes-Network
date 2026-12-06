@@ -1,0 +1,90 @@
+"use client";
+
+import { useActionState, useEffect, useRef, useState } from "react";
+import { getCommentLength, maxCommentLength, minCommentLength } from "@/lib/sentencing-proposals";
+import { postComment } from "./actions";
+
+export default function CommentForm({ proposalId }: { proposalId: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [body, setBody] = useState("");
+  const [successNotice, setSuccessNotice] = useState(0);
+  const [bodyBeforeComposition, setBodyBeforeComposition] = useState<string | null>(null);
+  const composing = bodyBeforeComposition !== null;
+  const length = getCommentLength(bodyBeforeComposition ?? body);
+  const [error, action, pending] = useActionState(async (_previousError: string, formData: FormData) => {
+    const result = await postComment(proposalId, formData);
+    if (result) return result;
+
+    dialog.current?.close();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setBody("");
+    setSuccessNotice((notice) => notice + 1);
+    return "";
+  }, "");
+
+  useEffect(() => {
+    if (successNotice === 0) return;
+    const timer = window.setTimeout(() => setSuccessNotice(0), 4000);
+    return () => window.clearTimeout(timer);
+  }, [successNotice]);
+
+  return (
+    <>
+      <button className="criminals-comment-button" type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+        增加评论
+      </button>
+      <dialog
+        className="proposal-comment-dialog"
+        ref={dialog}
+        aria-labelledby="comment-dialog-title"
+        onCancel={(event) => { if (pending) event.preventDefault(); }}
+      >
+        <form className="proposal-comment-form" action={action}>
+          <header className="proposal-comment-dialog-header">
+            <h2 id="comment-dialog-title">增加评论</h2>
+          </header>
+          <div className="proposal-comment-field">
+            <span className="sr-only" id="comment-length-guide">{minCommentLength}–{maxCommentLength} 字</span>
+            <textarea
+              name="body"
+              rows={4}
+              required
+              value={body}
+              onCompositionStart={() => setBodyBeforeComposition(body)}
+              onCompositionEnd={(event) => {
+                setBody(event.currentTarget.value);
+                setBodyBeforeComposition(null);
+              }}
+              onChange={(event) => setBody(event.target.value)}
+              aria-label="评论"
+              aria-describedby={error ? "comment-length-guide comment-error" : "comment-length-guide"}
+              readOnly={pending}
+            />
+            {error && <p id="comment-error" role="alert">{error}</p>}
+          </div>
+          <div className="proposal-comment-dialog-footer">
+            <span className={`proposal-comment-length${length > maxCommentLength ? " proposal-comment-length-over" : ""}`} aria-hidden="true">
+              {length}/{maxCommentLength}
+            </span>
+            <div className="proposal-comment-actions">
+              <button className="criminals-comment-button" type="button" disabled={pending} onClick={() => dialog.current?.close()}>
+                取消
+              </button>
+              <button className="criminals-comment-button" type="submit" disabled={pending || composing || length < minCommentLength || length > maxCommentLength}>
+                {pending ? "发布中…" : "发布评论"}
+              </button>
+            </div>
+          </div>
+        </form>
+      </dialog>
+      <div className="proposal-comment-toast" role="status" aria-atomic="true">
+        {successNotice > 0 && (
+          <div className="proposal-comment-toast-message">
+            <span aria-hidden="true">✓</span>
+            评论审核后显示
+          </div>
+        )}
+      </div>
+    </>
+  );
+}

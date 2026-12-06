@@ -1,0 +1,8 @@
+.proposal-comments-loading {
+  color: var(--case-accent, #ffbe9f);
+  background: radial-gradient(ellipse 194px 112px at center, #ffbe9f16, #ffbe9f0b 45%, transparent);
+}
+
+.proposal-comments-loading .loading-orbit-icon {
+  translate: 0 36px;
+}

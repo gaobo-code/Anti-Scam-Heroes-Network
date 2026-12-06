@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { proposalCommentsPath } from "@/lib/sentencing-proposals";
 
 export const siteUrl = new URL("https://www.fanzhahero.com");
 export const siteName = "反诈英雄网";
@@ -42,11 +43,24 @@ export const seoPages = {
 };
 
 export function pageMetadata(path: keyof typeof seoPages): Metadata {
-  const { title, description, image } = seoPages[path];
-  const fullTitle = `${title}`;
+  return createPageMetadata(path, seoPages[path]);
+}
 
+export function proposalCommentsMetadata({ id, name }: { id: string; name: string }): Metadata {
+  return createPageMetadata(proposalCommentsPath(id), {
+    title: "判刑主张评论",
+    description: `查看反诈英雄网针对「${name}」提出的判刑主张、支持人数及相关评论。`,
+    image: seoPages["/criminals"].image,
+  });
+}
+
+function createPageMetadata(path: string, { title, description, image }: {
+  title: string;
+  description: string;
+  image: { url: string; alt: string };
+}): Metadata {
   return {
-    title: { absolute: fullTitle },
+    title: { absolute: title },
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -54,13 +68,13 @@ export function pageMetadata(path: keyof typeof seoPages): Metadata {
       locale: "zh_CN",
       siteName,
       url: path,
-      title: fullTitle,
+      title,
       description,
       images: [image],
     },
     twitter: {
       card: "summary",
-      title: fullTitle,
+      title,
       description,
       images: [image],
     },

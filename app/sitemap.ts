@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { proposalCommentsPath, proposalList } from "@/lib/sentencing-proposals";
 import { seoPages, siteUrl } from "./seo";
 
 type SitemapDetails = Required<Pick<
@@ -17,8 +18,13 @@ const sitemapDetails = {
 } satisfies Record<keyof typeof seoPages, SitemapDetails>;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return Object.entries(sitemapDetails).map(([path, details]) => ({
-    url: new URL(path, siteUrl).href,
-    ...details,
-  }));
+  return [
+    ...Object.entries(sitemapDetails).map(([path, details]) => ({
+      url: new URL(path, siteUrl).href,
+      ...details,
+    })),
+    ...proposalList.map(({ id }) => ({
+      url: new URL(proposalCommentsPath(id), siteUrl).href,
+    })),
+  ];
 }

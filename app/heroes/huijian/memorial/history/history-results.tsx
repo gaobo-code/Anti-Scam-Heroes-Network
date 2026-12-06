@@ -1,16 +1,17 @@
+import "@/app/loading-orbit.css";
 import HistoryRecords from "./history-records";
 import type { ApprovedHistoryPage } from "./queries";
 
 export function HistoryLoading({ waiting = false }: { waiting?: boolean }) {
   return (
     <div
-      className={waiting ? "history-records history-loading history-loading-waiting" : "history-records history-loading"}
+      className={`history-records history-loading loading-orbit-frame${waiting ? " history-loading-waiting" : ""}`}
       id="history-records"
       role={waiting ? undefined : "status"}
     >
       {!waiting && <>
         <span className="sr-only">正在加载祭奠记录</span>
-        <span className="history-loading-orbit" aria-hidden="true" />
+        <span className="loading-orbit-icon" aria-hidden="true" />
       </>}
     </div>
   );

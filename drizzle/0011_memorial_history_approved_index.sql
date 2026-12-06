@@ -1,0 +1,1 @@
+CREATE INDEX "memorial_history_approved_idx" ON "memorial_history" USING btree ("approved");

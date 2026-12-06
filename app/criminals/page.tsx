@@ -1,12 +1,16 @@
 import Image from "next/image";
+import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import type { CSSProperties, ReactNode } from "react";
 import { getCachedProposalSupportCounts } from "@/lib/sentencing-proposal-counts";
-import { defaultSupportCount, sentencingProposals } from "@/lib/sentencing-proposals";
+import { getProposalCommentCounts } from "@/lib/sentencing-proposal-comments";
+import { defaultSupportCount, proposalAnchorId, proposalCommentsPath, sentencingProposals } from "@/lib/sentencing-proposals";
 import { pageMetadata } from "../seo";
 import SiteFooter from "../site-footer";
 import SiteHeader from "../site-header";
 import LiuRenLink from "./liu-ren-link";
+import ProposalAnchorScroll from "./proposal-anchor-scroll";
 import { caseReport, liuRenInvestigation } from "./sources";
 import SupportButton from "./support-button";
 import { verdictGroups } from "./verdicts";
@@ -27,16 +31,16 @@ const cases = {
 
 type CaseSectionProps = (typeof cases)[keyof typeof cases] & {
   counts: ReadonlyMap<string, number>;
-  proposal: ReactNode;
+  commentCount?: number;
   children: ReactNode;
   records?: ReactNode;
 };
 
-function CaseSection({ id, label, title, statuses, proposal, children, records, counts }: CaseSectionProps) {
+function CaseSection({ id, legacyId, label, name, title, statuses, statements, children, records, counts, commentCount }: CaseSectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="criminals-card">
+    <section id={legacyId} aria-labelledby={`${legacyId}-title`} className="criminals-card">
       <header className="criminals-card-heading">
-        <h2 id={`${id}-title`}>
+        <h2 id={`${legacyId}-title`}>
           <span className="criminals-card-label">{label}</span>
           <span className="criminals-card-title">{title}</span>
         </h2>
@@ -53,9 +57,20 @@ function CaseSection({ id, label, title, statuses, proposal, children, records, 
       <div className="criminals-case-grid">
         <div className="criminals-case-details">{children}</div>
         {records}
-        <div className="criminals-proposal">
-          <h3>判刑主张</h3>
-          <div className="criminals-proposal-text">{proposal}</div>
+        <div id={proposalAnchorId(legacyId)} className="criminals-proposal">
+          <div className="criminals-proposal-heading">
+            <h3>判刑主张</h3>
+            <Link
+              href={proposalCommentsPath(id)}
+              className="criminals-comment-button"
+              aria-label={commentCount === undefined ? `查看${name}的主张评论` : `查看${name}的主张评论，共 ${commentCount} 条`}
+            >
+              评论{commentCount !== undefined && <span>{commentCount >= 100 ? "99+" : commentCount}</span>}
+            </Link>
+          </div>
+          <div className="criminals-proposal-text">
+            {statements.map((statement) => <p key={statement}>{statement}</p>)}
+          </div>
           <SupportButton caseId={id} caseLabel={label} initialCount={counts.get(id) ?? defaultSupportCount} />
         </div>
       </div>
@@ -107,9 +122,15 @@ function VerdictTable() {
 export default async function CriminalsPage() {
   await connection();
   let counts: ReadonlyMap<string, number>;
+  const commentCountsRequest = getProposalCommentCounts().catch((error) => {
+    console.error("Failed to load sentencing proposal comment counts", error);
+    return null;
+  });
   try {
     counts = await getCachedProposalSupportCounts();
   } catch (error) {
+    unstable_rethrow(error);
+    if (error instanceof Error && error.name === "AbortError") throw error;
     console.error("Failed to load sentencing proposal support counts", error);
     return (
       <main className="criminals-page">
@@ -121,6 +142,7 @@ export default async function CriminalsPage() {
       </main>
     );
   }
+  const commentCounts = await commentCountsRequest;
 
   return (
     <div className="criminals-page">
@@ -135,7 +157,7 @@ export default async function CriminalsPage() {
         </section>
 
         <div className="criminals-cases">
-          <CaseSection {...cases.liu} counts={counts} proposal={<p>刘忍应判处死刑</p>}>
+          <CaseSection {...cases.liu} counts={counts} commentCount={commentCounts ? commentCounts.get(cases.liu.id) ?? 0 : undefined}>
             <div className="criminals-gallery criminals-liu-gallery">
               <a href="/criminals/liu-ren-1.webp" target="_blank" rel="noopener" aria-label="在新标签页查看刘忍第一张照片原图">
                 <Image src="/criminals/liu-ren-1.webp" alt="刘忍的资料照片，会场画面" loading="eager" fill sizes="(max-width: 720px) 45vw, 390px" />
@@ -149,7 +171,7 @@ export default async function CriminalsPage() {
             <a className="criminals-source" href={liuRenInvestigation} target="_blank" rel="noopener">来源：界面新闻对刘忍与金贝园区的调查</a>
           </CaseSection>
 
-          <CaseSection {...cases.major} counts={counts} proposal={<p>“少校”应判处死刑</p>}>
+          <CaseSection {...cases.major} counts={counts} commentCount={commentCounts ? commentCounts.get(cases.major.id) ?? 0 : undefined}>
             <p>据裁定书相关报道，“少校”通过境外加密平台发布悬赏，金额从 30 万元增至 100 万元，要求逼问吴恺公众号的幕后人员并删除相关文章，向接单者提供了吴恺的住址和车牌等信息。</p>
             <p>截至二审审结，其姓名、性别及所在地点均未查实。已到案人员均未与其线下见面。</p>
             <a className="criminals-source" href={followUpReport} target="_blank" rel="noopener">来源：界面新闻对庭审的跟进报道</a>
@@ -158,7 +180,7 @@ export default async function CriminalsPage() {
           <CaseSection
             {...cases.zhao}
             counts={counts}
-            proposal={<><p>赵冰应判处死刑</p><p>其他人员应按照原刑期加倍</p></>}
+            commentCount={commentCounts ? commentCounts.get(cases.zhao.id) ?? 0 : undefined}
             records={<VerdictTable />}
           >
             <div className="criminals-zhao-profile">
@@ -177,11 +199,12 @@ export default async function CriminalsPage() {
             </div>
           </CaseSection>
 
-          <CaseSection {...cases.rumor} counts={counts} proposal={<p>涉事者应判处八年徒刑</p>}>
+          <CaseSection {...cases.rumor} counts={counts} commentCount={commentCounts ? commentCounts.get(cases.rumor.id) ?? 0 : undefined}>
             <p>据界面新闻引述知情者说法，吴恺遇害后，有人向其支付宝账户转入 1.1 万元，并在境外平台传播收款截图，声称吴恺因敲诈勒索被警方带走。材料中的转账者及传播者身份尚未核实。</p>
             <a className="criminals-source" href={rumorReport} target="_blank" rel="noopener">来源：界面新闻发布的知情者说法</a>
           </CaseSection>
         </div>
+        <ProposalAnchorScroll />
       </main>
 
       <SiteFooter action={{ href: "/heroes/huijian", label: "返回徽剑生平" }} />

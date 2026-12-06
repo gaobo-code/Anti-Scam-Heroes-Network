@@ -1,25 +1,34 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
-import { maxSupportCount } from "@/lib/sentencing-proposals";
+import { useSyncExternalStore, type ReactNode } from "react";
+import { maxSupportCount, proposalSupportEvent, proposalSupportStorageKey } from "@/lib/sentencing-proposals";
 
-const supportEvent = "huijian:case-support";
 const sessionSupport = new Map<string, SupportStatus>();
+const supportChanges = new Map<string, SupportChange>();
+const requestQueues = new Map<string, Promise<void>>();
 const countFormat = new Intl.NumberFormat("zh-CN");
 
 type SupportStatus = "0" | "1" | "supported";
+type SupportChange = { status: SupportStatus; base: number; count: number };
 
 function subscribe(onChange: () => void) {
-  window.addEventListener("storage", onChange);
-  window.addEventListener(supportEvent, onChange);
+  function onStorage(event: StorageEvent) {
+    if (event.key === null) supportChanges.clear();
+    else supportChanges.delete(event.key);
+    onChange();
+  }
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(proposalSupportEvent, onChange);
+  window.addEventListener("pageshow", onChange);
   return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(supportEvent, onChange);
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(proposalSupportEvent, onChange);
+    window.removeEventListener("pageshow", onChange);
   };
 }
 
-function getServerSnapshot(): SupportStatus {
-  return "0";
+function getServerSnapshot() {
+  return null;
 }
 
 function getSupport(key: string): SupportStatus {
@@ -39,33 +48,44 @@ type SupportButtonProps = {
   caseId: string;
   caseLabel: string;
   initialCount: number;
+  loadingIndicator?: ReactNode;
 };
 
-export default function SupportButton({ caseId, caseLabel, initialCount }: SupportButtonProps) {
-  const storageKey = `huijian-case-support:${caseId}`;
-  const status = useSyncExternalStore(subscribe, () => getSupport(storageKey), getServerSnapshot);
-  const supported = status !== "0";
-  const [displayed, setDisplayed] = useState<{ base: number; count: number }>();
-  const requestQueue = useRef(Promise.resolve());
+export default function SupportButton({ caseId, caseLabel, initialCount, loadingIndicator = "读取中…" }: SupportButtonProps) {
+  const storageKey = proposalSupportStorageKey(caseId);
+  const snapshot = useSyncExternalStore<SupportStatus | SupportChange | null>(subscribe, () => {
+    const status = getSupport(storageKey);
+    const change = supportChanges.get(storageKey);
+    return change?.status === status ? change : status;
+  }, getServerSnapshot);
+  const change = typeof snapshot === "object" ? snapshot : null;
+  const status = typeof snapshot === "string" ? snapshot : snapshot?.status;
+  const loading = status === undefined;
+  const supported = status === "1" || status === "supported";
   // A legacy local vote was never included in the database total.
-  const count = displayed?.base === initialCount
-    ? displayed.count
+  const count = change?.base === initialCount
+    ? change.count
     : Math.max(0, Math.min(maxSupportCount, initialCount + Number(status === "1")));
 
   function toggleSupport() {
     const previous = getSupport(storageKey);
     const next = previous === "0";
-    setDisplayed({ base: initialCount, count: Math.max(0, Math.min(maxSupportCount, count + (next ? 1 : -1))) });
+    const nextStatus = next ? "supported" : "0";
+    supportChanges.set(storageKey, {
+      status: nextStatus,
+      base: initialCount,
+      count: Math.max(0, Math.min(maxSupportCount, count + (next ? 1 : -1))),
+    });
     try {
-      window.localStorage.setItem(storageKey, next ? "supported" : "0");
+      window.localStorage.setItem(storageKey, nextStatus);
       sessionSupport.delete(storageKey);
     } catch {
-      sessionSupport.set(storageKey, next ? "supported" : "0");
+      sessionSupport.set(storageKey, nextStatus);
     }
-    window.dispatchEvent(new Event(supportEvent));
+    window.dispatchEvent(new Event(proposalSupportEvent));
     if (previous === "1") return; // Undo a legacy vote that only existed locally.
 
-    requestQueue.current = requestQueue.current.then(async () => {
+    const request = (requestQueues.get(storageKey) ?? Promise.resolve()).then(async () => {
       try {
         await fetch("/criminals/support", {
           method: "POST",
@@ -77,6 +97,10 @@ export default function SupportButton({ caseId, caseLabel, initialCount }: Suppo
         // Keep the local choice and count if the request fails.
       }
     });
+    requestQueues.set(storageKey, request);
+    void request.then(() => {
+      if (requestQueues.get(storageKey) === request) requestQueues.delete(storageKey);
+    });
   }
 
   return (
@@ -85,9 +109,15 @@ export default function SupportButton({ caseId, caseLabel, initialCount }: Suppo
         <strong>{countFormat.format(count)}</strong>
         <span>人支持</span>
       </span>
-      <button type="button" aria-label={`支持${caseLabel}的判刑主张`} aria-pressed={supported} onClick={toggleSupport}>
-        <span aria-hidden="true">{supported ? "✓" : "+"}</span>
-        {supported ? "已支持" : "支持"}
+      <button
+        type="button"
+        aria-label={loading ? "正在读取支持状态" : `支持${caseLabel}的判刑主张`}
+        aria-pressed={loading ? undefined : supported}
+        data-loading-proposal={loading ? caseId : undefined}
+        disabled={loading}
+        onClick={toggleSupport}
+      >
+        {loading ? loadingIndicator : <><span aria-hidden="true">{supported ? "✓" : "+"}</span>{supported ? "已支持" : "支持"}</>}
       </button>
     </div>
   );

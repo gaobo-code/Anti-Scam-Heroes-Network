@@ -9,6 +9,7 @@ export const memorialHistory = pgTable("memorial_history", {
   approved: boolean(),
 }, (table) => [
   index("memorial_history_date_time_idx").on(table.dateTime),
+  index("memorial_history_approved_idx").on(table.approved),
   index("memorial_history_approved_order_idx").on(table.dateTime.desc(), table.id.desc())
     .where(sql`${table.approved}`),
 ]);

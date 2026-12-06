@@ -1,0 +1,53 @@
+.loading-orbit-frame {
+  display: grid;
+  min-height: clamp(190px, 28vh, 256px);
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.loading-orbit-icon {
+  position: relative;
+  width: clamp(58px, 8vw, 76px);
+  aspect-ratio: 1;
+  scale: 1.14;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    color-mix(in srgb, currentColor 67%, transparent) 0 3px,
+    color-mix(in srgb, currentColor 16%, transparent) 4px,
+    transparent 13px);
+}
+
+.loading-orbit-icon::before,
+.loading-orbit-icon::after {
+  position: absolute;
+  border-radius: 50%;
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  content: "";
+}
+
+.loading-orbit-icon::before {
+  inset: 0;
+  background: repeating-conic-gradient(from 10deg,
+    color-mix(in srgb, currentColor 31%, transparent) 0deg 22deg,
+    transparent 23deg 36deg);
+}
+
+.loading-orbit-icon::after {
+  inset: 8px;
+  background: conic-gradient(from 45deg,
+    color-mix(in srgb, currentColor 10%, transparent) 0 49%,
+    color-mix(in srgb, currentColor 26%, transparent) 62%,
+    color-mix(in srgb, currentColor 47%, transparent) 82%,
+    currentColor 97%,
+    color-mix(in srgb, currentColor 10%, transparent) 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading-orbit-icon::after {
+    animation: loading-orbit-spin 1.6s linear infinite;
+  }
+
+  @keyframes loading-orbit-spin {
+    to { transform: rotate(1turn); }
+  }
+}
