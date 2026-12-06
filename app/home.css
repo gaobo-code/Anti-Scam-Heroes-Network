@@ -250,7 +250,7 @@
   margin:0;
   color:#354239;
   font-size:16px;
-  line-height:1.83;
+  line-height:1.81;
   letter-spacing:.025em;
   white-space:pre-wrap;
 }
@@ -418,7 +418,7 @@
     scrollbar-color:#829687 transparent;
     border-radius:17px 17px 0 0;
   }
-  .landing-friends-content p { font-size:16px; line-height:1.7; }
+  .landing-friends-content p { font-size:16px; line-height:1.68; }
   .landing-friend-link {
     position:relative;
     z-index:2;
