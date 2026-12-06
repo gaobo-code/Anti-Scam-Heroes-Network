@@ -59,7 +59,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             const previousRestoration = history.scrollRestoration;
             history.scrollRestoration = "manual";
 
-            const { pathname } = location;
+            const { pathname, search, hash } = location;
+            if (pathname === "/criminals" && hash) {
+              history.replaceState(history.state, "", pathname + search);
+            }
+
             const isHistoryOrComments = pathname === "/heroes/huijian/memorial/history" ||
               pathname.startsWith("/criminals/comments/");
             const isMobile = matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)").matches;
