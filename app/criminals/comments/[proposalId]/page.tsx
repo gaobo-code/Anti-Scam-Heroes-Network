@@ -32,9 +32,7 @@ export async function generateMetadata({ params }: CommentsPageProps) {
 
 export default function CommentsPage(props: CommentsPageProps) {
   return (
-    <Suspense fallback={<CommentsLoadingPage />}>
-      <ProposalComments {...props} />
-    </Suspense>
+    <ProposalComments {...props} />
   );
 }
 
@@ -54,14 +52,7 @@ async function ProposalComments({ params }: CommentsPageProps) {
           </div>
         </div>
         <div className="proposal-summary-support">
-          <Suspense fallback={
-            <div className="proposal-summary-support-loading" role="status">
-              <span className="sr-only">正在加载支持人数</span>
-              <span className="proposal-support-loading-icon" aria-hidden="true" />
-            </div>
-          }>
-            <ProposalSupport proposalId={proposal.id} name={proposal.name} />
-          </Suspense>
+          <ProposalSupport proposalId={proposal.id} name={proposal.name} />
         </div>
       </header>
       <div className="proposal-comments-thread" id="comments">
