@@ -1,7 +1,6 @@
 import type { Viewport } from "next";
 import { notFound, permanentRedirect, unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
-import { Suspense } from "react";
 import { getProposalComments, type ProposalCommentBatch } from "@/lib/sentencing-proposal-comments";
 import { getCachedProposalSupportCounts } from "@/lib/sentencing-proposal-counts";
 import { defaultSupportCount, findSentencingProposal, proposalAnchorId, proposalCommentsPath, proposalList } from "@/lib/sentencing-proposals";
@@ -9,8 +8,7 @@ import { proposalCommentsMetadata } from "../../../seo";
 import SupportButton from "../../support-button";
 import CommentForm from "./comment-form";
 import CommentList from "./comment-list";
-import CommentLoading from "./comment-loading";
-import { CommentsLayout, CommentsLoadingPage } from "./comments-layout";
+import { CommentsLayout } from "./comments-layout";
 
 type CommentsPageProps = {
   params: Promise<{ proposalId: string }>;
@@ -30,7 +28,9 @@ export async function generateMetadata({ params }: CommentsPageProps) {
   return proposalCommentsMetadata(proposal);
 }
 
-export default function CommentsPage(props: CommentsPageProps) {
+export default async function CommentsPage(props: CommentsPageProps) {
+  await connection();
+
   return (
     <ProposalComments {...props} />
   );
@@ -60,16 +60,13 @@ async function ProposalComments({ params }: CommentsPageProps) {
           <span aria-hidden="true">ⓘ</span>
           评论经过审批后才显示
         </p>
-        <Suspense fallback={<CommentLoading />}>
-          <CommentThread proposalId={proposal.id} />
-        </Suspense>
+        <CommentThread proposalId={proposal.id} />
       </div>
     </CommentsLayout>
   );
 }
 
 async function ProposalSupport({ proposalId, name }: { proposalId: string; name: string }) {
-  await connection();
   let count: number;
   try {
     count = (await getCachedProposalSupportCounts()).get(proposalId) ?? defaultSupportCount;
@@ -91,7 +88,6 @@ async function ProposalSupport({ proposalId, name }: { proposalId: string; name:
 }
 
 async function CommentThread({ proposalId }: { proposalId: string }) {
-  await connection();
   let comments: ProposalCommentBatch;
   try {
     comments = await getProposalComments(Number(proposalId));
