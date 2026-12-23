@@ -1,14 +1,14 @@
-import { getProposalComments, type ProposalCommentBatch } from "@/lib/sentencing-proposal-comments";
+import { getHeroComments, type HeroCommentBatch } from "@/lib/hero-comments";
 import CommentList from "./comment-list";
 
-export default async function CommentThread({ proposalId }: { proposalId: string }) {
-  let comments: ProposalCommentBatch;
+export default async function CommentThread({ hero }: { hero: number }) {
+  let comments: HeroCommentBatch;
   try {
-    comments = await getProposalComments(Number(proposalId));
+    comments = await getHeroComments(hero);
   } catch (error) {
     console.error("Failed to load comments", error);
     return <p className="huijian-comments-panel" role="alert">评论暂时无法加载，请稍后重试。</p>;
   }
 
-  return <CommentList key={`${proposalId}:${comments.records.map(({ id }) => id).join(",")}`} proposalId={proposalId} initial={comments} />;
+  return <CommentList key={`${hero}:${comments.records.map(({ id }) => id).join(",")}`} hero={hero} initial={comments} />;
 }

@@ -92,6 +92,13 @@
       "when": 1796559660457,
       "tag": "0012_index_comment_columns",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798018824960,
+      "tag": "0013_hero_comments",
+      "breakpoints": true
     }
   ]
 }

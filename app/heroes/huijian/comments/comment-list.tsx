@@ -1,19 +1,49 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { ProposalCommentBatch } from "@/lib/sentencing-proposal-comments";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import type { HeroCommentBatch } from "@/lib/hero-comments";
 import { loadOlderComments } from "./actions";
 import CommentForm from "./comment-form";
 
 const commentDate = new Intl.DateTimeFormat("zh-CN", {
-  dateStyle: "medium",
-  timeStyle: "short",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
   timeZone: "Asia/Shanghai",
 });
 
-export default function CommentList({ proposalId, initial }: { proposalId: string; initial: ProposalCommentBatch }) {
-  const [localComments, setLocalComments] = useState<ProposalCommentBatch["records"]>([]);
-  const [older, setOlder] = useState<ProposalCommentBatch["records"]>([]);
+function formatCommentDate(dateTime: string) {
+  const parts = Object.fromEntries(
+    commentDate.formatToParts(new Date(dateTime)).map(({ type, value }) => [type, value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
+}
+
+export default function CommentList({ hero, initial }: { hero: number; initial: HeroCommentBatch }) {
+  const [visit, setVisit] = useState(0);
+  const router = useRouter();
+
+  useLayoutEffect(() => {
+    return () => {
+      // Reset the list and form even when Next.js hides this route instead of unmounting it.
+      setVisit((previous) => previous + 1);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (visit > 0) router.refresh();
+  }, [router, visit]);
+
+  return <CommentListContent key={visit} hero={hero} initial={initial} />;
+}
+
+function CommentListContent({ hero, initial }: { hero: number; initial: HeroCommentBatch }) {
+  const [localComments, setLocalComments] = useState<HeroCommentBatch["records"]>([]);
+  const [older, setOlder] = useState<HeroCommentBatch["records"]>([]);
   const [hasMore, setHasMore] = useState(initial.hasMore);
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const sentinel = useRef<HTMLDivElement>(null);
@@ -35,7 +65,7 @@ export default function CommentList({ proposalId, initial }: { proposalId: strin
     requestInFlight.current = true;
     setStatus("loading");
     try {
-      const batch = await loadOlderComments(proposalId, lastId);
+      const batch = await loadOlderComments(hero, lastId);
       setOlder((previous) => [...previous, ...batch.records]);
       setHasMore(batch.hasMore);
       setStatus("idle");
@@ -44,7 +74,7 @@ export default function CommentList({ proposalId, initial }: { proposalId: strin
     } finally {
       requestInFlight.current = false;
     }
-  }, [hasMore, lastId, proposalId]);
+  }, [hasMore, lastId, hero]);
 
   useEffect(() => {
     const target = sentinel.current;
@@ -64,21 +94,22 @@ export default function CommentList({ proposalId, initial }: { proposalId: strin
     <section className="huijian-comments-panel" aria-labelledby="comments-title">
       <div className="huijian-comments-heading">
         <h2 id="comments-title">全部评论</h2>
-        <CommentForm proposalId={proposalId} onCommentPosted={addLocalComment} />
+        <CommentForm hero={hero} onCommentPosted={addLocalComment} />
       </div>
       {records.length > 0 ? (
         <ol className="huijian-comment-list">
           {records.map(({ id, body, dateTime }) => (
             <li key={id}>
+              {id < 0 && <span className="huijian-comment-pending">评论待审核</span>}
               <p>{body}</p>
-              <time dateTime={dateTime}>{commentDate.format(new Date(dateTime))}</time>
+              <time dateTime={dateTime}>{formatCommentDate(dateTime)}</time>
             </li>
           ))}
         </ol>
       ) : (
         <div className="huijian-comments-empty" role="status">
           <span className="huijian-comments-empty-icon" aria-hidden="true" />
-          <p>还没有评论</p>
+          <p>还没有评论，欢迎留下你的感想。</p>
         </div>
       )}
       {hasMore && (

@@ -1,6 +1,7 @@
-import { asc, isNull } from "drizzle-orm";
+import { isNull } from "drizzle-orm";
 import { requireAdmin } from "@/lib/admin-session";
 import { getDatabase } from "@/lib/db";
+import { heroComments } from "@/lib/hero-comment-schema.mts";
 import { sentencingProposalComments } from "@/lib/sentencing-proposal-schema.mts";
 import { huijianCommentTopic } from "@/lib/sentencing-proposals";
 import AddCommentForm from "./add-comment-form";
@@ -15,9 +16,17 @@ const dateTimeFormat = new Intl.DateTimeFormat("zh-CN", {
 
 export default async function CommentReviewPage() {
   await requireAdmin();
-  const records = await getDatabase().select().from(sentencingProposalComments)
-    .where(isNull(sentencingProposalComments.approved))
-    .orderBy(asc(sentencingProposalComments.createdAt), asc(sentencingProposalComments.id));
+  const db = getDatabase();
+  const [proposals, heroes] = await Promise.all([
+    db.select().from(sentencingProposalComments).where(isNull(sentencingProposalComments.approved)),
+    db.select().from(heroComments).where(isNull(heroComments.approved)),
+  ]);
+  const records = [
+    ...proposals.map(({ proposalId, ...record }) => ({ ...record, source: "proposal" as const, topic: proposalId })),
+    ...heroes.map(({ hero, ...record }) => ({
+      ...record, source: "hero" as const, topic: hero === huijianCommentTopic.hero ? huijianCommentTopic.name : hero,
+    })),
+  ].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id - b.id);
 
   return (
     <section className="admin-memorial" aria-labelledby="admin-comment-review-title">
@@ -39,12 +48,12 @@ export default async function CommentReviewPage() {
             {records.length === 0 && (
               <tr><td colSpan={4} className="admin-review-empty">暂无待审核评论。</td></tr>
             )}
-            {records.map(({ id, proposalId, body, createdAt }) => (
-              <tr key={id}>
+            {records.map(({ id, source, topic, body, createdAt }) => (
+              <tr key={`${source}:${id}`}>
                 <td><time dateTime={createdAt.toISOString()}>{dateTimeFormat.format(createdAt)}</time></td>
-                <td className="admin-review-proposal">{proposalId === Number(huijianCommentTopic.id) ? huijianCommentTopic.name : proposalId}</td>
+                <td className="admin-review-proposal">{topic}</td>
                 <td className="admin-review-tribute admin-review-comment">{body}</td>
-                <td><ReviewCommentForm commentId={id} /></td>
+                <td><ReviewCommentForm source={source} commentId={id} /></td>
               </tr>
             ))}
           </tbody>

@@ -146,7 +146,7 @@ export default async function CriminalsPage() {
 
   return (
     <div className="criminals-page">
-      <SiteHeader action={{ href: "/heroes/huijian", label: "返回徽剑生平" }} />
+      <SiteHeader action={{ href: "/heroes/huijian#accountability", label: "返回徽剑生平" }} />
 
       <main className="criminals-container">
         <section className="criminals-hero" aria-labelledby="case-title">
@@ -207,7 +207,7 @@ export default async function CriminalsPage() {
         <ProposalAnchorScroll />
       </main>
 
-      <SiteFooter action={{ href: "/heroes/huijian", label: "返回徽剑生平" }} />
+      <SiteFooter action={{ href: "/heroes/huijian#accountability", label: "返回徽剑生平" }} />
     </div>
   );
 }

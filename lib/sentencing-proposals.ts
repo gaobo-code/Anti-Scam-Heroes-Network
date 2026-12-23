@@ -12,8 +12,8 @@ export function findSentencingProposal(id: unknown) {
   return proposalList.find((proposal) => proposal.id === key || proposal.legacyId === key);
 }
 
-// The general Huijian discussion uses the reserved comment topic ID 0.
-export const huijianCommentTopic = { id: "0", name: "徽剑", path: "/heroes/huijian/comments" } as const;
+// The admin comment topic ID remains distinct from the hero ID.
+export const huijianCommentTopic = { id: "0", hero: 1, name: "徽剑", path: "/heroes/huijian/comments" } as const;
 
 export function findCommentTopic(id: unknown) {
   if (id === huijianCommentTopic.id || id === 0) return huijianCommentTopic;
@@ -30,7 +30,7 @@ export function proposalSupportStorageKey(id: string) {
 export const defaultSupportCount = 10;
 export const maxSupportCount = 2_147_483_647;
 export const minCommentLength = 8;
-export const maxCommentLength = 100;
+export const maxCommentLength = 150;
 export const maxProposalCommentLength = 150;
 
 export function getCommentLength(body: string) {

@@ -77,7 +77,7 @@
 }
 
 .huijian-comments-container.huijian-comments {
-  row-gap: 12px;
+  row-gap: clamp(16px, 2.2vw, 26px);
   width: calc(100% - 64px);
 }
 
@@ -111,14 +111,16 @@
 }
 
 .huijian-summary {
-  --huijian-inset: clamp(18px, 3.1vw, 36px);
-  --huijian-divider: #bda0a333;
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 4vw, 56px);
   min-width: 0;
+  padding: clamp(18px, 1.9vw, 24px) clamp(22px, 4.2vw, 56px);
   overflow: hidden;
   border: 1px solid #563f4a;
-  border-radius: 18px;
+  border-radius: 20px;
   background: linear-gradient(106deg, #31242e, #24202a 60%, #1e1e27);
   box-shadow: 0 12px 30px #09090c40;
 }
@@ -133,36 +135,70 @@
 
 .huijian-summary-copy {
   min-width: 0;
-  padding: clamp(20px, 3vw, 32px) var(--huijian-inset);
 }
 
 .huijian-summary h1 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--case-accent);
-  font-size: .875rem;
-  font-weight: 650;
-  letter-spacing: .12em;
-  line-height: 1.4;
+  color: var(--case-text);
+  font-size: clamp(2rem, 3.8vw, 3.3rem);
+  font-weight: 750;
+  letter-spacing: .025em;
+  line-height: 1.2;
 }
 
-.huijian-summary h1::after {
-  width: 28px;
-  height: 1px;
-  background: #c58c85;
-  content: "";
+.huijian-summary h1 span {
+  color: var(--case-accent);
+}
+
+.huijian-summary-copy p {
+  margin-top: 12px;
+  color: var(--case-muted);
+  font-size: clamp(.9375rem, 1.5vw, 1.125rem);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.huijian-summary-portrait {
+  width: clamp(96px, 10vw, 116px);
+  padding: 5px;
+  border: 1px solid #d5ee9160;
+  border-radius: 16px;
+  background: #171c2060;
+  box-shadow: 0 10px 28px #10181270;
+}
+
+.huijian-summary-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
 }
 
 @media (max-width: 767px) {
-  .huijian-summary-copy {
-    padding-block: clamp(17px, 2.6vw, 20px);
+  .huijian-summary {
+    gap: 14px;
+    padding: 14px clamp(16px, 4vw, 26px);
+    border-radius: 16px;
   }
 
   .huijian-summary h1 {
-    font-size: .8125rem;
+    font-size: clamp(1.55rem, 5.2vw, 2rem);
   }
 
+  .huijian-summary-copy p {
+    margin-top: 8px;
+    font-size: .875rem;
+    line-height: 1.7;
+  }
+
+  .huijian-summary-portrait {
+    width: clamp(72px, 19vw, 84px);
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .huijian-summary-portrait img {
+    border-radius: 8px;
+  }
 }
 
 .huijian-more-loading-icon {
@@ -183,6 +219,10 @@
   .huijian-more-loading-icon {
     animation: huijian-loading-orbit-spin .8s linear infinite;
   }
+
+  @keyframes huijian-loading-orbit-spin {
+    to { transform: rotate(1turn); }
+  }
 }
 
 .huijian-comments h2 {
@@ -194,7 +234,12 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+}
+
+.huijian-comments-heading h2 {
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.4;
 }
 
 .huijian-comments-empty {
@@ -204,7 +249,6 @@
   justify-items: center;
   gap: 10px;
   padding: 20px 16px;
-  border-block-start: 1px solid var(--case-line);
   color: var(--case-muted);
   text-align: center;
   font-size: .875rem;
@@ -274,13 +318,25 @@
   --huijian-dialog-gutter: clamp(16px, 5vw, 26px);
   inset: 0;
   width: min(520px, calc(100% - 32px));
-  max-height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 16px);
+  scrollbar-width: none;
   margin: auto;
   border: 1px solid var(--case-line);
   border-radius: 18px;
   background: var(--case-panel);
   color: var(--case-text);
   box-shadow: 0 20px 56px #121317bf;
+}
+
+html:has(.huijian-comment-dialog[open]),
+body:has(.huijian-comment-dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.huijian-comment-dialog,
+.huijian-comment-form textarea {
+  overscroll-behavior: contain;
 }
 
 .huijian-comment-dialog::backdrop {
@@ -331,13 +387,48 @@
 
 .huijian-comment-form textarea {
   width: 100%;
-  min-block-size: 128px;
-  resize: vertical;
+  block-size: 190px;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
   padding: 12px 14px;
   border: 1px solid #75656c;
   border-radius: 10px;
   background: var(--case-bg);
   color: var(--case-text);
+}
+
+@media (max-width: 767px) {
+  .huijian-comment-form textarea {
+    block-size: clamp(160px, calc(27dvh + 16px), 196px);
+    scrollbar-width: thin;
+    scrollbar-color: #9fb676 #303b2d;
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    .huijian-comment-form textarea {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    .huijian-comment-form textarea::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .huijian-comment-form textarea::-webkit-scrollbar-track {
+      margin-block: 5px;
+      border-radius: 999px;
+      background: #303b2d;
+    }
+
+    .huijian-comment-form textarea::-webkit-scrollbar-thumb {
+      border: 1px solid #303b2d;
+      border-radius: 999px;
+      background: #9fb676;
+    }
+  }
 }
 
 .huijian-comment-form textarea:focus-visible {
@@ -346,7 +437,7 @@
   box-shadow: 0 0 0 2px #ffbe9f26;
 }
 
-.huijian-comments-heading .huijian-comment-button {
+.huijian-comments-heading > .huijian-comment-button {
   cursor: pointer;
 }
 
@@ -380,7 +471,8 @@
 }
 
 .huijian-comment-actions button[type="submit"]:hover:not(:disabled) {
-  filter: brightness(1.08);
+  border-color: #e4f6b7;
+  background: #e4f6b7;
 }
 
 .huijian-comment-form .huijian-comment-button:disabled {
@@ -398,26 +490,42 @@
 }
 
 .huijian-comment-list li {
-  position: relative;
+  --comment-inline-padding: clamp(16px, 2.5vw, 24px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 10px 24px;
-  padding: 14px clamp(16px, 2.5vw, 24px);
+  padding: 14px var(--comment-inline-padding);
   border: 1px solid var(--case-line);
   border-radius: 12px;
   background: linear-gradient(100deg, #12131770, #12131740);
 }
 
-.huijian-comment-list li::before {
+.huijian-comment-list p::before {
   position: absolute;
-  inset-block-start: 18px;
-  inset-inline-start: 0;
+  inset-block-start: calc((1lh - 20px) / 2);
+  inset-inline-start: calc(-1 * var(--comment-inline-padding));
   width: 2px;
   height: 20px;
   border-radius: 999px;
   background: #b98280;
   content: "";
+}
+
+.huijian-comment-pending {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 4px 11px;
+  border: 1px solid #d5ee9170;
+  border-radius: 7px;
+  background: linear-gradient(120deg, #3b4a32, #303b2d);
+  box-shadow: inset 0 1px 0 #d5ee911a;
+  color: #e4f6b7;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .045em;
+  line-height: 1.45;
+  white-space: nowrap;
 }
 
 .huijian-comment-list time {
@@ -428,6 +536,7 @@
 }
 
 .huijian-comment-list p {
+  position: relative;
   max-inline-size: 68ch;
   color: var(--case-text);
   line-height: 1.8;
@@ -445,6 +554,10 @@
 @media (min-width: 768px) {
   .huijian-comment-list li {
     grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .huijian-comment-list p {
+    max-inline-size: 95%;
   }
 
   .huijian-comment-list time {
@@ -472,7 +585,7 @@
   cursor: pointer;
 }
 
-.huijian-discussion-page.huijian-comments-page {
+.huijian-discussion-page:is(.huijian-comments-page, .huijian-route-loading) {
   --case-bg: #171c20;
   --case-panel: #22282a;
   --case-line: #d5ee9133;
@@ -483,16 +596,13 @@
 }
 
 .huijian-comments-page .huijian-summary {
-  border-color: #d5ee9140;
-  background: linear-gradient(106deg, #2c352b, #242d2a 60%, #22282a);
+  border-color: #b1cd7352;
+  background: radial-gradient(ellipse at 90% 0%, #769b4b38, transparent 54%),
+    linear-gradient(112deg, #2d392c, #242e2b 62%, #20272a);
 }
 
 .huijian-comments-page .huijian-summary::before {
-  background: var(--case-accent);
-}
-
-.huijian-comments-page .huijian-summary h1::after {
-  background: #92ad68;
+  background: linear-gradient(180deg, var(--case-accent), #6d8c51);
 }
 
 .huijian-comments-page .huijian-comments-panel {
@@ -509,13 +619,25 @@
   background: #303b2d;
 }
 
-.huijian-comments-page .huijian-comments-heading .huijian-comment-button {
+.huijian-comments-page .huijian-comments-heading > .huijian-comment-button {
+  gap: 9px;
+  padding-inline: 16px;
   border-color: var(--case-accent);
   background: var(--case-accent);
   color: #26352b;
+  box-shadow: 0 3px 12px #10181240;
 }
 
-.huijian-comments-page .huijian-comments-heading .huijian-comment-button:hover:not(:disabled) {
+.huijian-comments-page .huijian-comments-heading > .huijian-comment-button::before {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat;
+  content: "";
+}
+
+.huijian-comments-page .huijian-comments-heading > .huijian-comment-button:hover:not(:disabled) {
   background: #e4f6b7;
 }
 
@@ -532,7 +654,7 @@
   background: linear-gradient(100deg, #171c2070, #171c2040);
 }
 
-.huijian-comments-page .huijian-comment-list li::before {
+.huijian-comments-page .huijian-comment-list p::before {
   background: #9fb676;
 }
 
@@ -553,47 +675,7 @@
   background: #d5ee9113;
 }
 
-.huijian-comments-page .huijian-comment-toast {
-  position: fixed;
-  z-index: 30;
-  inset-inline: 16px;
-  inset-block-start: max(20px, calc(env(safe-area-inset-top) + 12px));
-  display: grid;
-  justify-items: center;
-  pointer-events: none;
-}
-
-.huijian-comments-page .huijian-comment-toast-message {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-  border: 1px solid #e4f6b7;
-  border-radius: 12px;
-  background: linear-gradient(120deg, #e4f6b7, #d5ee91);
-  color: #26352b;
-  box-shadow: 0 10px 30px #121317bf;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.huijian-comments-page .huijian-comment-toast-message span {
-  display: grid;
-  flex: none;
-  width: 24px;
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 50%;
-  background: #26352b;
-  color: #e4f6b7;
-  font-size: .875rem;
-}
-
 .huijian-comments-page .huijian-comments-load-more .huijian-more-loading-icon {
   border-color: #d5ee9140;
   border-top-color: var(--case-accent);
-}
-
-.huijian-comments-page .huijian-comments-loading {
-  background: radial-gradient(ellipse 194px 112px at center, #d5ee9116, #d5ee910b 45%, transparent);
 }

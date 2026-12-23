@@ -63,7 +63,7 @@ export default function HuijianPage() {
         </div>
         <section className="bio-chapter" id="life" aria-labelledby="life-title"><div className="bio-section-label"><span>02 / 生平</span><h2 id="life-title">他走过的路</h2><p>从揭露罪恶，<br />到最后的坚守。</p></div><div className="bio-timeline">{timeline.map((item, index) => <article className="bio-event" key={item.year}><div className="bio-event-meta"><time>{item.year}</time><span>0{index + 1}</span></div><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section>
         <section className="bio-chapter bio-legacy" aria-labelledby="legacy-title"><div className="bio-section-label"><span>03 / 铭记</span><h2 id="legacy-title">勇气的回响</h2></div><div className="bio-prose"><h3>揭露罪恶的人，<br />不该付出<span>生命的代价。</span></h3><p>徽剑的故事提醒我们：诈骗从来不只是屏幕另一端的数字，而是一条侵害信任、自由与生命的黑色链条。记住他，是不忘受害者的苦难，也不忘为守护他人而牺牲的人。</p></div></section>
-        <section className="bio-chapter bio-accountability" aria-labelledby="accountability-title">
+        <section className="bio-chapter bio-accountability" id="accountability" aria-labelledby="accountability-title">
           <div className="bio-section-label">
             <span>04 / 追责</span>
             <h2 id="accountability-title">人民的追责</h2>

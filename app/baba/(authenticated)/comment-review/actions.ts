@@ -4,8 +4,9 @@ import { sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin-session";
 import { getDatabase } from "@/lib/db";
+import { heroComments } from "@/lib/hero-comment-schema.mts";
 import { sentencingProposalComments } from "@/lib/sentencing-proposal-schema.mts";
-import { findCommentTopic, getCommentLength, huijianCommentTopic, maxCommentLength, maxProposalCommentLength, minCommentLength } from "@/lib/sentencing-proposals";
+import { findCommentTopic, findSentencingProposal, getCommentLength, huijianCommentTopic, maxCommentLength, maxProposalCommentLength, minCommentLength, proposalCommentsPath } from "@/lib/sentencing-proposals";
 
 export async function addApprovedComment(form: FormData): Promise<string | null> {
   await requireAdmin();
@@ -21,11 +22,14 @@ export async function addApprovedComment(form: FormData): Promise<string | null>
   }
 
   try {
-    await getDatabase().insert(sentencingProposalComments).values({
-      proposalId: Number(proposal.id), body, approved: true,
-    });
+    const db = getDatabase();
+    if (proposal.id === huijianCommentTopic.id) {
+      await db.insert(heroComments).values({ hero: huijianCommentTopic.hero, body, approved: true });
+    } else {
+      await db.insert(sentencingProposalComments).values({ proposalId: Number(proposal.id), body, approved: true });
+    }
   } catch (error) {
-    console.error("Failed to add an approved sentencing proposal comment", error);
+    console.error("Failed to add an approved comment", error);
     return "评论添加失败，请重试。";
   }
 
@@ -34,39 +38,47 @@ export async function addApprovedComment(form: FormData): Promise<string | null>
   return null;
 }
 
-export async function approveComment(commentId: number): Promise<string | null> {
+export async function approveComment(source: "hero" | "proposal", commentId: number): Promise<string | null> {
   await requireAdmin();
-  if (!Number.isInteger(commentId) || commentId < 1 || commentId > 2_147_483_647) {
+  if ((source !== "hero" && source !== "proposal") ||
+      !Number.isInteger(commentId) || commentId < 1 || commentId > 2_147_483_647) {
     return "无效的审核请求。";
   }
 
-  let topic: ReturnType<typeof findCommentTopic>;
+  const table = source === "hero" ? heroComments : sentencingProposalComments;
+  const topicColumn = source === "hero" ? heroComments.hero : sentencingProposalComments.proposalId;
+  let topicId: number | undefined;
   try {
-    const { rows: [accepted] } = await getDatabase().execute<{ proposal_id: number }>(sql`
+    const { rows: [accepted] } = await getDatabase().execute<{ topic_id: number }>(sql`
       WITH accepted AS (
-        UPDATE ${sentencingProposalComments}
+        UPDATE ${table}
         SET approved = TRUE
         WHERE id = ${commentId} AND approved IS NULL
-        RETURNING proposal_id, created_at
+        RETURNING ${topicColumn} AS topic_id, created_at
       ), rejected AS (
-        UPDATE ${sentencingProposalComments}
+        UPDATE ${table}
         SET approved = FALSE
         FROM accepted
-        WHERE approved IS NULL AND ${sentencingProposalComments.createdAt} < accepted.created_at
-          AND (${sentencingProposalComments.proposalId} = ${Number(huijianCommentTopic.id)}) = (accepted.proposal_id = ${Number(huijianCommentTopic.id)})
+        WHERE approved IS NULL AND ${table.createdAt} < accepted.created_at
+          ${source === "hero" ? sql`AND ${heroComments.hero} = accepted.topic_id` : sql.empty()}
       )
-      SELECT proposal_id FROM accepted
+      SELECT topic_id FROM accepted
     `);
-    topic = findCommentTopic(accepted?.proposal_id);
+    topicId = accepted?.topic_id;
   } catch (error) {
-    console.error("Failed to review sentencing proposal comment", error);
+    console.error("Failed to review comment", error);
     return "审核失败，请重试。";
   }
 
   revalidatePath("/baba/comment-review");
-  if (topic) {
-    if (topic.id !== huijianCommentTopic.id) revalidatePath("/criminals");
-    revalidatePath(topic.path);
+  if (source === "hero") {
+    if (topicId === huijianCommentTopic.hero) revalidatePath(huijianCommentTopic.path);
+  } else {
+    const proposal = findSentencingProposal(topicId);
+    if (proposal) {
+      revalidatePath("/criminals");
+      revalidatePath(proposalCommentsPath(proposal.id));
+    }
   }
   return null;
 }

@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import SiteFooter from "../../../site-footer";
 import SiteHeader from "../../../site-header";
-import "./comment-loading.css";
 import "./huijian-comments.css";
 
 export function CommentsLayout({ children }: { children: ReactNode }) {

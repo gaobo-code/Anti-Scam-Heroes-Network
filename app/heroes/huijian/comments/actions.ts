@@ -2,21 +2,21 @@
 
 import { revalidatePath } from "next/cache";
 import { getDatabase } from "@/lib/db";
-import { getProposalComments } from "@/lib/sentencing-proposal-comments";
-import { sentencingProposalComments } from "@/lib/sentencing-proposal-schema.mts";
+import { getHeroComments } from "@/lib/hero-comments";
+import { heroComments } from "@/lib/hero-comment-schema.mts";
 import { getCommentLength, huijianCommentTopic, maxCommentLength, minCommentLength } from "@/lib/sentencing-proposals";
 
-export async function loadOlderComments(proposalId: string, beforeId: number) {
-  if (proposalId !== huijianCommentTopic.id ||
+export async function loadOlderComments(hero: number, beforeId: number) {
+  if (hero !== huijianCommentTopic.hero ||
       !Number.isInteger(beforeId) || beforeId < 1 || beforeId > 2_147_483_647) {
     return { records: [], hasMore: false };
   }
 
-  return getProposalComments(Number(huijianCommentTopic.id), beforeId);
+  return getHeroComments(huijianCommentTopic.hero, beforeId);
 }
 
-export async function postComment(proposalId: string, formData: FormData) {
-  if (proposalId !== huijianCommentTopic.id) return "该评论主题不存在。";
+export async function postComment(hero: number, formData: FormData) {
+  if (hero !== huijianCommentTopic.hero) return "该评论主题不存在。";
   const value = formData.get("body");
   const body = typeof value === "string" ? value.trim() : "";
   const length = getCommentLength(body);
@@ -25,7 +25,7 @@ export async function postComment(proposalId: string, formData: FormData) {
   }
 
   try {
-    await getDatabase().insert(sentencingProposalComments).values({ proposalId: Number(huijianCommentTopic.id), body, approved: null });
+    await getDatabase().insert(heroComments).values({ hero: huijianCommentTopic.hero, body, approved: null });
   } catch (error) {
     console.error("Failed to post a Huijian comment", error);
     return "评论发布失败，请重试。";

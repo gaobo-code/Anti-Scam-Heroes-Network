@@ -3,8 +3,8 @@
 import { useActionState } from "react";
 import { approveComment } from "./actions";
 
-export default function ReviewCommentForm({ commentId }: { commentId: number }) {
-  const [error, action, pending] = useActionState(approveComment.bind(null, commentId), null);
+export default function ReviewCommentForm({ source, commentId }: { source: "hero" | "proposal"; commentId: number }) {
+  const [error, action, pending] = useActionState(approveComment.bind(null, source, commentId), null);
 
   return (
     <form className="admin-review-comment-form" action={action}>

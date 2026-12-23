@@ -421,8 +421,19 @@ body:has(.proposal-comment-dialog[open]) {
   box-shadow: 0 0 0 2px #ffbe9f26;
 }
 
-.proposal-comments-heading .criminals-comment-button {
+.proposal-comments-heading > .criminals-comment-button {
+  gap: 9px;
+  padding-inline: 16px;
   cursor: pointer;
+}
+
+.proposal-comments-heading > .criminals-comment-button::before {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat;
+  content: "";
 }
 
 .proposal-comment-actions {

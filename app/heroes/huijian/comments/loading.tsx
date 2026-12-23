@@ -1,13 +1,8 @@
-import { CommentsLayout } from "./comments-layout";
-import CommentLoading from "./comment-loading";
+import "./huijian-comments.css";
+import PageLoading from "../../../page-loading";
 
 export default function Loading() {
   return (
-    <CommentsLayout>
-      <header className="huijian-summary">
-        <div className="huijian-summary-copy"><h1>徽剑评论</h1></div>
-      </header>
-      <CommentLoading waiting />
-    </CommentsLayout>
+    <PageLoading className="huijian-discussion-page huijian-route-loading" label="正在加载徽剑评论" />
   );
 }
