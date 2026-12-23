@@ -360,7 +360,7 @@
 
 .proposal-comment-form textarea {
   width: 100%;
-  block-size: clamp(190px, calc(510px - 60vw), 330px);
+  block-size: clamp(164px, calc(484px - 60vw), 300px);
   resize: none;
   overflow-y: auto;
   scrollbar-width: none;

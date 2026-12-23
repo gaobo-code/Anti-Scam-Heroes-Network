@@ -37,7 +37,7 @@ export default function CommentForm({ proposalId, onCommentPosted }: { proposalI
             <span className="sr-only" id="comment-length-guide">{minCommentLength}–{maxProposalCommentLength} 字</span>
             <textarea
               name="body"
-              rows={6}
+              rows={5}
               required
               value={body}
               onCompositionStart={() => setBodyBeforeComposition(body)}

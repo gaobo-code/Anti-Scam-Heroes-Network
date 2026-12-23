@@ -31,7 +31,7 @@ export const defaultSupportCount = 10;
 export const maxSupportCount = 2_147_483_647;
 export const minCommentLength = 8;
 export const maxCommentLength = 100;
-export const maxProposalCommentLength = 150;
+export const maxProposalCommentLength = 130;
 
 export function getCommentLength(body: string) {
   return Array.from(body.replace(/\s/g, "")).length;
