@@ -312,6 +312,17 @@
   box-shadow: 0 20px 56px #121317bf;
 }
 
+html:has(.proposal-comment-dialog[open]),
+body:has(.proposal-comment-dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.proposal-comment-dialog,
+.proposal-comment-form textarea {
+  overscroll-behavior: contain;
+}
+
 .proposal-comment-dialog::backdrop {
   background: rgb(18 19 23 / 90%);
 }
@@ -360,7 +371,7 @@
 
 .proposal-comment-form textarea {
   width: 100%;
-  block-size: clamp(164px, calc(484px - 60vw), 300px);
+  block-size: 190px;
   resize: none;
   overflow-y: auto;
   scrollbar-width: none;
@@ -371,6 +382,37 @@
   border-radius: 10px;
   background: var(--case-bg);
   color: var(--case-text);
+}
+
+@media (max-width: 767px) {
+  .proposal-comment-form textarea {
+    block-size: clamp(160px, calc(27dvh + 16px), 196px);
+    scrollbar-width: thin;
+    scrollbar-color: #c48d7c #352a30;
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    .proposal-comment-form textarea {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    .proposal-comment-form textarea::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .proposal-comment-form textarea::-webkit-scrollbar-track {
+      margin-block: 5px;
+      border-radius: 999px;
+      background: #352a30;
+    }
+
+    .proposal-comment-form textarea::-webkit-scrollbar-thumb {
+      border: 1px solid #352a30;
+      border-radius: 999px;
+      background: #c48d7c;
+    }
+  }
 }
 
 .proposal-comment-form textarea:focus-visible {
