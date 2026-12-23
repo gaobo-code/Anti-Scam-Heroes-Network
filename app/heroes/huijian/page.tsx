@@ -74,6 +74,20 @@ export default function HuijianPage() {
             <Link className="bio-accountability-link" href="/criminals">查看罪犯页面 <span aria-hidden="true">↗</span></Link>
           </div>
         </section>
+        <section className="bio-chapter bio-comments" id="comments" aria-labelledby="bio-comments-title">
+          <div className="bio-section-label">
+            <span>05 / 评论</span>
+            <h2 id="bio-comments-title">徽剑评论</h2>
+          </div>
+          <div className="bio-prose">
+            <h3>留下你的<span>声音。</span></h3>
+            <p>谈谈你对徽剑的看法与感想。</p>
+            <Link className="bio-comments-link" href="/heroes/huijian/comments">
+              进入评论区
+              <span className="bio-comments-icon" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
       </div>
       <SiteFooter action={{ href: "/", label: "返回首页" }} />
     </main>

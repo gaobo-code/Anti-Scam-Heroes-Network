@@ -1,13 +1,11 @@
 import type { Viewport } from "next";
 import { notFound, permanentRedirect, unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
-import { getProposalComments, type ProposalCommentBatch } from "@/lib/sentencing-proposal-comments";
 import { getCachedProposalSupportCounts } from "@/lib/sentencing-proposal-counts";
 import { defaultSupportCount, findSentencingProposal, proposalAnchorId, proposalCommentsPath, proposalList } from "@/lib/sentencing-proposals";
 import { proposalCommentsMetadata } from "../../../seo";
 import SupportButton from "../../support-button";
-import CommentForm from "./comment-form";
-import CommentList from "./comment-list";
+import CommentThread from "./comment-thread";
 import { CommentsLayout } from "./comments-layout";
 
 type CommentsPageProps = {
@@ -35,7 +33,6 @@ export default async function CommentsPage(props: CommentsPageProps) {
     <ProposalComments {...props} />
   );
 }
-
 async function ProposalComments({ params }: CommentsPageProps) {
   const { proposalId } = await params;
   const proposal = findSentencingProposal(proposalId);
@@ -84,32 +81,5 @@ async function ProposalSupport({ proposalId, name }: { proposalId: string; name:
       initialCount={count}
       loadingIndicator={<span className="proposal-support-loading-icon" aria-hidden="true" />}
     />
-  );
-}
-
-async function CommentThread({ proposalId }: { proposalId: string }) {
-  let comments: ProposalCommentBatch;
-  try {
-    comments = await getProposalComments(Number(proposalId));
-  } catch (error) {
-    console.error("Failed to load sentencing proposal comments", error);
-    return <p className="proposal-comments-panel" role="alert">评论暂时无法加载，请稍后重试。</p>;
-  }
-
-  return (
-    <section className="proposal-comments-panel" aria-labelledby="comments-title">
-      <div className="proposal-comments-heading">
-        <h2 id="comments-title">全部评论</h2>
-        <CommentForm key={proposalId} proposalId={proposalId} />
-      </div>
-      {comments.records.length > 0 ? (
-        <CommentList key={`${proposalId}:${comments.records.map(({ id }) => id).join(",")}`} proposalId={proposalId} initial={comments} />
-      ) : (
-        <div className="proposal-comments-empty" role="status">
-          <span className="proposal-comments-empty-icon" aria-hidden="true" />
-          <p>还没有评论</p>
-        </div>
-      )}
-    </section>
   );
 }

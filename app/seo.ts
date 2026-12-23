@@ -30,6 +30,11 @@ export const seoPages = {
     description: "在吴恺的线上祭奠园献上一束花，写下悼词，纪念这位为揭露电信诈骗而站出来的民间反诈人士。",
     image: memorialImage,
   },
+  "/heroes/huijian/comments": {
+    title: "徽剑评论",
+    description: "查看和发表关于徽剑（吴恺）的评论，留下你的感想。",
+    image: { url: "/wukai.webp", alt: "徽剑（吴恺）生前照片" },
+  },
   "/heroes/huijian/memorial/history": {
     title: "徽剑祭奠历史",
     description: "查看吴恺的线上祭奠园的祭奠历史，包括献花记录与悼词。",

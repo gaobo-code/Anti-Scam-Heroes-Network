@@ -2,6 +2,7 @@ import { asc, isNull } from "drizzle-orm";
 import { requireAdmin } from "@/lib/admin-session";
 import { getDatabase } from "@/lib/db";
 import { sentencingProposalComments } from "@/lib/sentencing-proposal-schema.mts";
+import { huijianCommentTopic } from "@/lib/sentencing-proposals";
 import AddCommentForm from "./add-comment-form";
 import ReviewCommentForm from "./review-comment-form";
 
@@ -29,7 +30,7 @@ export default async function CommentReviewPage() {
           <thead>
             <tr>
               <th scope="col">时间</th>
-              <th scope="col" className="admin-review-proposal">主张</th>
+              <th scope="col" className="admin-review-proposal">主题</th>
               <th scope="col" className="admin-review-tribute">评论内容</th>
               <th scope="col">操作</th>
             </tr>
@@ -41,7 +42,7 @@ export default async function CommentReviewPage() {
             {records.map(({ id, proposalId, body, createdAt }) => (
               <tr key={id}>
                 <td><time dateTime={createdAt.toISOString()}>{dateTimeFormat.format(createdAt)}</time></td>
-                <td className="admin-review-proposal">{proposalId}</td>
+                <td className="admin-review-proposal">{proposalId === Number(huijianCommentTopic.id) ? huijianCommentTopic.name : proposalId}</td>
                 <td className="admin-review-tribute admin-review-comment">{body}</td>
                 <td><ReviewCommentForm commentId={id} /></td>
               </tr>

@@ -175,12 +175,14 @@
 .bio-memorial-link:hover { background:#e4f6b7; }.bio-memorial-link>span { font-size:23px; }
 .bio-profile-top>span:last-child { color:var(--lime); }
 .bio-accountability .bio-section-label > span, .bio-accountability .bio-prose h3 span { color:#edaa91; }
-.bio-accountability .bio-prose p { margin-bottom:clamp(24px,3vw,32px); }
-.bio-accountability-link {
+.bio-accountability .bio-prose p, .bio-comments .bio-prose p { margin-bottom:clamp(24px,3vw,32px); }
+.bio-accountability-link, .bio-comments-link {
   display:inline-flex;
   align-items:center;
   justify-content:space-between;
   gap:32px;
+  width:200px;
+  height:67px;
   padding:13px 24px;
   background:#edaa91;
   color:#2c211e;
@@ -192,6 +194,49 @@
 .bio-accountability-link span { font-size:24px; }
 .bio-accountability-link:hover { background:#f5c1ad; }
 .bio-accountability-link:focus-visible { outline:2px solid #edaa91; outline-offset:4px; }
+.bio-comments-link {
+  background:var(--lime);
+  color:#26352b;
+  box-shadow:inset 0 0 0 1px #26352b14;
+  transition:background-color .2s,box-shadow .2s;
+}
+.bio-comments .bio-prose h3 { margin-bottom:14px; }
+.bio-comments-icon {
+  position:relative;
+  flex:none;
+  width:24px;
+  height:19px;
+  margin-bottom:3px;
+  border:1.5px solid currentColor;
+  border-radius:7px;
+}
+.bio-comments-icon::before {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:3px;
+  height:3px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:currentColor;
+  box-shadow:-5px 0 currentColor,5px 0 currentColor;
+  content:"";
+}
+.bio-comments-icon::after {
+  position:absolute;
+  bottom:-4px;
+  left:5px;
+  width:6px;
+  height:6px;
+  border-bottom:1.5px solid currentColor;
+  border-left:1.5px solid currentColor;
+  background:var(--lime);
+  transform:skewY(-35deg);
+  content:"";
+}
+.bio-comments-link:is(:hover,:focus-visible), .bio-comments-link:is(:hover,:focus-visible) .bio-comments-icon::after { background:#e4f6b7; }
+.bio-comments-link:hover { box-shadow:0 4px 16px #d5ee911c,inset 0 0 0 1px #26352b14; }
+.bio-comments-link:focus-visible { outline:2px solid var(--lime); outline-offset:4px; }
 @media(max-width:750px) { .bio-profile-top { margin-bottom:24px; }.bio-profile-person { margin-top:0; } }
 @media(max-width:540px) {
   .bio-actions { gap:8px; }

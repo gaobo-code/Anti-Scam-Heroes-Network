@@ -302,7 +302,8 @@
   --proposal-dialog-gutter: clamp(16px, 5vw, 26px);
   inset: 0;
   width: min(520px, calc(100% - 32px));
-  max-height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 16px);
+  scrollbar-width: none;
   margin: auto;
   border: 1px solid var(--case-line);
   border-radius: 18px;
@@ -313,42 +314,6 @@
 
 .proposal-comment-dialog::backdrop {
   background: rgb(18 19 23 / 90%);
-}
-
-.proposal-comment-toast {
-  position: fixed;
-  z-index: 30;
-  inset-inline: 16px;
-  inset-block-start: max(20px, calc(env(safe-area-inset-top) + 12px));
-  display: grid;
-  justify-items: center;
-  pointer-events: none;
-}
-
-.proposal-comment-toast-message {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-  border: 1px solid #ffe1cd;
-  border-radius: 12px;
-  background: linear-gradient(120deg, #ffdcc3, #ffb89d);
-  color: #2b201c;
-  box-shadow: 0 10px 30px #121317bf;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.proposal-comment-toast-message span {
-  display: grid;
-  flex: none;
-  width: 24px;
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 50%;
-  background: #54352c;
-  color: #fff4eb;
-  font-size: .875rem;
 }
 
 .proposal-comment-form {
@@ -395,8 +360,12 @@
 
 .proposal-comment-form textarea {
   width: 100%;
-  min-block-size: 128px;
-  resize: vertical;
+  block-size: clamp(190px, calc(510px - 60vw), 330px);
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
   padding: 12px 14px;
   border: 1px solid #75656c;
   border-radius: 10px;
@@ -444,7 +413,8 @@
 }
 
 .proposal-comment-actions button[type="submit"]:hover:not(:disabled) {
-  filter: brightness(1.08);
+  border-color: #ffd4bd;
+  background: #ffd4bd;
 }
 
 .proposal-comment-form .criminals-comment-button:disabled {
@@ -462,26 +432,42 @@
 }
 
 .proposal-comment-list li {
-  position: relative;
+  --comment-inline-padding: clamp(16px, 2.5vw, 24px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 10px 24px;
-  padding: 14px clamp(16px, 2.5vw, 24px);
+  padding: 14px var(--comment-inline-padding);
   border: 1px solid var(--case-line);
   border-radius: 12px;
   background: linear-gradient(100deg, #12131770, #12131740);
 }
 
-.proposal-comment-list li::before {
+.proposal-comment-list p::before {
   position: absolute;
-  inset-block-start: 18px;
-  inset-inline-start: 0;
+  inset-block-start: calc((1lh - 20px) / 2);
+  inset-inline-start: calc(-1 * var(--comment-inline-padding));
   width: 2px;
   height: 20px;
   border-radius: 999px;
   background: #b98280;
   content: "";
+}
+
+.proposal-comment-pending {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 4px 11px;
+  border: 1px solid #e5a18a70;
+  border-radius: 7px;
+  background: linear-gradient(120deg, #79483d, #60372f);
+  box-shadow: inset 0 1px 0 #ffcfb51a;
+  color: #ffdfcd;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .045em;
+  line-height: 1.45;
+  white-space: nowrap;
 }
 
 .proposal-comment-list time {
@@ -492,6 +478,7 @@
 }
 
 .proposal-comment-list p {
+  position: relative;
   max-inline-size: 68ch;
   color: var(--case-text);
   line-height: 1.8;
@@ -509,6 +496,10 @@
 @media (min-width: 768px) {
   .proposal-comment-list li {
     grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .proposal-comment-list p {
+    max-inline-size: 95%;
   }
 
   .proposal-comment-list time {
