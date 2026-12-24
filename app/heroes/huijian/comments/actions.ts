@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { getDatabase } from "@/lib/db";
 import { getHeroComments } from "@/lib/hero-comments";
 import { heroComments } from "@/lib/hero-comment-schema.mts";
@@ -31,6 +30,5 @@ export async function postComment(hero: number, formData: FormData) {
     return "评论发布失败，请重试。";
   }
 
-  revalidatePath("/baba/comment-review");
   return "";
 }

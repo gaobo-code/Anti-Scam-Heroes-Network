@@ -77,7 +77,7 @@
 }
 
 .huijian-comments-container.huijian-comments {
-  row-gap: clamp(16px, 2.2vw, 26px);
+  row-gap: 12px;
   width: calc(100% - 64px);
 }
 

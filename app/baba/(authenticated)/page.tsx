@@ -1,61 +1,95 @@
-import { asc, isNull } from "drizzle-orm";
+import { isNull } from "drizzle-orm";
 import { requireAdmin } from "@/lib/admin-session";
 import { getDatabase } from "@/lib/db";
+import { heroComments } from "@/lib/hero-comment-schema.mts";
 import { memorialHistory } from "@/lib/memorial-schema.mts";
-import { flowers } from "../../heroes/huijian/memorial/flowers";
-import { approveMemorialOffering } from "../actions";
-import AddMemorialForm from "./add-memorial-form";
+import { sentencingProposalComments } from "@/lib/sentencing-proposal-schema.mts";
+import { findSentencingProposal, huijianCommentTopic } from "@/lib/sentencing-proposals";
+import { flowers } from "@/app/heroes/huijian/memorial/flowers";
+import AddContentDialog from "./add-content-dialog";
+import type { ReviewSource } from "./review-actions";
+import ReviewForm from "./review-form";
 
 // This route can redirect while checking the session during navigation.
 export const instant = false;
 
 const dateTimeFormat = new Intl.DateTimeFormat("zh-CN", {
-  timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit",
-  hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  timeZone: "Asia/Shanghai",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
 });
 
-export default async function DashboardPage() {
+function formatReviewDateTime(dateTime: Date) {
+  const { month, day, hour, minute } = Object.fromEntries(
+    dateTimeFormat.formatToParts(dateTime).map(({ type, value }) => [type, value]),
+  );
+  return `${month}-${day} ${hour}:${minute}`;
+}
+
+const sourceLabels = {
+  memorial: "祭奠记录",
+  proposal: "判刑主张评论",
+  hero: "英雄评论",
+};
+
+type ReviewItem = {
+  source: ReviewSource;
+  id: number;
+  dateTime: Date;
+  topic: string;
+  body: string;
+};
+
+export default async function ContentReviewPage() {
   await requireAdmin();
-  const records = await getDatabase().select().from(memorialHistory)
-    .where(isNull(memorialHistory.approved))
-    .orderBy(asc(memorialHistory.dateTime), asc(memorialHistory.id));
+  const db = getDatabase();
+  const [offerings, proposals, heroes] = await Promise.all([
+    db.select().from(memorialHistory).where(isNull(memorialHistory.approved)),
+    db.select().from(sentencingProposalComments).where(isNull(sentencingProposalComments.approved)),
+    db.select().from(heroComments).where(isNull(heroComments.approved)),
+  ]);
+
+  const items: ReviewItem[] = [
+    ...offerings.map(({ id, dateTime, flower, tribute }): ReviewItem => ({
+      source: "memorial", id, dateTime, body: tribute,
+      topic: flowers.find(({ id }) => id === flower)?.name ?? flower,
+    })),
+    ...proposals.map(({ id, createdAt, proposalId, body }): ReviewItem => ({
+      source: "proposal", id, dateTime: createdAt, body,
+      topic: findSentencingProposal(proposalId)?.name ?? `主张 #${proposalId}`,
+    })),
+    ...heroes.map(({ id, createdAt, hero, body }): ReviewItem => ({
+      source: "hero", id, dateTime: createdAt, body,
+      topic: hero === huijianCommentTopic.hero ? huijianCommentTopic.name : `英雄 #${hero}`,
+    })),
+  ];
+  items.sort((a, b) => a.dateTime.getTime() - b.dateTime.getTime() ||
+    a.source.localeCompare(b.source) || a.id - b.id);
 
   return (
-    <section className="admin-memorial" aria-labelledby="admin-memorial-title">
-      <header className="admin-memorial-heading">
-        <h2 id="admin-memorial-title">祭奠记录审核</h2>
-        <AddMemorialForm />
+    <section aria-labelledby="admin-review-title">
+      <header className="admin-review-heading">
+        <h2 className="admin-review-title" id="admin-review-title">待审核内容</h2>
+        <AddContentDialog />
       </header>
-      <div className="admin-review-scroll" role="region" aria-label="待审核记录列表" tabIndex={0}>
-      <table className="admin-review-table" aria-label="待审核祭奠记录">
-        <thead>
-          <tr>
-            <th scope="col">时间</th>
-            <th scope="col" className="admin-review-flower">鲜花</th>
-            <th scope="col" className="admin-review-tribute">悼词</th>
-            <th scope="col">操作</th>
-          </tr>
-        </thead>
-        <tbody>
-          {records.length === 0 && (
-            <tr><td colSpan={4} className="admin-review-empty">暂无待审核记录。</td></tr>
-          )}
-          {records.map((record) => (
-            <tr key={record.id}>
-              <td><time dateTime={record.dateTime.toISOString()}>{dateTimeFormat.format(record.dateTime)}</time></td>
-              <td className="admin-review-flower">{flowers.find(({ id }) => id === record.flower)?.name ?? record.flower}</td>
-              <td className="admin-review-tribute">{record.tribute}</td>
-              <td>
-                <form action={approveMemorialOffering}>
-                  <input type="hidden" name="id" value={record.id} />
-                  <button type="submit">批准</button>
-                </form>
-              </td>
-            </tr>
+      {items.length === 0 ? <p className="admin-review-empty">暂无待审核内容。</p> : (
+        <ol className="admin-review-list" role="list">
+          {items.map(({ source, id, dateTime, topic, body }) => (
+            <li className="admin-review-item" key={`${source}:${id}`}>
+              <header className="admin-review-meta">
+                <span className="admin-review-source">{sourceLabels[source]}</span>
+                <span className="admin-review-topic" title={topic}>{topic}</span>
+                <time dateTime={dateTime.toISOString()}>{formatReviewDateTime(dateTime)}</time>
+              </header>
+              <p className="admin-review-body">{body}</p>
+              <ReviewForm source={source} id={id} />
+            </li>
           ))}
-        </tbody>
-      </table>
-      </div>
+        </ol>
+      )}
     </section>
   );
 }

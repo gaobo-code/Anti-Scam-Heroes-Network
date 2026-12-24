@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { getDatabase } from "@/lib/db";
 import { getProposalComments } from "@/lib/sentencing-proposal-comments";
 import { sentencingProposalComments } from "@/lib/sentencing-proposal-schema.mts";
@@ -33,6 +32,5 @@ export async function postComment(proposalId: string, formData: FormData) {
     return "评论发布失败，请重试。";
   }
 
-  revalidatePath("/baba/comment-review");
   return "";
 }

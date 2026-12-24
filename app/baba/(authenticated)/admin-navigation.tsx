@@ -5,8 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 
 const adminPages = [
-  { href: "/baba", label: "祭奠记录审核" },
-  { href: "/baba/comment-review", label: "评论审核" },
+  { href: "/baba", label: "内容审核" },
   { href: "/baba/sentencing-proposals", label: "判刑主张" },
 ];
 
