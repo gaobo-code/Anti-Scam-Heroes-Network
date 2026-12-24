@@ -15,7 +15,6 @@ export const sentencingProposalComments = pgTable("sentencing_proposal_comments"
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   approved: boolean(),
 }, (table) => [
-  index("sentencing_proposal_comments_proposal_id_idx").on(table.proposalId),
   index("sentencing_proposal_comments_created_at_idx").on(table.createdAt),
   index("sentencing_proposal_comments_approved_idx").on(table.approved),
 ]);

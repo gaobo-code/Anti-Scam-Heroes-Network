@@ -7,7 +7,6 @@ export const heroComments = pgTable("hero_comments", {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   approved: boolean(),
 }, (table) => [
-  index("hero_comments_hero_idx").on(table.hero),
   index("hero_comments_created_at_idx").on(table.createdAt),
   index("hero_comments_approved_idx").on(table.approved),
 ]);
