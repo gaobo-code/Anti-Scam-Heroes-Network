@@ -228,16 +228,26 @@
 }
 
 .history-loading {
+  --history-loading-offset: 26px;
+  position: relative;
+  overflow: hidden;
   color: var(--accent);
-  background: radial-gradient(ellipse 194px 112px at center, #b6d88e1a, #b6d88e0d 45%, transparent);
 }
 
-.history-loading-waiting {
-  background: none;
+.history-loading:not(.history-loading-waiting)::before {
+  position: absolute;
+  top: calc(50% + var(--history-loading-offset));
+  left: 50%;
+  width: min(388px, 92%);
+  aspect-ratio: 388 / 224;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse closest-side, #b6d88e1a, #b6d88e0d 45%, transparent);
+  pointer-events: none;
+  content: "";
 }
 
 .history-loading .loading-orbit-icon {
-  translate: 0 18px;
+  translate: 0 var(--history-loading-offset);
 }
 
 .history-table-frame {
