@@ -5,27 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171c20">
   <meta name="robots" content="noindex">
-  <title>暂时无法连接网络｜反诈英雄网</title>
-  <style>
-    :root { color-scheme: dark; background: #171c20; color: #f1f2e9; font: 16px/1.7 "Microsoft YaHei", "PingFang SC", sans-serif; }
-    body { min-height: 100vh; margin: 0; display: grid; place-items: center; }
-    main { width: min(32rem, calc(100% - 3rem)); padding-block: 2rem; }
-    h1 { margin: .25rem 0; font-size: clamp(1.75rem, 6vw, 3rem); line-height: 1.2; }
-    p { color: #b3bbb6; }
-    .site-name { color: #d5ee91; font-weight: 700; }
-    button { min-height: 44px; padding: .55rem 1.2rem; border: 0; border-radius: .25rem; color: #171c20; background: #d5ee91; font: inherit; font-weight: 700; cursor: pointer; }
-    button:focus-visible { outline: 2px solid #d5ee91; outline-offset: 4px; }
-  </style>
+  <title>网络连接中断｜反诈英雄网</title>
+  <link rel="stylesheet" href="/exception-screen.css">
 </head>
-<body>
-  <main>
-    <p class="site-name">反诈英雄网</p>
-    <h1>暂时无法连接网络</h1>
-    <p>网络恢复后，重试即可打开当前页面。</p>
-    <button type="button" id="retry">重试</button>
-  </main>
+<body style="margin: 0; background: #171c20; color: #f1f2e9">
+  <div class="exception-screen">
+    <header class="exception-header">
+      <div class="exception-brand">
+        <img src="/brand-light.webp" alt="" width="40" height="40">
+        <span>反诈英雄网</span>
+      </div>
+    </header>
+    <main class="exception-main">
+      <div class="exception-copy">
+        <h1>暂时连不上网络</h1>
+        <p class="exception-description">请检查 Wi-Fi 或移动数据连接，网络恢复后即可重试。</p>
+        <div class="exception-actions">
+          <a class="exception-primary" href="/" id="retry">重新连接 <span aria-hidden="true">↻</span></a>
+        </div>
+      </div>
+      <div class="exception-visual" aria-hidden="true">
+        <span class="exception-mark exception-mark--offline"><i></i></span>
+      </div>
+    </main>
+  </div>
   <script>
-    document.getElementById("retry").addEventListener("click", () => location.reload());
+    if (location.pathname !== "/offline.html") {
+      const retry = document.getElementById("retry");
+      retry.href = location.href;
+      retry.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        location.reload();
+      });
+    }
   </script>
 </body>
 </html>

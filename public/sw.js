@@ -1,12 +1,18 @@
 const cachePrefix = "fanzhahero-offline-";
-const cacheName = `${cachePrefix}v1`;
+const cacheName = `${cachePrefix}v8`;
 const offlinePage = "/offline.html";
+const offlineAssets = new Set([
+  "/exception-screen.css",
+  "/brand-light.webp",
+]);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(cacheName);
-      await cache.add(new Request(offlinePage, { cache: "reload" }));
+      await cache.addAll([offlinePage, ...offlineAssets].map(
+        (path) => new Request(path, { cache: "reload" }),
+      ));
       await self.skipWaiting();
     })(),
   );
@@ -27,8 +33,17 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-  if (request.mode !== "navigate" || request.method !== "GET" ||
-      new URL(request.url).origin !== self.location.origin) return;
+  const { origin, pathname } = new URL(request.url);
+  if (request.method !== "GET" || origin !== self.location.origin) return;
+
+  if (request.mode !== "navigate") {
+    if (offlineAssets.has(pathname)) {
+      event.respondWith(
+        caches.match(pathname, { cacheName }).then((asset) => asset ?? fetch(request)),
+      );
+    }
+    return;
+  }
 
   event.respondWith(
     fetch(request).catch(async () => {
