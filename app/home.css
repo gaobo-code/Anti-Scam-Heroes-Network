@@ -302,7 +302,7 @@
   text-decoration:underline;
   text-underline-offset:3px;
 }
-.landing-friend-link:hover .landing-friend-link-action { background:#325648; }
+.landing-friend-link:hover .landing-friend-link-action { background-color:#325648; }
 .landing-friends-dialog .landing-friend-link:focus-visible {
   outline-color:#3b654f;
   outline-offset:-4px;
@@ -352,8 +352,14 @@
   .landing-friend-link-action {
     padding-inline:17px;
     border:1px solid #3d5c4b;
-    background:linear-gradient(145deg, #315241, #213e32);
+    background:linear-gradient(145deg, #315241, transparent) #213e32;
     box-shadow:inset 0 1px 0 #ffffff1c, 0 3px 7px #183a292b;
+    transition:background-color .2s, border-color .2s, box-shadow .2s;
+  }
+  .landing-friend-link:is(:hover, :focus-visible) .landing-friend-link-action {
+    background-color:#4c715a;
+    border-color:#78946a;
+    box-shadow:inset 0 1px 0 #ffffff38, 0 4px 10px #183a2940;
   }
 }
 @media(max-width:460px) {
