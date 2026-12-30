@@ -54,35 +54,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <style id="proposal-support-state" />
         <script dangerouslySetInnerHTML={{ __html: proposalSupportBootstrap }} />
         <style id="refresh-layout" />
-        <script dangerouslySetInnerHTML={{ __html: `
+        <script dangerouslySetInnerHTML={{
+          __html: `
           if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
-            const previousRestoration = history.scrollRestoration;
-            history.scrollRestoration = "manual";
-
+           
             const { pathname, search, hash } = location;
-            if (pathname === "/criminals" && hash) {
+            if (hash) {
               history.replaceState(history.state, "", pathname + search);
             }
-
-            const isHistoryOrComments = pathname === "/heroes/huijian/memorial/history" ||
-              pathname.startsWith("/criminals/comments/");
-            const isMobile = matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)").matches;
-            const refreshLayout = isHistoryOrComments && isMobile
-              ? document.getElementById("refresh-layout")?.sheet : null;
-            // Keep the first paint out of the old scroll range while the document finishes reloading.
-            refreshLayout?.insertRule(".history-page, .proposal-comments-page { position: fixed; inset: 0 0 auto; }");
-
-            const resetScroll = () => {
-              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-              // The browser can still adjust the scroll position after pageshow.
-              requestAnimationFrame(() => {
-                window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-                refreshLayout?.deleteRule(0);
-                history.scrollRestoration = previousRestoration;
-              });
-            };
-
-            window.addEventListener("pageshow", resetScroll, { once: true });
           }
         ` }} />
       </head>
