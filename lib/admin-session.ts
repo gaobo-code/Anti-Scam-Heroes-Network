@@ -4,7 +4,6 @@ import { createHash, randomBytes } from "node:crypto";
 import { and, eq, gt, lte, sql } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { connection } from "next/server";
 import { administrators, administratorSessions } from "./admin-schema.mts";
 import { getDatabase } from "./db";
 
@@ -53,7 +52,6 @@ export async function endAdminSession() {
 }
 
 export async function requireAdmin() {
-  await connection();
   const token = await readSessionToken();
   if (!token) redirect("/baba/login");
 

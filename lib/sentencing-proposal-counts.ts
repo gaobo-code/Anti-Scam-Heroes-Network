@@ -15,7 +15,7 @@ export async function getProposalSupportCounts() {
 export async function getCachedProposalSupportCounts() {
   "use cache";
 
-  cacheLife({ stale: 0, revalidate: 60, expire: 300 });
+  cacheLife("max");
   cacheTag(proposalSupportCacheTag);
   return getProposalSupportCounts();
 }

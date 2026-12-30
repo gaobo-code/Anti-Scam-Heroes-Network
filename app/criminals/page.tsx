@@ -1,18 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { unstable_rethrow } from "next/navigation";
-import { connection } from "next/server";
 import type { CSSProperties, ReactNode } from "react";
-import { getCachedProposalSupportCounts } from "@/lib/sentencing-proposal-counts";
 import { getProposalCommentCounts } from "@/lib/sentencing-proposal-comments";
-import { defaultSupportCount, proposalAnchorId, proposalCommentsPath, sentencingProposals } from "@/lib/sentencing-proposals";
+import { proposalAnchorId, proposalCommentsPath, sentencingProposals } from "@/lib/sentencing-proposals";
 import { pageMetadata } from "../seo";
 import SiteFooter from "../site-footer";
 import SiteHeader from "../site-header";
 import LiuRenLink from "./liu-ren-link";
-import ProposalAnchorScroll from "./proposal-anchor-scroll";
 import { caseReport, liuRenInvestigation } from "./sources";
-import SupportButton from "./support-button";
+import ProposalSupport from "./proposal-support";
 import { verdictGroups } from "./verdicts";
 import "./criminals.css";
 
@@ -30,13 +26,12 @@ const cases = {
 };
 
 type CaseSectionProps = (typeof cases)[keyof typeof cases] & {
-  counts: ReadonlyMap<string, number>;
   commentCount?: number;
   children: ReactNode;
   records?: ReactNode;
 };
 
-function CaseSection({ id, legacyId, label, name, title, statuses, statements, children, records, counts, commentCount }: CaseSectionProps) {
+function CaseSection({ id, legacyId, label, name, title, statuses, statements, children, records, commentCount }: CaseSectionProps) {
   return (
     <section id={legacyId} aria-labelledby={`${legacyId}-title`} className="criminals-card">
       <header className="criminals-card-heading">
@@ -71,7 +66,7 @@ function CaseSection({ id, legacyId, label, name, title, statuses, statements, c
           <div className="criminals-proposal-text">
             {statements.map((statement) => <p key={statement}>{statement}</p>)}
           </div>
-          <SupportButton caseId={id} caseLabel={label} initialCount={counts.get(id) ?? defaultSupportCount} />
+          <ProposalSupport proposalId={id} name={label} />
         </div>
       </div>
     </section>
@@ -120,29 +115,10 @@ function VerdictTable() {
 }
 
 export default async function CriminalsPage() {
-  await connection();
-  let counts: ReadonlyMap<string, number>;
-  const commentCountsRequest = getProposalCommentCounts().catch((error) => {
+  const commentCounts = await getProposalCommentCounts().catch((error) => {
     console.error("Failed to load sentencing proposal comment counts", error);
     return null;
   });
-  try {
-    counts = await getCachedProposalSupportCounts();
-  } catch (error) {
-    unstable_rethrow(error);
-    if (error instanceof Error && error.name === "AbortError") throw error;
-    console.error("Failed to load sentencing proposal support counts", error);
-    return (
-      <main className="criminals-page">
-        <div className="criminals-container">
-          <h1>罪犯名单暂时无法显示</h1>
-          <p role="alert">支持人数读取失败，请重新加载。</p>
-          <form action="/criminals" method="get"><button className="criminals-source" type="submit">重新加载</button></form>
-        </div>
-      </main>
-    );
-  }
-  const commentCounts = await commentCountsRequest;
 
   return (
     <div className="criminals-page">
@@ -157,7 +133,7 @@ export default async function CriminalsPage() {
         </section>
 
         <div className="criminals-cases">
-          <CaseSection {...cases.liu} counts={counts} commentCount={commentCounts ? commentCounts.get(cases.liu.id) ?? 0 : undefined}>
+          <CaseSection {...cases.liu} commentCount={commentCounts ? commentCounts.get(cases.liu.id) ?? 0 : undefined}>
             <div className="criminals-gallery criminals-liu-gallery">
               <a href="/criminals/liu-ren-1.webp" target="_blank" rel="noopener" aria-label="在新标签页查看刘忍第一张照片原图">
                 <Image src="/criminals/liu-ren-1.webp" alt="刘忍的资料照片，会场画面" loading="eager" fill sizes="(max-width: 720px) 45vw, 390px" />
@@ -171,7 +147,7 @@ export default async function CriminalsPage() {
             <a className="criminals-source" href={liuRenInvestigation} target="_blank" rel="noopener">来源：界面新闻对刘忍与金贝园区的调查</a>
           </CaseSection>
 
-          <CaseSection {...cases.major} counts={counts} commentCount={commentCounts ? commentCounts.get(cases.major.id) ?? 0 : undefined}>
+          <CaseSection {...cases.major} commentCount={commentCounts ? commentCounts.get(cases.major.id) ?? 0 : undefined}>
             <p>据裁定书相关报道，“少校”通过境外加密平台发布悬赏，金额从 30 万元增至 100 万元，要求逼问吴恺公众号的幕后人员并删除相关文章，向接单者提供了吴恺的住址和车牌等信息。</p>
             <p>截至二审审结，其姓名、性别及所在地点均未查实。已到案人员均未与其线下见面。</p>
             <a className="criminals-source" href={followUpReport} target="_blank" rel="noopener">来源：界面新闻对庭审的跟进报道</a>
@@ -179,7 +155,6 @@ export default async function CriminalsPage() {
 
           <CaseSection
             {...cases.zhao}
-            counts={counts}
             commentCount={commentCounts ? commentCounts.get(cases.zhao.id) ?? 0 : undefined}
             records={<VerdictTable />}
           >
@@ -199,12 +174,11 @@ export default async function CriminalsPage() {
             </div>
           </CaseSection>
 
-          <CaseSection {...cases.rumor} counts={counts} commentCount={commentCounts ? commentCounts.get(cases.rumor.id) ?? 0 : undefined}>
+          <CaseSection {...cases.rumor} commentCount={commentCounts ? commentCounts.get(cases.rumor.id) ?? 0 : undefined}>
             <p>据界面新闻引述知情者说法，吴恺遇害后，有人向其支付宝账户转入 1.1 万元，并在境外平台传播收款截图，声称吴恺因敲诈勒索被警方带走。材料中的转账者及传播者身份尚未核实。</p>
             <a className="criminals-source" href={rumorReport} target="_blank" rel="noopener">来源：界面新闻发布的知情者说法</a>
           </CaseSection>
         </div>
-        <ProposalAnchorScroll />
       </main>
 
       <SiteFooter action={{ href: "/heroes/huijian#accountability", label: "返回徽剑生平" }} />

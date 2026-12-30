@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cacheLife } from "next/cache";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { getDatabase } from "./db";
@@ -33,6 +34,14 @@ export async function getHeroComments(hero: number, beforeId?: number) {
     })),
     hasMore: rows.length > commentsPageSize,
   };
+}
+
+// Cache the initial public page; moderation actions invalidate its route.
+export async function getCachedHeroComments(hero: number) {
+  "use cache";
+
+  cacheLife("max");
+  return getHeroComments(hero);
 }
 
 export type HeroCommentBatch = Awaited<ReturnType<typeof getHeroComments>>;

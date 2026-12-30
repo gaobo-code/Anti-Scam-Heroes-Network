@@ -51,7 +51,16 @@ type SupportButtonProps = {
   loadingIndicator?: ReactNode;
 };
 
-export default function SupportButton({ caseId, caseLabel, initialCount, loadingIndicator = "读取中…" }: SupportButtonProps) {
+export default function SupportButton({
+  caseId,
+  caseLabel,
+  initialCount,
+  loadingIndicator = (
+    <svg className="criminals-support-spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="42 15" />
+    </svg>
+  ),
+}: SupportButtonProps) {
   const storageKey = proposalSupportStorageKey(caseId);
   const snapshot = useSyncExternalStore<SupportStatus | SupportChange | null>(subscribe, () => {
     const status = getSupport(storageKey);

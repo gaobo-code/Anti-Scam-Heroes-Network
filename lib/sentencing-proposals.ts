@@ -27,7 +27,7 @@ export function proposalSupportStorageKey(id: string) {
   return `huijian-case-support:${findSentencingProposal(id)?.legacyId ?? id}`;
 }
 
-export const defaultSupportCount = 10;
+export const defaultSupportCount = 0;
 export const maxSupportCount = 2_147_483_647;
 export const minCommentLength = 8;
 export const maxCommentLength = 150;

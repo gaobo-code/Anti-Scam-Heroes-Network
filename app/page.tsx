@@ -60,6 +60,7 @@ export default function Home() {
               <figure className="landing-tribute-image">
                 <Image
                   src="/memorial-landscape.webp"
+                  loading="eager"
                   alt="松树与银杏掩映着湖面，远处是雾中的山峦"
                   fill
                   sizes={tributeImageSizes}

@@ -1,10 +1,8 @@
 import type { Viewport } from "next";
-import { notFound, permanentRedirect, unstable_rethrow } from "next/navigation";
-import { connection } from "next/server";
-import { getCachedProposalSupportCounts } from "@/lib/sentencing-proposal-counts";
-import { defaultSupportCount, findSentencingProposal, proposalAnchorId, proposalCommentsPath, proposalList } from "@/lib/sentencing-proposals";
+import { notFound, permanentRedirect } from "next/navigation";
+import { findSentencingProposal, proposalAnchorId, proposalCommentsPath, proposalList } from "@/lib/sentencing-proposals";
 import { proposalCommentsMetadata } from "../../../seo";
-import SupportButton from "../../support-button";
+import ProposalSupport from "../../proposal-support";
 import CommentThread from "./comment-thread";
 import { CommentsLayout } from "./comments-layout";
 
@@ -26,14 +24,7 @@ export async function generateMetadata({ params }: CommentsPageProps) {
   return proposalCommentsMetadata(proposal);
 }
 
-export default async function CommentsPage(props: CommentsPageProps) {
-  await connection();
-
-  return (
-    <ProposalComments {...props} />
-  );
-}
-async function ProposalComments({ params }: CommentsPageProps) {
+export default async function CommentsPage({ params }: CommentsPageProps) {
   const { proposalId } = await params;
   const proposal = findSentencingProposal(proposalId);
   if (!proposal) notFound();
@@ -49,7 +40,7 @@ async function ProposalComments({ params }: CommentsPageProps) {
           </div>
         </div>
         <div className="proposal-summary-support">
-          <ProposalSupport proposalId={proposal.id} name={proposal.name} />
+          <ProposalSupport proposalId={proposal.id} name={proposal.name} loadingIndicator={<span className="proposal-support-loading-icon" aria-hidden="true" />} />
         </div>
       </header>
       <div className="proposal-comments-thread" id="comments">
@@ -60,26 +51,5 @@ async function ProposalComments({ params }: CommentsPageProps) {
         <CommentThread proposalId={proposal.id} />
       </div>
     </CommentsLayout>
-  );
-}
-
-async function ProposalSupport({ proposalId, name }: { proposalId: string; name: string }) {
-  let count: number;
-  try {
-    count = (await getCachedProposalSupportCounts()).get(proposalId) ?? defaultSupportCount;
-  } catch (error) {
-    unstable_rethrow(error);
-    if (error instanceof Error && error.name === "AbortError") throw error;
-    console.error("Failed to load sentencing proposal support counts", error);
-    return <p role="alert">支持人数暂时无法加载。</p>;
-  }
-
-  return (
-    <SupportButton
-      caseId={proposalId}
-      caseLabel={name}
-      initialCount={count}
-      loadingIndicator={<span className="proposal-support-loading-icon" aria-hidden="true" />}
-    />
   );
 }

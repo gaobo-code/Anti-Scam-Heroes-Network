@@ -1,13 +1,19 @@
 import "server-only";
 
+import { cacheLife, cacheTag } from "next/cache";
 import { and, count, desc, eq, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { getDatabase } from "./db";
 import { sentencingProposalComments } from "./sentencing-proposal-schema.mts";
 
 const commentsPageSize = 20;
+export const proposalCommentsCacheTag = "sentencing-proposal-comments";
 
 export async function getProposalCommentCounts() {
+  "use cache";
+
+  cacheLife("max");
+  cacheTag(proposalCommentsCacheTag);
   const rows = await getDatabase().select({
     proposalId: sentencingProposalComments.proposalId,
     total: count(),
@@ -43,6 +49,15 @@ export async function getProposalComments(proposalId: number, beforeId?: number)
     })),
     hasMore: rows.length > commentsPageSize,
   };
+}
+
+// Cache the initial public page; moderation actions invalidate the comments tag.
+export async function getCachedProposalComments(proposalId: number) {
+  "use cache";
+
+  cacheLife("max");
+  cacheTag(proposalCommentsCacheTag);
+  return getProposalComments(proposalId);
 }
 
 export type ProposalCommentBatch = Awaited<ReturnType<typeof getProposalComments>>;

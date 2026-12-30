@@ -1,5 +1,4 @@
 import type { Viewport } from "next";
-import { connection } from "next/server";
 import { huijianCommentTopic } from "@/lib/sentencing-proposals";
 import { pageMetadata } from "../../../seo";
 import { CommentsLayout } from "./comments-layout";
@@ -9,9 +8,7 @@ import CommentHeading from "./comment-heading";
 export const metadata = pageMetadata("/heroes/huijian/comments");
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 
-export default async function HuijianCommentsPage() {
-  await connection();
-
+export default function HuijianCommentsPage() {
   return (
     <CommentsLayout>
       <CommentHeading />

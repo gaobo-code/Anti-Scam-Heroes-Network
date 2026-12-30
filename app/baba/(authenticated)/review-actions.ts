@@ -1,12 +1,13 @@
 "use server";
 
 import { and, eq, isNull } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { requireAdmin } from "@/lib/admin-session";
 import { getDatabase } from "@/lib/db";
 import { heroComments } from "@/lib/hero-comment-schema.mts";
 import { memorialHistory } from "@/lib/memorial-schema.mts";
 import { saveMemorialOffering } from "@/lib/save-memorial-offering";
+import { proposalCommentsCacheTag } from "@/lib/sentencing-proposal-comments";
 import { sentencingProposalComments } from "@/lib/sentencing-proposal-schema.mts";
 import {
   findSentencingProposal, getCommentLength, huijianCommentTopic,
@@ -60,6 +61,7 @@ export async function addApprovedContent(formData: FormData): Promise<string | n
   if ("hero" in topic) {
     revalidatePath(topic.path);
   } else {
+    updateTag(proposalCommentsCacheTag);
     revalidatePath("/criminals");
     revalidatePath(proposalCommentsPath(topic.id));
   }
@@ -104,6 +106,7 @@ export async function reviewContent(
   } else if (source === "hero") {
     revalidatePath(huijianCommentTopic.path);
   } else if (updated.proposalId !== undefined) {
+    updateTag(proposalCommentsCacheTag);
     revalidatePath("/criminals");
     revalidatePath(proposalCommentsPath(String(updated.proposalId)));
   }
