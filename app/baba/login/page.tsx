@@ -73,7 +73,7 @@ export default function AdminLoginPage() {
           <Link className={`
             admin-back w-fit text-[var(--admin-muted)] items-center gap-2 text-[.875rem] inline-flex
             hover:text-[var(--admin-accent)] [.admin-sidebar_&]:mt-auto [.admin-sidebar_&]:p-2.5
-            max-[720.001px]:[.admin-sidebar_&]:hidden
+            max-720:[.admin-sidebar_&]:hidden
           `} href="/"><span aria-hidden="true">←</span> 返回网站</Link>
         </section>
       </div>

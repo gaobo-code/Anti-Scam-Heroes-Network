@@ -57,17 +57,17 @@ export default function LiuRenPage({ searchParams }: LiuRenPageProps) {
       `}>
         <section className={`
           criminals-hero isolate
-          max-[720.001px]:[background:radial-gradient(at_110%_96%,#623e3b_0%,#392831_40%,#0000_82%),#24232a]
+          max-720:[background:radial-gradient(at_110%_96%,#623e3b_0%,#392831_40%,#0000_82%),#24232a]
           [background:radial-gradient(at_98%_120%,#8b5346_0%,#462a31_42%,#0000_75%),linear-gradient(115deg,#26252d,#1b1920_60%)]
           [border:1px_solid_#49383f] rounded-[clamp(18px,2.7vw,32px)] items-center
-          max-[600.001px]:min-h-[calc(133.1px_+_1.18*clamp(34px,4.5vw,54px))]
+          max-600:min-h-[calc(133.1px_+_1.18*clamp(34px,4.5vw,54px))]
           min-h-[calc(93.1px_+_1.18*clamp(34px,4.5vw,54px)_+_2*clamp(24px,3vw,38px))] py-4 px-[clamp(20px,5.8vw,74px)]
           grid relative overflow-hidden [&::before]:-z-1 [&::before]:[content:""]
           [&::before]:[background:repeating-linear-gradient(135deg,#0000_0_21px,#ffe6db13_21px_22px)]
           [&::before]:absolute [&::before]:inset-0 [&::before]:[mask-image:linear-gradient(90deg,#0000_45%,#000)]
           [&::after]:-z-1 [&::after]:[aspect-ratio:1] [&::after]:[content:""] [&::after]:[border:1px_solid_#ffd7bd54]
-          [&::after]:rounded-full max-[720.001px]:[&::after]:w-[75%] [&::after]:w-[59%] [&::after]:absolute
-          [&::after]:top-[53%] max-[720.001px]:[&::after]:right-[-31%] [&::after]:right-[-12%]
+          [&::after]:rounded-full max-720:[&::after]:w-[75%] [&::after]:w-[59%] [&::after]:absolute
+          [&::after]:top-[53%] max-720:[&::after]:right-[-31%] [&::after]:right-[-12%]
           [&::after]:[transform:translateY(-50%)]
           [&::after]:[box-shadow:0_0_0_32px_#ffd7bd10,0_0_0_64px_#ffd7bd0c,0_0_0_96px_#ffd7bd07] [&_h1]:tracking-[-.04em]
           [&_h1]:[margin-block:8px_0] max-md:[&_h1]:text-[clamp(3rem,8.1vw,6.75rem)] [&_h1]:text-[clamp(3rem,6vw,5rem)]

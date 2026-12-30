@@ -45,14 +45,14 @@ export default function AdminNavigation({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <nav className={`admin-desktop-nav max-[720.001px]:hidden`} aria-label="后台导航">{links}</nav>
+      <nav className={`admin-desktop-nav max-720:hidden`} aria-label="后台导航">{links}</nav>
       <button
         ref={trigger}
         type="button"
         className={`
           admin-menu-trigger [border:1px_solid_var(--admin-border)] min-h-10 text-[var(--admin-accent)] rounded-[8px]
-          max-[720.001px]:flex-none max-[720.001px]:items-center max-[720.001px]:gap-1.5 py-1.5 px-2.5 text-[.875rem]
-          font-bold max-[720.001px]:inline-flex hidden
+          max-720:flex-none max-720:items-center max-720:gap-1.5 py-1.5 px-2.5 text-[.875rem]
+          font-bold max-720:inline-flex hidden
         `}
         aria-haspopup="dialog"
         aria-controls="admin-menu"
@@ -71,8 +71,8 @@ export default function AdminNavigation({ children }: { children: ReactNode }) {
           pr-[max(16px,_env(safe-area-inset-right))] pb-4 pl-4 [border:0]
           [border-inline-start:1px_solid_var(--admin-border)] text-[var(--admin-ink)] overscroll-contain bg-[#fff] m-0
           fixed [inset:0_0_0_auto] [box-shadow:-12px_0_36px_#171b3229] [&::backdrop]:bg-[#171b3273]
-          max-[720.001px]:[&[open]]:pb-[max(16px,_env(safe-area-inset-bottom))] max-[720.001px]:[&[open]]:flex-col
-          max-[720.001px]:[&[open]]:flex
+          max-720:[&[open]]:pb-[max(16px,_env(safe-area-inset-bottom))] max-720:[&[open]]:flex-col
+          max-720:[&[open]]:flex
         `}
         aria-labelledby="admin-menu-title"
         onClose={() => trigger.current?.focus({ preventScroll: true })}

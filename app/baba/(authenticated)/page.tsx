@@ -83,7 +83,7 @@ export default async function ContentReviewPage() {
           {items.map(({ source, id, dateTime, topic, body }) => (
             <li className={`
               admin-review-item [border:1px_solid_var(--admin-border)] [overflow-wrap:anywhere] bg-[#fafaff] rounded-[12px]
-              max-[720.001px]:grid-cols-[minmax(0,1fr)] grid-cols-[minmax(0,1fr)_auto] gap-y-2 gap-x-5 max-[720.001px]:p-3
+              max-720:grid-cols-[minmax(0,1fr)] grid-cols-[minmax(0,1fr)_auto] gap-y-2 gap-x-5 max-720:p-3
               p-4 grid
             `} key={`${source}:${id}`}>
               <header className={`

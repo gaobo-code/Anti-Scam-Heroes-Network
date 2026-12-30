@@ -21,7 +21,7 @@ export function CommentsLayout({ backHref, children }: { backHref: string; child
         <SiteHeader action={back} />
         <main className={`
           criminals-container proposal-comments [.criminals-container&]:gap-y-3
-          max-[600.001px]:[.criminals-container&]:w-[calc(100%_-_32px)]
+          max-600:[.criminals-container&]:w-[calc(100%_-_32px)]
           max-md:[.criminals-container&]:w-[calc(100%_-_64px)] [.criminals-container&]:w-full
           md:[.criminals-container&]:max-w-360 md:[.criminals-container&]:px-[5%] [&_h2]:font-bold
           [--case-module-gap:clamp(20px,_2.25vw,_32px)] [--case-section-gap:clamp(12px,_1.6vw,_20px)]
@@ -45,13 +45,13 @@ export function CommentsLoadingPage() {
         min-w-0 grid relative overflow-hidden [box-shadow:0_12px_30px_#09090c40] [&::before]:[content:""]
         [&::before]:[background:linear-gradient(#ffc3a0,#b67783)] [&::before]:w-[3px] [&::before]:absolute
         [&::before]:[inset:0_auto_0_0] [&_h1]:text-[var(--case-accent)] [&_h1]:tracking-[.12em] [&_h1]:items-center
-        [&_h1]:gap-2.5 max-[767.001px]:[&_h1]:text-[.8125rem] [&_h1]:text-[.875rem] [&_h1]:font-[650]
+        [&_h1]:gap-2.5 max-767:[&_h1]:text-[.8125rem] [&_h1]:text-[.875rem] [&_h1]:font-[650]
         [&_h1]:leading-[1.4] [&_h1]:flex [&_h1::after]:[content:""] [&_h1::after]:bg-[#c58c85] [&_h1::after]:w-7
         [&_h1::after]:h-[1px] md:[&:has(>_.proposal-summary-support)]:grid-cols-[minmax(0,1fr)_minmax(260px,29%)]
       `}>
         <div className={`
           proposal-summary-copy min-w-0 py-[clamp(20px,_3vw,_32px)] px-[var(--proposal-inset)]
-          max-[767.001px]:py-[clamp(17px,2.6vw,20px)]
+          max-767:py-[clamp(17px,2.6vw,20px)]
         `}>
           <h1>判决主张</h1>
         </div>

@@ -22,10 +22,10 @@ export default function QqGroup({ placement }: { placement: "header" | "content"
           <span className={`
             qq-group-number max-md:[.bio-container_>_.qq-group--content_&]:tracking-[.06em]
             max-md:[.bio-container_>_.qq-group--content_&]:text-[15px]
-            max-[767.001px]:[.landing-home_>_.qq-group--content_&]:text-[inherit]
-            max-[767.001px]:[.landing-home_>_.qq-group--content_&]:tracking-[.04em]
-            max-[767.001px]:[.landing-home_>_.qq-group--content_&]:[background:linear-gradient(#d5ee9159,#d5ee9159)_0/1px_70%_no-repeat]
-            max-[767.001px]:[.landing-home_>_.qq-group--content_&]:[padding-inline-start:var(--qq-strip-gap)]
+            max-767:[.landing-home_>_.qq-group--content_&]:text-[inherit]
+            max-767:[.landing-home_>_.qq-group--content_&]:tracking-[.04em]
+            max-767:[.landing-home_>_.qq-group--content_&]:[background:linear-gradient(#d5ee9159,#d5ee9159)_0/1px_70%_no-repeat]
+            max-767:[.landing-home_>_.qq-group--content_&]:[padding-inline-start:var(--qq-strip-gap)]
             text-[var(--qq-accent)] tabular-nums select-all [font:600_14px/1.25_Consolas,monospace]
             [.qq-group--header_&]:text-[#e6c0cc] [.qq-group--header_&]:tracking-[.08em] [.qq-group--header_&]:text-[12px]
             [.qq-group--header_&]:leading-[1] max-md:[.qq-group--content_&]:tracking-[.04em]
@@ -44,14 +44,14 @@ export default function QqGroup({ placement }: { placement: "header" | "content"
       max-md:[.bio-container_>_&]:[border-block:1px_solid_#c1d5a32b] max-md:[.bio-container_>_&]:rounded-none
       max-md:[.bio-container_>_&]:gap-y-1.5 max-md:[.bio-container_>_&]:gap-x-3 max-md:[.bio-container_>_&]:m-0
       max-md:[.bio-container_>_&]:py-2 max-md:[.bio-container_>_&]:px-2.5 max-md:[.bio-container_>_&]:text-[14px]
-      max-[767.001px]:[.landing-home_>_&]:[--qq-strip-gap:clamp(10px,_3.6vw,_16px)]
-      max-[767.001px]:[.landing-home_>_&]:justify-center max-[767.001px]:[.landing-home_>_&]:gap-y-1.5
-      max-[767.001px]:[.landing-home_>_&]:gap-x-[var(--qq-strip-gap)] max-[767.001px]:[.landing-home_>_&]:py-2
-      max-[767.001px]:[.landing-home_>_&]:px-[var(--landing-gutter)] max-[767.001px]:[.landing-home_>_&]:[border:0]
-      max-[767.001px]:[.landing-home_>_&]:text-[var(--landing-ribbon-font-size)]
-      max-[767.001px]:[.landing-home_>_&]:[background:linear-gradient(#29362d,#222d27)]
-      max-[767.001px]:[.landing-home_>_&]:[border-block-end:1px_solid_#d5ee9129]
-      max-[767.001px]:[.landing-home_>_&]:rounded-none max-[767.001px]:[.landing-home_>_&]:m-0
+      max-767:[.landing-home_>_&]:[--qq-strip-gap:clamp(10px,_3.6vw,_16px)]
+      max-767:[.landing-home_>_&]:justify-center max-767:[.landing-home_>_&]:gap-y-1.5
+      max-767:[.landing-home_>_&]:gap-x-[var(--qq-strip-gap)] max-767:[.landing-home_>_&]:py-2
+      max-767:[.landing-home_>_&]:px-[var(--landing-gutter)] max-767:[.landing-home_>_&]:[border:0]
+      max-767:[.landing-home_>_&]:text-[var(--landing-ribbon-font-size)]
+      max-767:[.landing-home_>_&]:[background:linear-gradient(#29362d,#222d27)]
+      max-767:[.landing-home_>_&]:[border-block-end:1px_solid_#d5ee9129]
+      max-767:[.landing-home_>_&]:rounded-none max-767:[.landing-home_>_&]:m-0
       [--qq-accent:var(--lime,#d5ee91)] text-[#edf2e7] [border:1px_solid_#d5ee9140]
       max-md:[border-inline-start:3px_solid_var(--qq-accent)]
       max-md:[background:radial-gradient(at_100%_0,#d5ee911a,#0000_75%),#232d26]
@@ -65,12 +65,12 @@ export default function QqGroup({ placement }: { placement: "header" | "content"
           max-md:[.bio-container_>_.qq-group--content_&]:[border:0] max-md:[.bio-container_>_.qq-group--content_&]:w-7
           max-md:[.bio-container_>_.qq-group--content_&]:h-7 max-md:[.bio-container_>_.qq-group--content_&_img]:w-6
           max-md:[.bio-container_>_.qq-group--content_&_img]:h-6
-          max-[767.001px]:[.landing-home_>_.qq-group--content_&]:[background:0_0]
-          max-[767.001px]:[.landing-home_>_.qq-group--content_&]:[border:0]
-          max-[767.001px]:[.landing-home_>_.qq-group--content_&]:w-6
-          max-[767.001px]:[.landing-home_>_.qq-group--content_&]:h-7
-          max-[767.001px]:[.landing-home_>_.qq-group--content_&_img]:w-6
-          max-[767.001px]:[.landing-home_>_.qq-group--content_&_img]:h-6
+          max-767:[.landing-home_>_.qq-group--content_&]:[background:0_0]
+          max-767:[.landing-home_>_.qq-group--content_&]:[border:0]
+          max-767:[.landing-home_>_.qq-group--content_&]:w-6
+          max-767:[.landing-home_>_.qq-group--content_&]:h-7
+          max-767:[.landing-home_>_.qq-group--content_&_img]:w-6
+          max-767:[.landing-home_>_.qq-group--content_&_img]:h-6
           [background:radial-gradient(circle_at_30%_20%,#374638,#252f28_74%)] [border:1px_solid_#d5ee9138] rounded-full
           flex-none [place-items:center] w-9 h-9 grid
         `}>{icon}</span>
@@ -82,10 +82,10 @@ export default function QqGroup({ placement }: { placement: "header" | "content"
       <span className={`
         qq-group-number max-md:[.bio-container_>_.qq-group--content_&]:tracking-[.06em]
         max-md:[.bio-container_>_.qq-group--content_&]:text-[15px]
-        max-[767.001px]:[.landing-home_>_.qq-group--content_&]:text-[inherit]
-        max-[767.001px]:[.landing-home_>_.qq-group--content_&]:tracking-[.04em]
-        max-[767.001px]:[.landing-home_>_.qq-group--content_&]:[background:linear-gradient(#d5ee9159,#d5ee9159)_0/1px_70%_no-repeat]
-        max-[767.001px]:[.landing-home_>_.qq-group--content_&]:[padding-inline-start:var(--qq-strip-gap)]
+        max-767:[.landing-home_>_.qq-group--content_&]:text-[inherit]
+        max-767:[.landing-home_>_.qq-group--content_&]:tracking-[.04em]
+        max-767:[.landing-home_>_.qq-group--content_&]:[background:linear-gradient(#d5ee9159,#d5ee9159)_0/1px_70%_no-repeat]
+        max-767:[.landing-home_>_.qq-group--content_&]:[padding-inline-start:var(--qq-strip-gap)]
         text-[var(--qq-accent)] tabular-nums select-all [font:600_14px/1.25_Consolas,monospace]
         [.qq-group--header_&]:text-[#e6c0cc] [.qq-group--header_&]:tracking-[.08em] [.qq-group--header_&]:text-[12px]
         [.qq-group--header_&]:leading-[1] max-md:[.qq-group--content_&]:tracking-[.04em]

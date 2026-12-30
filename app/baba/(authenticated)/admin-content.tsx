@@ -15,8 +15,8 @@ export default function AdminContent({ children }: { children: ReactNode }) {
     [&[data-admin-page="content-review"]]:[scrollbar-color:#7d7899_#f4f3fa]
     [&[data-admin-page="content-review"]]:py-[clamp(14px,2.5vh,24px)]
     [&[data-admin-page="content-review"]]:overflow-y-auto
-    max-[720.001px]:[&[data-admin-page="sentencing-proposals"]]:px-5
+    max-720:[&[data-admin-page="sentencing-proposals"]]:px-5
     [&[data-admin-page="sentencing-proposals"]]:overflow-auto
-    min-[720.001px]:[&[data-admin-page="sentencing-proposals"]]:[padding-inline-start:calc(clamp(16px,3vw,32px)_+_16px)]
+    min-720:[&[data-admin-page="sentencing-proposals"]]:[padding-inline-start:calc(clamp(16px,3vw,32px)_+_16px)]
   `} data-admin-page={segment ?? "content-review"}>{children}</main>;
 }

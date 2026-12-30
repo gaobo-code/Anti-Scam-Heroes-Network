@@ -29,7 +29,7 @@ export function CommentsLayout({ children }: { children: ReactNode }) {
           [--case-section-gap:clamp(12px,_1.6vw,_20px)] gap-[var(--case-module-gap)]
           max-md:w-[min(1160px,_calc(100%_-_2_*_var(--case-gutter)))] w-[calc(min(100%,1440px)_-_10%)]
           py-[var(--case-module-gap)] mx-auto grid [.huijian-comments-container&]:gap-y-3
-          max-[600.001px]:[.huijian-comments-container&]:w-[calc(100%_-_32px)]
+          max-600:[.huijian-comments-container&]:w-[calc(100%_-_32px)]
           max-md:[.huijian-comments-container&]:w-[calc(100%_-_64px)] [.huijian-comments-container&]:w-full
           md:[.huijian-comments-container&]:max-w-360 md:[.huijian-comments-container&]:px-[5%]
         `}>

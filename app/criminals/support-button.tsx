@@ -119,7 +119,7 @@ export default function SupportButton({
     <div className={`
       criminals-support [.proposal-summary-support_&]:[border:0] [.proposal-summary-support_&]:p-0
       [.proposal-summary-support_&_button]:rounded-[8px] [.proposal-summary-support_&_button]:min-w-25
-      max-[767.001px]:[.proposal-summary-support_&_button]:text-[.9375rem]
+      max-767:[.proposal-summary-support_&_button]:text-[.9375rem]
       [.proposal-summary-support_&_button[data-loading-proposal]]:opacity-100 [border-top:1px_solid_#f3b9a334]
       flex-wrap justify-between items-center gap-y-2.5 gap-x-3.5 pt-[15px] flex
       [&_button]:[--supported-background:#ffbe9f13] [&_button]:[--supported-border:#a2756a]

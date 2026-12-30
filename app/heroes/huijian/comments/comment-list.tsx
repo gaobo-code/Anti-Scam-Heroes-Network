@@ -111,7 +111,7 @@ function CommentListContent({ hero, initial }: { hero: number; initial: HeroComm
           [&_p::before]:rounded-full [&_p::before]:w-0.5 [&_p::before]:h-5 [&_p::before]:absolute
           [&_p::before]:[inset-block-start:calc(.5lh_-_10px)]
           [&_p::before]:[inset-inline-start:calc(-1_*_var(--comment-inline-padding))] [&_time]:text-[var(--case-muted)]
-          [&_time]:tabular-nums max-[767.001px]:[&_time]:[border-top:1px_solid_#d7b9c31a] max-[767.001px]:[&_time]:pt-2
+          [&_time]:tabular-nums max-767:[&_time]:[border-top:1px_solid_#d7b9c31a] max-767:[&_time]:pt-2
           md:[&_time]:pt-[3px] [&_time]:text-[.8125rem] [&_time]:leading-[1.6] md:[&_time]:[text-align:end]
           md:[&_time]:whitespace-nowrap max-md:[&_p]:[max-inline-size:68ch] [&_p]:[max-inline-size:95%]
           [&_p]:text-[var(--case-text)] [&_p]:whitespace-pre-wrap [&_p]:[overflow-wrap:anywhere] [&_p]:leading-[1.8]

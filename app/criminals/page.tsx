@@ -111,8 +111,8 @@ function CaseSection({ id, legacyId, label, name, title, statuses, statements, c
       </header>
       <div className={`
         criminals-case-grid items-start gap-y-[var(--case-section-gap)] gap-x-[clamp(18px,_3vw,_34px)]
-        max-[720.001px]:grid-cols-[minmax(0,1fr)] grid-cols-[minmax(0,1fr)_minmax(265px,.46fr)] grid
-        max-[720.001px]:[&_>_*]:[grid-area:auto/1]
+        max-720:grid-cols-[minmax(0,1fr)] grid-cols-[minmax(0,1fr)_minmax(265px,.46fr)] grid
+        max-720:[&_>_*]:[grid-area:auto/1]
       `}>
         <div className={`
           criminals-case-details [grid-area:1/1] min-w-0 [&_p]:text-[var(--case-muted)] [&_p]:mt-3.5 [&_p]:mr-0
@@ -121,7 +121,7 @@ function CaseSection({ id, legacyId, label, name, title, statuses, statements, c
         {records}
         <div className={`
           criminals-proposal [background:linear-gradient(145deg,#3e2a30,#2c2329_78%)] [border:1px_solid_#75524e]
-          rounded-[16px] [grid-area:1/2] max-[720.001px]:mt-2 p-[clamp(16px,2.2vw,25px)] [&_h3]:text-[var(--case-accent)]
+          rounded-[16px] [grid-area:1/2] max-720:mt-2 p-[clamp(16px,2.2vw,25px)] [&_h3]:text-[var(--case-accent)]
           [&_h3]:tracking-[.08em] [&_h3]:[scroll-margin-block-start:clamp(128px,20svh,208px)] [&_h3]:text-[.875rem]
           [&_h3]:font-[650]
         `}>
@@ -157,12 +157,12 @@ function VerdictTable() {
         <table className={`
           criminals-table [table-layout:fixed] text-left w-full
           [&_:is(th,_td)]:[border-bottom:1px_solid_var(--case-line)] [&_:is(th,_td)]:[vertical-align:top]
-          [&_:is(th,_td)]:py-[13px] [&_:is(th,_td)]:px-[clamp(10px,2.15vw,26px)] max-[460.001px]:[&_:is(th,_td)]:px-2
+          [&_:is(th,_td)]:py-[13px] [&_:is(th,_td)]:px-[clamp(10px,2.15vw,26px)] max-460:[&_:is(th,_td)]:px-2
           [&_thead_th]:text-[var(--case-muted)] [&_thead_th]:bg-[#25232b] [&_thead_th]:text-[.875rem]
-          [&_thead_th]:font-[650] max-[460.001px]:[&_thead_th:first-child]:w-[24%] [&_thead_th:first-child]:w-[20%]
-          max-[460.001px]:[&_thead_th:last-child]:w-[30%] [&_thead_th:last-child]:w-[28%]
+          [&_thead_th]:font-[650] max-460:[&_thead_th:first-child]:w-[24%] [&_thead_th:first-child]:w-[20%]
+          max-460:[&_thead_th:last-child]:w-[30%] [&_thead_th:last-child]:w-[28%]
           [&_tbody:last-child_tr:last-child_>_*]:[border-bottom:0]
-          max-[460.001px]:[&_tbody_th[scope="row"]]:text-[.875rem]
+          max-460:[&_tbody_th[scope="row"]]:text-[.875rem]
         `} aria-labelledby="verdicts-title">
           <thead>
             <tr>
@@ -190,7 +190,7 @@ function VerdictTable() {
                       {priorConviction && <span>有前科</span>}
                     </div>
                   </td>
-                  <td className={`criminals-sentence max-[460.001px]:text-[.875rem] font-[650]`}>{sentence}</td>
+                  <td className={`criminals-sentence max-460:text-[.875rem] font-[650]`}>{sentence}</td>
                 </tr>
               ))}
             </tbody>
@@ -224,17 +224,17 @@ export default function CriminalsPage() {
       `}>
         <section className={`
           criminals-hero isolate
-          max-[720.001px]:[background:radial-gradient(at_110%_96%,#623e3b_0%,#392831_40%,#0000_82%),#24232a]
+          max-720:[background:radial-gradient(at_110%_96%,#623e3b_0%,#392831_40%,#0000_82%),#24232a]
           [background:radial-gradient(at_98%_120%,#8b5346_0%,#462a31_42%,#0000_75%),linear-gradient(115deg,#26252d,#1b1920_60%)]
           [border:1px_solid_#49383f] rounded-[clamp(18px,2.7vw,32px)] items-center
-          max-[600.001px]:min-h-[calc(133.1px_+_1.18*clamp(34px,4.5vw,54px))]
+          max-600:min-h-[calc(133.1px_+_1.18*clamp(34px,4.5vw,54px))]
           min-h-[calc(93.1px_+_1.18*clamp(34px,4.5vw,54px)_+_2*clamp(24px,3vw,38px))] py-4 px-[clamp(20px,5.8vw,74px)]
           grid relative overflow-hidden [&::before]:-z-1 [&::before]:[content:""]
           [&::before]:[background:repeating-linear-gradient(135deg,#0000_0_21px,#ffe6db13_21px_22px)]
           [&::before]:absolute [&::before]:inset-0 [&::before]:[mask-image:linear-gradient(90deg,#0000_45%,#000)]
           [&::after]:-z-1 [&::after]:[aspect-ratio:1] [&::after]:[content:""] [&::after]:[border:1px_solid_#ffd7bd54]
-          [&::after]:rounded-full max-[720.001px]:[&::after]:w-[75%] [&::after]:w-[59%] [&::after]:absolute
-          [&::after]:top-[53%] max-[720.001px]:[&::after]:right-[-31%] [&::after]:right-[-12%]
+          [&::after]:rounded-full max-720:[&::after]:w-[75%] [&::after]:w-[59%] [&::after]:absolute
+          [&::after]:top-[53%] max-720:[&::after]:right-[-31%] [&::after]:right-[-12%]
           [&::after]:[transform:translateY(-50%)]
           [&::after]:[box-shadow:0_0_0_32px_#ffd7bd10,0_0_0_64px_#ffd7bd0c,0_0_0_96px_#ffd7bd07] [&_h1]:tracking-[-.04em]
           [&_h1]:[margin-block:8px_0] max-md:[&_h1]:text-[clamp(3rem,8.1vw,6.75rem)] [&_h1]:text-[clamp(3rem,6vw,5rem)]
@@ -290,12 +290,12 @@ export default function CriminalsPage() {
             records={<VerdictTable />}
           >
             <div className={`
-              criminals-zhao-profile max-[460.001px]:grid-cols-[minmax(0,1fr)] grid-cols-[minmax(110px,172px)_minmax(0,1fr)]
+              criminals-zhao-profile max-460:grid-cols-[minmax(0,1fr)] grid-cols-[minmax(110px,172px)_minmax(0,1fr)]
               items-start gap-[clamp(14px,2.4vw,26px)] grid
             `}>
               <div className={`
                 criminals-gallery criminals-zhao-gallery [border:1px_solid_var(--case-line)] [aspect-ratio:660/774]
-                rounded-[14px] max-[460.001px]:max-w-35 grid overflow-hidden [&_a]:[cursor:zoom-in] [&_a]:bg-[#302932]
+                rounded-[14px] max-460:max-w-35 grid overflow-hidden [&_a]:[cursor:zoom-in] [&_a]:bg-[#302932]
                 [&_a]:min-w-0 [&_a]:relative [&_a]:overflow-hidden [&_a:focus-visible]:z-1
                 [&_a:focus-visible]:[outline-offset:-4px] [&_img]:object-contain [&_img]:[object-position:center_36%]
                 motion-safe:[&_img]:[transition:transform_.26s] motion-safe:[&_a:hover_img]:[transform:scale(1.045)]

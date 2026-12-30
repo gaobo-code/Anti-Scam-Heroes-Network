@@ -13,7 +13,7 @@ export default function SiteFooter({ action }: SiteFooterProps) {
     <footer className={`
       site-footer text-[#b3bbb6] tracking-normal [border-top:1px_solid_#ffffff20] flex-wrap justify-between
       items-center gap-y-3 gap-x-6 w-[min(1296px,90%)] min-h-0 my-0 mx-auto py-6 px-0 text-[13px] font-normal flex
-      max-[680.001px]:[&_p]:[order:1] max-[680.001px]:[&_p]:w-full [&_p]:m-0
+      max-680:[&_p]:[order:1] max-680:[&_p]:w-full [&_p]:m-0
     `}>
       <Link href="/" className={`site-footer-brand text-[#e6eadd] items-center gap-2 min-h-11 text-[16px] font-bold inline-flex`} aria-label="反诈英雄网首页">
         <Image src="/brand-light.webp" alt="" width={26} height={26} />

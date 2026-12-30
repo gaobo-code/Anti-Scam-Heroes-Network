@@ -21,22 +21,22 @@ export default function FriendlyLinks() {
         onClick={() => dialog.current?.showModal()}
       >
         <span className={`
-          site-header-friends-icon flex-none w-4 h-4 max-[600.001px]:hidden block relative [transform:rotate(-35deg)]
+          site-header-friends-icon flex-none w-4 h-4 max-600:hidden block relative [transform:rotate(-35deg)]
           [&::before]:[content:""] [&::before]:[border:1.5px_solid] [&::before]:rounded-[4px] [&::before]:w-[9px]
           [&::before]:h-[7px] [&::before]:my-auto [&::before]:absolute [&::before]:inset-y-0
           [&::before]:[inset-inline-start:0] [&::after]:[content:""] [&::after]:[border:1.5px_solid]
           [&::after]:rounded-[4px] [&::after]:w-[9px] [&::after]:h-[7px] [&::after]:my-auto [&::after]:absolute
           [&::after]:inset-y-0 [&::after]:[inset-inline-end:0]
         `} aria-hidden="true" />
-        <span className={`site-header-friends-label max-[600.001px]:[text-underline-offset:.3em] max-[600.001px]:[text-decoration:underline_2px]`}>友情链接</span>
+        <span className={`site-header-friends-label max-600:[text-underline-offset:.3em] max-600:[text-decoration:underline_2px]`}>友情链接</span>
       </button>
       <dialog
         ref={dialog}
         className={`
           landing-friends-dialog overscroll-contain [scrollbar-width:thin] [scrollbar-color:#829687_transparent]
           [background:var(--friendly-links-surface)] text-[#273b30] [border:1px_solid_#42584b]
-          max-[460.001px]:rounded-[22px] rounded-[24px] max-[460.001px]:w-[min(420px,100%_-_20px)]
-          max-md:w-[min(500px,100%_-_24px)] w-[min(512px,100%_-_24px)] max-[460.001px]:max-h-[calc(100dvh_-_20px)]
+          max-460:rounded-[22px] rounded-[24px] max-460:w-[min(420px,100%_-_20px)]
+          max-md:w-[min(500px,100%_-_24px)] w-[min(512px,100%_-_24px)] max-460:max-h-[calc(100dvh_-_20px)]
           max-h-[calc(100dvh_-_24px)] m-auto p-0 fixed inset-0 overflow-auto
           [box-shadow:0_28px_84px_#08140cc2,0_3px_12px_#08140c4d] md:[--friends-side-padding:28px]
           [&::backdrop]:[backdrop-filter:blur(5px)] [&::backdrop]:bg-[#0d1914ad]
@@ -52,36 +52,36 @@ export default function FriendlyLinks() {
         }}
       >
         <div className={`
-          landing-friends-panel bg-[#274238] max-[460.001px]:grid-rows-[auto_minmax(0,1fr)_auto]
-          max-[460.001px]:max-h-[calc(100dvh_-_22px)] max-[460.001px]:grid
+          landing-friends-panel bg-[#274238] max-460:grid-rows-[auto_minmax(0,1fr)_auto]
+          max-460:max-h-[calc(100dvh_-_22px)] max-460:grid
         `}>
           <div className={`
             landing-friends-heading text-[#f4f6ed]
-            max-[460.001px]:[background:radial-gradient(145px_106px_at_50%_33%,#94ae9073,#0000),linear-gradient(140deg,#203a32,#253f34_60%,#314a3d)]
+            max-460:[background:radial-gradient(145px_106px_at_50%_33%,#94ae9073,#0000),linear-gradient(140deg,#203a32,#253f34_60%,#314a3d)]
             max-md:[background:radial-gradient(at_78%_72%,#9fb79b68,#0000_55%),linear-gradient(124deg,#1d332f,#213b33_58%,#3b584b)]
             [background:radial-gradient(156px_112px_at_calc(100%_-_112px)_67%,#acc3a675,#88a38b36_56%,#0000),linear-gradient(122deg,#203732,#263f36_61%,#426152)]
-            max-[460.001px]:grid-cols-[minmax(0,1fr)] max-md:grid-cols-[minmax(0,1fr)_clamp(104px,23vw,144px)]
-            grid-cols-[minmax(0,1fr)_150px] max-[460.001px]:[place-items:end_center] max-[460.001px]:gap-1.5 gap-3.5
-            max-[460.001px]:min-h-auto max-md:min-h-42 min-h-44 max-[460.001px]:pt-[11px] max-[460.001px]:pr-4
-            max-[460.001px]:pb-4 max-[460.001px]:pl-4 max-md:pt-4 max-md:pr-13 max-md:pb-0 max-md:pl-5.5 pt-4.5 pr-[53px]
-            pb-0 pl-[var(--friends-side-padding)] grid relative min-[460.001px]:items-end [&_h2]:text-[var(--lime)]
-            [&_h2]:tracking-[-.035em] max-[460.001px]:[&_h2]:[text-indent:0] max-md:[&_h2]:[text-indent:-.38em]
-            [&_h2]:[text-indent:-.48em] [&_h2]:whitespace-nowrap max-[460.001px]:[&_h2]:text-center
-            max-[460.001px]:[&_h2]:[grid-row:1] [&_h2]:m-0 max-[460.001px]:[&_h2]:[padding-block-end:0]
+            max-460:grid-cols-[minmax(0,1fr)] max-md:grid-cols-[minmax(0,1fr)_clamp(104px,23vw,144px)]
+            grid-cols-[minmax(0,1fr)_150px] max-460:[place-items:end_center] max-460:gap-1.5 gap-3.5
+            max-460:min-h-auto max-md:min-h-42 min-h-44 max-460:pt-[11px] max-460:pr-4
+            max-460:pb-4 max-460:pl-4 max-md:pt-4 max-md:pr-13 max-md:pb-0 max-md:pl-5.5 pt-4.5 pr-[53px]
+            pb-0 pl-[var(--friends-side-padding)] grid relative min-460:items-end [&_h2]:text-[var(--lime)]
+            [&_h2]:tracking-[-.035em] max-460:[&_h2]:[text-indent:0] max-md:[&_h2]:[text-indent:-.38em]
+            [&_h2]:[text-indent:-.48em] [&_h2]:whitespace-nowrap max-460:[&_h2]:text-center
+            max-460:[&_h2]:[grid-row:1] [&_h2]:m-0 max-460:[&_h2]:[padding-block-end:0]
             max-md:[&_h2]:[padding-block-end:15px] [&_h2]:[padding-block-end:0]
-            max-[460.001px]:[&_h2]:text-[clamp(18px,6.2vw,23px)] [&_h2]:text-[clamp(20px,4.7vw,28px)] [&_h2]:font-extrabold
+            max-460:[&_h2]:text-[clamp(18px,6.2vw,23px)] [&_h2]:text-[clamp(20px,4.7vw,28px)] [&_h2]:font-extrabold
             [&_h2]:leading-[1.17] [&_form]:z-3 [&_form]:m-0 [&_form]:absolute [&_form]:[inset-block-start:5px]
             [&_form]:[inset-inline-end:5px]
           `}>
             <div className={`
-              landing-friends-identity max-[460.001px]:[grid-row:2] self-center max-[460.001px]:justify-items-center
-              md:justify-items-start max-[460.001px]:gap-1 md:gap-2.5 min-w-0 max-[460.001px]:grid md:grid
+              landing-friends-identity max-460:[grid-row:2] self-center max-460:justify-items-center
+              md:justify-items-start max-460:gap-1 md:gap-2.5 min-w-0 max-460:grid md:grid
               md:[padding-block-end:14px]
             `}>
               <p className={`
-                landing-friends-site-date text-[#cbdcc9] max-[460.001px]:[grid-row:2] max-[460.001px]:m-0 md:m-0
-                max-[460.001px]:text-[13px] md:text-[13px] max-[460.001px]:leading-[1.4] md:leading-[1.4] max-[460.001px]:block
-                max-md:hidden block md:tracking-[.045em] md:whitespace-nowrap max-[460.001px]:[&_time]:tabular-nums
+                landing-friends-site-date text-[#cbdcc9] max-460:[grid-row:2] max-460:m-0 md:m-0
+                max-460:text-[13px] md:text-[13px] max-460:leading-[1.4] md:leading-[1.4] max-460:block
+                max-md:hidden block md:tracking-[.045em] md:whitespace-nowrap max-460:[&_time]:tabular-nums
               `}>
                 网站成立于 <time dateTime="2025-11-18">2025年11月18日</time>
               </p>
@@ -89,9 +89,9 @@ export default function FriendlyLinks() {
             </div>
             <div className={`
               landing-friend-portrait z-2 [aspect-ratio:1]
-              max-[460.001px]:[background:linear-gradient(155deg,#e8edda,#bccfbd)] max-[460.001px]:[border:1px_solid_#d3e4c8]
-              max-[460.001px]:rounded-full max-[460.001px]:[grid-row:1] max-[460.001px]:w-18 w-full relative overflow-hidden
-              max-[460.001px]:[box-shadow:0_0_0_3px_#d2e2c329] max-[460.001px]:[mask-image:none]
+              max-460:[background:linear-gradient(155deg,#e8edda,#bccfbd)] max-460:[border:1px_solid_#d3e4c8]
+              max-460:rounded-full max-460:[grid-row:1] max-460:w-18 w-full relative overflow-hidden
+              max-460:[box-shadow:0_0_0_3px_#d2e2c329] max-460:[mask-image:none]
               [mask-image:linear-gradient(#000_81%,#0000),linear-gradient(90deg,#000_calc(100%_-_12px),#0000)]
               [mask-composite:intersect] md:[margin-block-end:4px]
             `}>
@@ -116,27 +116,27 @@ export default function FriendlyLinks() {
             </form>
           </div>
           <div className={`
-            landing-friends-content z-1 max-[460.001px]:overscroll-contain max-[460.001px]:[scrollbar-width:thin]
-            max-[460.001px]:[scrollbar-color:#829687_transparent]
+            landing-friends-content z-1 max-460:overscroll-contain max-460:[scrollbar-width:thin]
+            max-460:[scrollbar-color:#829687_transparent]
             max-md:[background:linear-gradient(145deg,#fdfbf4,#f5f7ed)]
-            [background:linear-gradient(155deg,#fdfcf6,#f6f7ee)] max-[460.001px]:[border-radius:17px_17px_0_0]
+            [background:linear-gradient(155deg,#fdfcf6,#f6f7ee)] max-460:[border-radius:17px_17px_0_0]
             max-md:[border-radius:19px_19px_0_0] [border-radius:21px_21px_0_0] max-md:gap-[9px] gap-3
-            max-[460.001px]:min-h-0 max-[460.001px]:mt-[-8px] mt-[-10px] max-[460.001px]:pt-[15px] max-[460.001px]:pr-4
-            max-[460.001px]:pb-3.5 max-[460.001px]:pl-4 max-md:pt-5.5 max-md:pr-6 max-md:pb-[17px] max-md:pl-6 pt-5.5
+            max-460:min-h-0 max-460:mt-[-8px] mt-[-10px] max-460:pt-[15px] max-460:pr-4
+            max-460:pb-3.5 max-460:pl-4 max-md:pt-5.5 max-md:pr-6 max-md:pb-[17px] max-md:pl-6 pt-5.5
             pr-[var(--friends-side-padding)] pb-[19px] pl-[var(--friends-side-padding)] grid relative
-            max-[460.001px]:overflow-auto [&_p]:text-[#354239] [&_p]:tracking-[.025em] [&_p]:whitespace-pre-wrap [&_p]:m-0
-            [&_p]:text-[16px] max-[460.001px]:[&_p]:leading-[1.68] [&_p]:leading-[1.81] focus-visible:[outline-offset:-2px]
+            max-460:overflow-auto [&_p]:text-[#354239] [&_p]:tracking-[.025em] [&_p]:whitespace-pre-wrap [&_p]:m-0
+            [&_p]:text-[16px] max-460:[&_p]:leading-[1.68] [&_p]:leading-[1.81] focus-visible:[outline-offset:-2px]
             focus-visible:[outline:2px_solid_#55765e]
           `} id="friend-site-introduction" role="region" aria-label="网站介绍" tabIndex={0}>
             {siteIntroduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
           <a
             className={`
-              landing-friend-link text-[#496253] max-[460.001px]:z-2 max-[460.001px]:bg-[#edf3e8] bg-[#eff3e9]
+              landing-friend-link text-[#496253] max-460:z-2 max-460:bg-[#edf3e8] bg-[#eff3e9]
               [border-top:1px_solid_#dce4d7] justify-between items-center gap-3 max-md:min-h-15.5 min-h-16.5
-              max-[460.001px]:py-2 max-[460.001px]:px-4 max-md:py-2 max-md:px-6 py-2.5 px-[var(--friends-side-padding)]
-              no-underline [transition:background-color_.2s] flex max-[460.001px]:relative
-              max-[460.001px]:[box-shadow:0_-4px_12px_#213d290d] hover:bg-[#e7eee1]
+              max-460:py-2 max-460:px-4 max-md:py-2 max-md:px-6 py-2.5 px-[var(--friends-side-padding)]
+              no-underline [transition:background-color_.2s] flex max-460:relative
+              max-460:[box-shadow:0_-4px_12px_#213d290d] hover:bg-[#e7eee1]
               [.landing-friends-dialog_&:focus-visible]:[outline-offset:-4px]
               [.landing-friends-dialog_&:focus-visible]:[outline-color:#3b654f]
             `}
@@ -152,7 +152,7 @@ export default function FriendlyLinks() {
             `}>{siteHostname}</span>
             <span className={`
               landing-friend-link-action text-[#f6f8ee] whitespace-nowrap max-md:bg-[#244337]
-              [background:#213e32_linear-gradient(145deg,#315241,#0000)] max-[460.001px]:rounded-[16px] rounded-[14px]
+              [background:#213e32_linear-gradient(145deg,#315241,#0000)] max-460:rounded-[16px] rounded-[14px]
               shrink-0 items-center gap-2.5 min-h-11 py-[7px] px-[15px] text-[15px] font-[750] leading-[1.3]
               max-md:[transition:background-color_.2s] [transition:background-color_.2s,border-color_.2s,box-shadow_.2s]
               inline-flex md:[border:1px_solid_#3d5c4b] md:px-[17px]

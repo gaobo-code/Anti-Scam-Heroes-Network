@@ -57,10 +57,10 @@ export default function CommentForm({ hero, onCommentPosted }: { hero: number; o
       >
         <form className={`
           huijian-comment-form [&_textarea]:overscroll-contain [&_textarea]:w-full [&_textarea]:resize-none
-          max-[767.001px]:[&_textarea]:[scrollbar-width:thin] [&_textarea]:[scrollbar-width:none]
+          max-767:[&_textarea]:[scrollbar-width:thin] [&_textarea]:[scrollbar-width:none]
           [&_textarea]:[overflow-wrap:anywhere] [&_textarea]:[background:var(--case-bg)]
-          max-[767.001px]:[&_textarea]:[block-size:clamp(160px,27dvh_+_16px,196px)] [&_textarea]:[block-size:190px]
-          [&_textarea]:text-[var(--case-text)] max-[767.001px]:[&_textarea]:[scrollbar-color:#9fb676_#303b2d]
+          max-767:[&_textarea]:[block-size:clamp(160px,27dvh_+_16px,196px)] [&_textarea]:[block-size:190px]
+          [&_textarea]:text-[var(--case-text)] max-767:[&_textarea]:[scrollbar-color:#9fb676_#303b2d]
           [&_textarea]:[border:1px_solid_#75656c] [&_textarea]:rounded-[10px] [&_textarea]:py-3 [&_textarea]:px-3.5
           [&_textarea]:leading-[1.65] [&_textarea]:overflow-y-auto min-w-0 grid [&_h2]:text-[1.3rem]
           [&_h2]:leading-[1.35] [&_textarea:focus-visible]:[border-color:var(--case-accent)]

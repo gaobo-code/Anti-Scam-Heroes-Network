@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+@theme {
+  /* Keep every breakpoint in px so Tailwind sorts responsive variants by width. */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Preserve the existing boundaries, including the inclusive-width offsets. */
+  --breakpoint-320: 320.001px;
+  --breakpoint-380: 380.001px;
+  --breakpoint-460: 460.001px;
+  --breakpoint-540: 540.001px;
+  --breakpoint-600: 600.001px;
+  --breakpoint-680: 680.001px;
+  --breakpoint-720: 720.001px;
+  --breakpoint-750: 750.001px;
+  --breakpoint-751: 751px;
+  --breakpoint-767: 767.001px;
+  --breakpoint-850: 850.001px;
+  --breakpoint-1050: 1050.001px;
+  --breakpoint-1100: 1100.001px;
+}
+
 @layer base {
   :root {
     --blue: #173f68;
