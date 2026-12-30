@@ -22,7 +22,7 @@ export default function QqGroup({ placement }: { placement: "header" | "content"
           <span className={`
             qq-group-number max-md:[.bio-container_>_.qq-group--content_&]:tracking-[.06em]
             max-md:[.bio-container_>_.qq-group--content_&]:text-[15px]
-            max-767:[.landing-home_>_.qq-group--content_&]:text-[inherit]
+            max-767:[.landing-home_>_.qq-group--content_&]:text-[length:inherit]
             max-767:[.landing-home_>_.qq-group--content_&]:tracking-[.04em]
             max-767:[.landing-home_>_.qq-group--content_&]:[background:linear-gradient(#d5ee9159,#d5ee9159)_0/1px_70%_no-repeat]
             max-767:[.landing-home_>_.qq-group--content_&]:[padding-inline-start:var(--qq-strip-gap)]
@@ -48,7 +48,7 @@ export default function QqGroup({ placement }: { placement: "header" | "content"
       max-767:[.landing-home_>_&]:justify-center max-767:[.landing-home_>_&]:gap-y-1.5
       max-767:[.landing-home_>_&]:gap-x-[var(--qq-strip-gap)] max-767:[.landing-home_>_&]:py-2
       max-767:[.landing-home_>_&]:px-[var(--landing-gutter)] max-767:[.landing-home_>_&]:[border:0]
-      max-767:[.landing-home_>_&]:text-[var(--landing-ribbon-font-size)]
+      max-767:[.landing-home_>_&]:text-[length:var(--landing-ribbon-font-size)]
       max-767:[.landing-home_>_&]:[background:linear-gradient(#29362d,#222d27)]
       max-767:[.landing-home_>_&]:[border-block-end:1px_solid_#d5ee9129]
       max-767:[.landing-home_>_&]:rounded-none max-767:[.landing-home_>_&]:m-0
@@ -82,7 +82,7 @@ export default function QqGroup({ placement }: { placement: "header" | "content"
       <span className={`
         qq-group-number max-md:[.bio-container_>_.qq-group--content_&]:tracking-[.06em]
         max-md:[.bio-container_>_.qq-group--content_&]:text-[15px]
-        max-767:[.landing-home_>_.qq-group--content_&]:text-[inherit]
+        max-767:[.landing-home_>_.qq-group--content_&]:text-[length:inherit]
         max-767:[.landing-home_>_.qq-group--content_&]:tracking-[.04em]
         max-767:[.landing-home_>_.qq-group--content_&]:[background:linear-gradient(#d5ee9159,#d5ee9159)_0/1px_70%_no-repeat]
         max-767:[.landing-home_>_.qq-group--content_&]:[padding-inline-start:var(--qq-strip-gap)]

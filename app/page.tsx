@@ -119,11 +119,11 @@ export default function Home() {
       </section>
       <div className={`
         landing-ribbon whitespace-nowrap [background:var(--lime)] text-[#243127]
-        max-767:text-[var(--landing-ribbon-font-size)] text-[22px] font-bold max-767:justify-center
+        max-767:text-[length:var(--landing-ribbon-font-size)] text-[22px] font-bold max-767:justify-center
         justify-around items-center max-767:gap-2.5 gap-8 max-767:py-[13px] max-767:px-2.5
-        py-4.5 px-6 flex overflow-hidden max-767:[&_i]:text-[inherit] [&_i]:text-[30px] [&_i]:not-italic
+        py-4.5 px-6 flex overflow-hidden max-767:[&_i]:text-[length:inherit] [&_i]:text-[30px] [&_i]:not-italic
         [&>span:nth-of-type(2)]:[font:800_22px/1.5_Arial,sans-serif]
-        max-767:[&>span:nth-of-type(2)]:text-[inherit] max-767:[&>:nth-child(n+4)]:hidden
+        max-767:[&>span:nth-of-type(2)]:text-[length:inherit] max-767:[&>:nth-child(n+4)]:hidden
       `} aria-hidden="true"><span>铭记英雄</span><i>✳</i><span>REMEMBER THE BRAVE</span><i>✳</i><span>不忘牺牲，守护正义</span><i>✳</i><span>铭记英雄</span></div>
       <QqGroup placement="content" />
       <section className={`

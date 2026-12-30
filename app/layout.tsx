@@ -49,7 +49,12 @@ const proposalSupportBootstrap = `(() => {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="zh-CN" data-scroll-behavior="smooth" className="scroll-smooth [scrollbar-gutter:stable] motion-reduce:scroll-auto">
+    <html lang="zh-CN" data-scroll-behavior="smooth" className={`
+      scroll-smooth [scrollbar-gutter:stable] motion-reduce:scroll-auto data-[memorial-active]:scroll-auto
+      max-xl:data-[memorial-active]:h-full max-xl:data-[memorial-active]:overflow-hidden
+      max-xl:data-[memorial-active]:overscroll-none max-xl:data-[memorial-active]:[&_body]:h-full
+      max-xl:data-[memorial-active]:[&_body]:overflow-hidden max-xl:data-[memorial-active]:[&_body]:overscroll-none
+    `}>
       <head>
         <style id="proposal-support-state" />
         <script dangerouslySetInnerHTML={{ __html: proposalSupportBootstrap }} />

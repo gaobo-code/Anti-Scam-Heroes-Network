@@ -694,5 +694,13 @@ export default function Memorial3D({ ritual, selected, offerings, nextSlot, revi
     return()=>{disposed=true;cleanup();};
   },[onSceneStatus]);
 
-  return <div className="webgl-memorial" ref={mountRef}><div className="webgl-depth-hint">移动指针 · 环望纪念园</div></div>;
+  return <div className={`
+    webgl-memorial absolute inset-0 z-0 overflow-hidden bg-[linear-gradient(#8ba9af,#d8d3b8)] max-xl:relative
+    max-xl:inset-auto max-xl:col-start-1 max-xl:row-start-1 max-xl:h-full max-xl:min-h-0 max-xl:w-full
+    [&_canvas]:block [&_canvas]:h-full [&_canvas]:w-full [&_canvas]:cursor-default xl:[&_canvas]:cursor-grab
+    xl:[&_canvas:active]:cursor-grabbing
+  `} ref={mountRef}><div className={`
+    webgl-depth-hint pointer-events-none absolute right-7 bottom-[195px] z-4 rounded-full border border-white/18
+    bg-[rgba(13,36,30,.32)] px-3 py-2 text-[9px] tracking-[.16em] text-white/75 backdrop-blur-[8px] max-xl:hidden
+  `}>移动指针 · 环望纪念园</div></div>;
 }
