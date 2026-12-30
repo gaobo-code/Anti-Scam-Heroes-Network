@@ -1,4 +1,5 @@
 import type { Viewport } from "next";
+import "./memorial.css";
 import { pageMetadata } from "../../../seo";
 import SiteHeader from "../../../site-header";
 import MemorialExperience from "./memorial-experience";

@@ -56,7 +56,10 @@ export default function SupportButton({
   caseLabel,
   initialCount,
   loadingIndicator = (
-    <svg className="criminals-support-spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg className={`
+      criminals-support-spinner w-4.5 h-4.5 [animation:.8s_linear_infinite_criminals-support-spin]
+      motion-reduce:[animation:none]
+    `} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="42 15" />
     </svg>
   ),
@@ -113,8 +116,31 @@ export default function SupportButton({
   }
 
   return (
-    <div className="criminals-support">
-      <span className="criminals-support-count" role="status">
+    <div className={`
+      criminals-support [.proposal-summary-support_&]:[border:0] [.proposal-summary-support_&]:p-0
+      [.proposal-summary-support_&_button]:rounded-[8px] [.proposal-summary-support_&_button]:min-w-25
+      max-[767.001px]:[.proposal-summary-support_&_button]:text-[.9375rem]
+      [.proposal-summary-support_&_button[data-loading-proposal]]:opacity-100 [border-top:1px_solid_#f3b9a334]
+      flex-wrap justify-between items-center gap-y-2.5 gap-x-3.5 pt-[15px] flex
+      [&_button]:[--supported-background:#ffbe9f13] [&_button]:[--supported-border:#a2756a]
+      [&_button]:[border:1px_solid_var(--loading-support-border,#ffd0b7)]
+      [&_button]:[background:var(--loading-support-background,linear-gradient(120deg,_#ffd0b0,_#ffab90))]
+      [&_button]:min-w-23.5 [&_button]:min-h-11 [&_button]:text-[var(--loading-support-color,#231c1a)]
+      [&_button]:cursor-pointer [&_button]:rounded-full [&_button]:justify-center [&_button]:items-center
+      [&_button]:gap-[7px] [&_button]:py-[5px] [&_button]:px-[13px] [&_button]:font-[750] [&_button]:inline-flex
+      [&_button_span]:text-center [&_button_span]:w-4 [&_button_span]:text-[1.0625rem]
+      [&_button[aria-pressed="true"]]:[border-color:var(--supported-border)]
+      [&_button[aria-pressed="true"]]:[background:var(--supported-background)]
+      [&_button[aria-pressed="true"]]:text-[var(--case-accent)] [&_button:disabled]:opacity-60
+      [&_button:disabled]:cursor-default [&_button:hover:not(:disabled)]:[filter:brightness(1.12)]
+    `}>
+      <span className={`
+        criminals-support-count [.proposal-summary-support_&]:text-[#d9c8ce] [.proposal-summary-support_&]:gap-1.5
+        [.proposal-summary-support_&_strong]:text-[var(--proposal-support-count-size)]
+        [.proposal-summary-support_&_strong]:[overflow-wrap:anywhere] [.proposal-summary-support_&_strong]:leading-[1]
+        text-[#e1cdd0] tabular-nums gap-1 text-[.875rem] leading-[1.2] grid [&_strong]:text-[var(--case-text)]
+        [&_strong]:text-[clamp(1.375rem,2.3vw,1.75rem)] [&_strong]:font-[750]
+      `} role="status">
         <strong>{countFormat.format(count)}</strong>
         <span>人支持</span>
       </span>

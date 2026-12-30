@@ -1,0 +1,339 @@
+/* Original memorial styles, kept separate from the Tailwind pages. */
+.memorial-page { min-height:100vh; color:var(--ink); background-color:#e9eef0; background-image:linear-gradient(rgba(23,63,104,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(23,63,104,.07) 1px,transparent 1px); background-size:36px 36px; }.flower-options { display:grid; grid-template-columns:repeat(3,1fr); }.flower-option { min-height:100px; padding:15px; color:var(--ink); background:transparent; border:0; border-right:1px solid var(--line); display:grid; grid-template-columns:42px 1fr 15px; align-items:center; gap:10px; text-align:left; cursor:pointer; transition:.2s; }.flower-option:hover, .flower-option.selected { color:white; background:var(--blue); }.flower-icon { color:var(--blue); font-size:34px; text-align:center; }.flower-option:hover .flower-icon, .flower-option.selected .flower-icon { color:white; }.flower-sunflower { color:#d79919; }.flower-option strong, .flower-option small { display:block; }.flower-option strong { margin-bottom:7px; font-size:14px; }.flower-option small { color:#82909a; font-size:10px; letter-spacing:.1em; }.flower-option.selected small { color:#bfd0df; }.memorial-footnote { margin:0; padding:22px 32px 38px; color:#71818b; text-align:center; font-size:10px; font-weight:700; letter-spacing:.2em; }
+
+@media (max-width:800px) {.flower-options { grid-template-columns:1fr; }.flower-option { min-height:76px; border-right:0; border-bottom:1px solid var(--line); }
+}
+.memorial-world-3d { min-height:100svh; padding-top:110px; background:#93adb0; }
+.memorial-world-3d .world-heading { position:absolute; z-index:7; top:132px; left:50%; width:min(680px,calc(100% - 96px)); transform:translateX(-50%); pointer-events:none; }
+.memorial-world-3d .world-heading h1 { margin:0; font-size:clamp(28px,3vw,42px); line-height:1.4; letter-spacing:.16em; text-wrap:balance; }
+.webgl-memorial, .webgl-fallback { position:absolute; z-index:0; inset:0; overflow:hidden; background:linear-gradient(#8ba9af,#d8d3b8); }
+.webgl-loading {
+  position: fixed;
+  z-index: 19;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.webgl-loading-spinner {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-top-color: white;
+  border-radius: 50%;
+}
+.webgl-loading-label {
+  position: absolute;
+  top: calc(50% + 34px);
+  inset-inline: 16px;
+  color: white;
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-align: center;
+  text-shadow: 0 1px 4px #142b25;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .webgl-loading-spinner {
+    animation: webgl-spin 1.2s linear infinite;
+  }
+}
+.webgl-memorial canvas { display:block; width:100%; height:100%; cursor:grab; }.webgl-memorial canvas:active { cursor:grabbing; }
+.webgl-depth-hint { position:absolute; z-index:4; right:28px; bottom:195px; padding:8px 12px; color:rgba(255,255,255,.75); background:rgba(13,36,30,.32); border:1px solid rgba(255,255,255,.18); border-radius:999px; backdrop-filter:blur(8px); font-size:9px; letter-spacing:.16em; pointer-events:none; }
+.world-stage-spacer { position:relative; z-index:1; width:100%; height:515px; pointer-events:none; }
+.memorial-world-3d .music-toggle { top:112px; }
+.memorial-world-3d .ritual-status { z-index:8; margin:-80px auto 13px; }
+.memorial-world-3d .world-controls { z-index:9; }
+@keyframes webgl-spin { to { transform:rotate(360deg); } }
+
+@media (width < 1280px) {
+  .memorial-world-3d { padding-top:90px; }.memorial-world-3d .world-heading { top:92px; width:calc(100% - 80px); }.memorial-world-3d .world-heading h1 { font-size:28px; }.memorial-world-3d .world-heading>p:last-child { display:none; }.world-stage-spacer { height:510px; }.memorial-world-3d .ritual-status { margin:-95px auto 12px; }.webgl-depth-hint { right:12px; bottom:245px; font-size:0; }.webgl-depth-hint::after { content:"拖动环望"; font-size:8px; }.memorial-world-3d .music-toggle { top:92px; }
+}
+.memorial-page { position:relative; min-height:100vh; overflow-x:hidden; color:#f7f1df; background:#142b25; background-image:none; }
+.memorial-page .memorial-footnote { position:relative; z-index:5; color:#b8c9c0; background:#11251f; }
+@media (width >= 1280px) {
+  .memorial-page .memorial-footnote {
+    padding-block:30px;
+    font-size:13px;
+    line-height:1.5;
+  }
+}
+.memorial-world { position:relative; min-height:100vh; padding:118px 36px 42px; isolation:isolate; overflow:hidden; }.world-heading { position:relative; z-index:3; margin:0 auto; color:white; text-align:center; text-shadow:0 2px 18px rgba(0,0,0,.6); }.world-heading h1 { margin:0 0 12px; font:600 clamp(36px,4vw,58px)/1.2 SimSun,serif; letter-spacing:.14em; }.world-heading>p:last-child { margin:0; color:rgba(255,255,255,.78); font-family:SimSun,serif; font-size:14px; letter-spacing:.08em; }
+.music-toggle { position:absolute; z-index:10; top:118px; right:max(36px,calc((100vw - 1320px)/2)); display:flex; align-items:center; gap:10px; padding:10px 15px; color:white; background:rgba(11,35,29,.52); border:1px solid rgba(255,255,255,.35); border-radius:999px; backdrop-filter:blur(10px); cursor:pointer; font-size:11px; letter-spacing:.1em; }.music-toggle:hover, .music-toggle.playing { background:rgba(228,75,56,.82); }.music-bars { display:flex; align-items:end; gap:2px; height:13px; }.music-bars i { width:2px; height:5px; background:currentColor; }.music-toggle.playing .music-bars i { animation:music-bar .7s ease-in-out infinite alternate; }.music-toggle.playing .music-bars i:nth-child(2) { animation-delay:-.22s; height:12px; }.music-toggle.playing .music-bars i:nth-child(3) { animation-delay:-.44s; height:8px; }
+.flower-bed { position:absolute; z-index:5; left:50%; bottom:-12px; width:280px; height:92px; transform:translateX(-50%) translateZ(75px); pointer-events:none; }
+.ritual-status { position:relative; z-index:4; width:max-content; min-width:240px; margin:-6px auto 15px; padding:10px 20px; color:white; background:rgba(7,27,20,.68); border:1px solid rgba(255,255,255,.25); border-radius:999px; text-align:center; backdrop-filter:blur(10px); font:13px SimSun,serif; letter-spacing:.12em; }.ritual-status span { margin-right:10px; color:#f1cf71; }
+.world-controls { position:relative; z-index:9; width:min(880px,100%); margin:0 auto; display:grid; grid-template-columns:1fr 220px; color:white; background:rgba(9,31,24,.72); border:1px solid rgba(255,255,255,.28); border-radius:16px; backdrop-filter:blur(14px); box-shadow:0 18px 50px rgba(0,0,0,.25); overflow:hidden; }.world-flower-options { display:grid; grid-template-columns:repeat(3,1fr); }.world-flower-options button { min-height:90px; padding:12px 16px; color:white; background:transparent; border:0; border-right:1px solid rgba(255,255,255,.18); display:flex; align-items:center; gap:12px; text-align:left; cursor:pointer; }.world-flower-options button:hover, .world-flower-options button.selected { background:rgba(255,255,255,.14); }.world-flower-options button.selected { box-shadow:inset 0 -3px 0 #f0c967; }.world-flower-icon { font-size:33px; color:#fff7e2; }.world-flower-icon.flower-sunflower { color:#f3bd36; }.world-flower-options strong, .world-flower-options small { display:block; }.world-flower-options strong { margin-bottom:6px; font-size:13px; }.world-flower-options small { color:#afc0b8; font-size:9px; letter-spacing:.1em; }.ceremony-button { padding:12px 20px; color:#183129; background:#f3d47f; border:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; }.ceremony-button:hover:not(:disabled) { background:#fff0b8; }.ceremony-button:disabled { cursor:wait; opacity:.8; }.ceremony-button span { font-size:9px; letter-spacing:.14em; }.ceremony-button strong { font-family:SimSun,serif; font-size:18px; letter-spacing:.15em; }
+@keyframes world-breathe { to { transform:scale(1.075) translateY(-5px); } } @keyframes haze-drift { to { transform:translateX(6%); opacity:.65; } } @keyframes music-bar { to { height:13px; } } @keyframes flower-sway { to { margin-left:3px; transform:translateX(var(--x)) rotate(calc(var(--r) + 4deg)); } } @keyframes place-flower { 70% { transform:translate(70px,50px) scale(.9); opacity:1; } 100% { transform:translate(95px,75px) scale(.5); opacity:0; } } @keyframes stone-glow { 50% { filter:drop-shadow(0 0 35px rgba(255,232,170,.95)); } } @keyframes leaf-fall { 0% { transform:translate(0,-40px) rotate(0); } 100% { transform:translate(100px,110vh) rotate(720deg); } }
+
+@media (width < 1280px) {
+  .memorial-world { padding:96px 14px 30px; }.world-heading h1 { font-size:34px; }.world-heading>p:last-child { font-size:12px; }.music-toggle { top:96px; right:14px; font-size:0; padding:10px; }.music-toggle .music-bars { margin:0; }.world-controls { grid-template-columns:1fr; border-radius:12px; }.world-flower-options button { min-height:76px; padding:9px; gap:7px; }.world-flower-icon { font-size:26px; }.world-flower-options small { display:none; }.ceremony-button { min-height:70px; }.ritual-status { margin-top:-18px; }
+}
+.memorial-world-3d .ritual-panel { position:absolute; z-index:9; top:220px; right:24px; width:270px; display:grid; grid-template-rows:44px auto; gap:12px; }
+.memorial-world-3d .ritual-status { position:static; display:flex; align-items:center; justify-content:center; width:100%; height:44px; min-width:0; margin:0; padding:6px 10px; line-height:1.5; box-sizing:border-box; }
+.memorial-world-3d .ritual-status span { flex-shrink:0; }
+.memorial-world-3d .world-controls { position:static; width:100%; margin:0; grid-template-columns:1fr; border-radius:14px; box-sizing:border-box; }
+.memorial-world-3d .world-flower-options { grid-template-columns:repeat(2,minmax(0,1fr)); max-height:min(360px,max(180px,calc(100svh - 450px))); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#8faaa0 transparent; }
+.memorial-world-3d .world-flower-options button { position:relative; min-width:0; min-height:60px; padding:10px 22px 10px 10px; gap:8px; border-right:1px solid rgba(255,255,255,.12); border-bottom:1px solid rgba(255,255,255,.18); transition:background-color .18s,box-shadow .18s; }
+.memorial-world-3d .world-flower-options button:nth-child(even) { border-right:0; }
+.memorial-world-3d .world-flower-icon { font-size:26px; flex-shrink:0; }
+.memorial-world-3d .world-flower-options strong { margin-bottom:4px; font-size:12px; }
+.memorial-world-3d .world-flower-options small { font-size:9px; letter-spacing:0; }
+.memorial-world-3d .world-flower-options button:focus-visible { outline:2px solid #f0c967; outline-offset:-3px; }
+.memorial-world-3d .world-flower-options button:disabled { cursor:wait; opacity:.65; }
+.memorial-world-3d .world-flower-options button.selected { background:rgba(240,201,103,.24); box-shadow:inset 0 0 0 2px #f0c967; }
+.memorial-world-3d .world-flower-options button.selected strong { color:#ffe3a0; }
+.memorial-world-3d .world-flower-options button.selected small { color:#f4e3ba; }
+.memorial-world-3d .world-flower-options button.selected::after { content:"✓"; position:absolute; top:6px; right:6px; width:15px; height:15px; display:grid; place-items:center; border-radius:50%; background:#f0c967; color:#17382c; font:800 11px/1 Arial,sans-serif; }
+.memorial-world-3d .world-flower-options button.selected:disabled { opacity:1; }
+.memorial-world-3d .ceremony-button { min-height:60px; padding:10px 20px; }
+
+@media (width < 1280px) {
+  .memorial-world-3d .world-heading { top:132px; width:calc(100% - 40px); }
+  .memorial-world-3d .world-heading h1 { font-size:clamp(22px,5vw,28px); letter-spacing:.10em; }
+  .memorial-world-3d .ritual-panel { top:205px; right:8px; width:144px; grid-template-rows:48px auto; gap:8px; }
+  .memorial-world-3d .ritual-status { height:48px; padding:6px 8px; font-size:10px; letter-spacing:.04em; }
+  .memorial-world-3d .world-controls { border-radius:10px; }
+  .memorial-world-3d .world-flower-options { grid-template-columns:1fr; max-height:240px; }
+  .memorial-world-3d .world-flower-options button { min-height:52px; padding:7px 24px 7px 8px; gap:7px; }
+  .memorial-world-3d .world-flower-icon { width:24px; font-size:22px; text-align:center; }
+  .memorial-world-3d .world-flower-options strong { margin:0; font-size:11px; }
+  .memorial-world-3d .world-flower-options small { display:none; }
+  .memorial-world-3d .ceremony-button { min-height:50px; padding:8px 5px; }
+  .memorial-world-3d .ceremony-button strong { font-size:14px; letter-spacing:.08em; }
+}
+@media (width < 1280px) {
+  .memorial-world-3d { min-height:100svh; padding:96px 14px 260px; }
+  .memorial-world-3d .world-stage-spacer { height:max(320px,calc(100svh - 356px)); }
+  .memorial-world-3d .webgl-memorial, .memorial-world-3d > .webgl-fallback { bottom:244px; }
+  .memorial-world-3d .world-heading { top:118px; }
+  .memorial-world-3d .music-toggle { top:90px; right:14px; min-height:36px; font-size:11px; padding:8px 12px; }
+  .memorial-world-3d .ritual-panel { position:fixed; top:auto; bottom:0; left:0; right:0; width:100%; padding:10px 12px calc(12px + env(safe-area-inset-bottom)); gap:8px; grid-template-rows:32px auto; background:linear-gradient(180deg,rgba(17,37,31,.9),#11251f 30%); }
+  .memorial-world-3d .ritual-status { height:32px; font-size:12px; border:0; background:transparent; backdrop-filter:none; }
+  .memorial-world-3d .world-controls { overflow:hidden; }
+  .memorial-world-3d .world-flower-options { display:flex; max-height:none; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x proximity; touch-action:pan-x; }
+  .memorial-world-3d .world-flower-options button { flex:0 0 112px; min-height:74px; padding:10px 20px 10px 8px; scroll-snap-align:start; }
+  .memorial-world-3d .world-flower-options button:nth-child(even) { border-right:1px solid rgba(255,255,255,.12); }
+  .memorial-world-3d .world-flower-options small { display:block; margin-top:5px; font-size:10px; white-space:nowrap; }
+  .memorial-world-3d .ceremony-button { min-height:52px; }
+  .memorial-world-3d .ceremony-button strong { font-size:17px; }
+  .memorial-world-3d .webgl-depth-hint { bottom:18px; }
+  .memorial-page .memorial-footnote { padding-bottom:250px; }
+}
+
+@media (width < 1280px) {
+  .memorial-world-3d { height:100svh; min-height:540px; padding:0; }
+  .memorial-world-3d .world-stage-spacer { height:100%; }
+  .memorial-world-3d .webgl-memorial, .memorial-world-3d > .webgl-fallback { bottom:96px; }
+  .memorial-world-3d .ritual-panel { padding:4px 8px calc(6px + env(safe-area-inset-bottom)); gap:2px; grid-template-rows:24px auto; }
+  .memorial-world-3d .ritual-status { height:24px; padding:2px 6px; font-size:11px; }
+  .memorial-world-3d .world-controls { display:grid; grid-template-columns:minmax(0,1fr) 92px; border-radius:8px; }
+  .memorial-world-3d .world-flower-options { min-width:0; }
+  .memorial-world-3d .world-flower-options button { flex-basis:62px; min-height:54px; flex-direction:column; justify-content:center; gap:2px; padding:4px; }
+  .memorial-world-3d .world-flower-icon { font-size:20px; line-height:22px; }
+  .memorial-world-3d .world-flower-options strong { font-size:10px; white-space:nowrap; }
+  .memorial-world-3d .world-flower-options small { display:none; }
+  .memorial-world-3d .world-flower-options button.selected::after { width:11px; height:11px; font-size:8px; top:3px; right:3px; }
+  .memorial-world-3d .ceremony-button { min-height:54px; padding:6px; }
+  .memorial-world-3d .ceremony-button strong { font-size:14px; letter-spacing:0; }
+  .memorial-page .memorial-footnote { display:none; }
+}
+
+@media (width < 1280px) {
+  .memorial-world-3d .world-heading { display:none; }
+}
+
+@media (width < 1280px) {
+  .memorial-world-3d .webgl-depth-hint { display:none; }
+  .memorial-world-3d .webgl-memorial canvas, .memorial-world-3d .webgl-memorial canvas:active { cursor:default; }
+}
+
+.music-label-mobile { display:none; }
+@media (width < 1280px) {
+  .music-label-desktop { display:none; }
+  .music-label-mobile { display:inline; }
+  .memorial-world-3d .music-toggle { gap:5px; padding:6px 8px; min-height:32px; font-size:10px; letter-spacing:0; }
+}
+
+@media (width < 1280px) {
+  .memorial-world-3d .music-toggle {
+    gap:7px; min-height:32px; padding:6px 10px;
+    color:#d2dcd5; background:rgba(17,37,31,.64);
+    border:1px solid rgba(229,217,179,.28); border-radius:999px;
+    box-shadow:0 2px 10px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter:blur(12px); font-size:11px; letter-spacing:.08em;
+    transition:background .2s,border-color .2s,color .2s;
+  }
+  .memorial-world-3d .music-toggle.playing, .memorial-world-3d .music-toggle.playing:hover {
+    color:#eed8a1; background:rgba(31,49,39,.78); border-color:rgba(238,216,161,.48);
+  }
+  .memorial-world-3d .music-toggle:hover { background:rgba(31,49,39,.78); }
+  .memorial-world-3d .music-label-mobile { display:flex; align-items:center; gap:6px; }
+  .memorial-world-3d .music-toggle:focus-visible { outline:2px solid #eed8a1; outline-offset:3px; }
+}
+@media (width < 1280px) {
+  .memorial-world-3d .music-toggle, .memorial-world-3d .music-toggle.playing, .memorial-world-3d .music-toggle:hover, .memorial-world-3d .music-toggle.playing:hover {
+    min-height:32px; padding:6px 9px; gap:0;
+    color:rgba(255,255,255,.88); background:rgba(19,34,29,.48);
+    border:1px solid rgba(255,255,255,.2); border-radius:6px;
+    box-shadow:none; font-size:11px; letter-spacing:.04em;
+  }
+  .memorial-world-3d .music-toggle > .music-bars { display:none; }
+  .memorial-world-3d .music-label-mobile { gap:5px; }
+  .music-speaker { width:15px; height:15px; flex-shrink:0; }
+}
+
+@media (width < 1280px) {
+  .memorial-world-3d .music-toggle, .memorial-world-3d .music-toggle.playing, .memorial-world-3d .music-toggle:hover, .memorial-world-3d .music-toggle.playing:hover {
+    color:#344b40; background:rgba(245,241,229,.92);
+    border-color:rgba(255,253,244,.65);
+  }
+}
+
+@media (width < 1280px) {
+  .memorial-world-3d .music-toggle, .memorial-world-3d .music-toggle.playing, .memorial-world-3d .music-toggle:hover, .memorial-world-3d .music-toggle.playing:hover {
+    color:#fff8f0; background:#b9473d;
+    border-color:rgba(255,231,218,.35);
+  }
+}
+@media (width < 1280px) {
+  html[data-memorial-active], html[data-memorial-active] body {
+    height:100%; overflow:hidden; overscroll-behavior:none;
+  }
+  .memorial-page {
+    height:100dvh; min-height:0; overflow:hidden;
+  }
+  .memorial-world-3d {
+    display:grid; grid-template-rows:minmax(0,1fr) auto;
+    height:100%; min-height:0; padding:0; overflow:hidden;
+  }
+  .memorial-world-3d .webgl-memorial, .memorial-world-3d > .webgl-fallback {
+    position:relative; inset:auto; grid-row:1; grid-column:1;
+    width:100%; height:100%; min-height:0; overflow:hidden;
+  }
+  .memorial-world-3d .world-stage-spacer { display:none; }
+  .memorial-world-3d .ritual-panel {
+    position:relative; inset:auto; grid-row:2; grid-column:1;
+    width:100%; min-width:0;
+  }
+}
+
+@media (width < 1280px) {
+  .memorial-page {
+    position:fixed; top:var(--memorial-viewport-top,0px); left:0; right:0;
+    height:var(--memorial-viewport-height,100dvh);
+    min-height:0; overflow:hidden;
+  }
+  .memorial-page .memorial-world-3d {
+    height:100%; min-height:0;
+    grid-template-rows:minmax(0,1fr) max-content;
+  }
+  .memorial-world-3d .ritual-panel { align-self:end; flex-shrink:0; }
+}
+html[data-memorial-active] { scroll-behavior:auto; }
+.tribute-input { grid-column:1/-1; display:grid; gap:5px; padding:10px; color:#fff5df; font-size:13px; }
+.tribute-input textarea { width:100%; box-sizing:border-box; resize:none; padding:8px; border:1px solid #ffffff40; border-radius:6px; background:#091f1880; color:white; font:inherit; }
+.tribute-input textarea::placeholder { color:#b9c7bf; }
+.tribute-input textarea:focus-visible { outline:2px solid #f0c967; }
+.tribute-input small { color:#c1cec5; font-size:10px; }
+.ceremony-tribute { position:absolute; z-index:8; top:28%; left:5%; width:min(440px,50%); margin:0; padding:16px; box-sizing:border-box; border-radius:12px; background:rgba(9,31,24,.82); color:#fff5df; text-align:center; pointer-events:none; }
+.ceremony-tribute span { color:#e7cd91; font-size:12px; letter-spacing:.2em; }
+.ceremony-tribute p { margin:10px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; font:18px/1.8 SimSun,serif; }
+@media (width < 1280px) {
+ .tribute-input { padding:6px 9px; gap:3px; }
+ .ceremony-tribute { top:25%; left:8%; width:84%; max-height:45%; overflow:auto; padding:12px; }
+ .ceremony-tribute p { font-size:15px; line-height:1.6; }
+}
+.tribute-dialog { width:min(360px,calc(100% - 32px)); box-sizing:border-box; padding:22px; border:1px solid #8e9b83; border-radius:16px; background:#19392d; color:#fff5df; box-shadow:0 24px 80px #0008; }
+.tribute-dialog::backdrop { background:#06181099; backdrop-filter:blur(4px); }
+.tribute-editor h2 { margin:0 0 14px; font:20px SimSun,serif; }
+.tribute-editor .tribute-input { padding:0; gap:10px; }
+.tribute-editor textarea { font-size:16px; }
+.tribute-done { width:100%; margin-top:18px; padding:10px; border:0; border-radius:8px; background:#e7cd91; color:#19392d; font:inherit; cursor:pointer; }
+.tribute-close:focus-visible, .tribute-done:focus-visible { outline:2px solid #dec58c; outline-offset:-3px; }
+.tribute-dialog { position:fixed; margin:auto; width:min(420px,calc(100% - 36px)); max-height:calc(100dvh - 32px); padding:32px; border:1px solid #cbb78255; border-radius:20px; background:radial-gradient(ellipse at 50% 0%,#385044 0%,#1b332b 65%); box-shadow:0 32px 100px #0007,inset 0 0 0 6px #ffffff03; }
+.tribute-dialog::backdrop { background:rgba(5,18,14,.66); backdrop-filter:blur(7px); }
+.tribute-close { position:absolute; top:10px; right:12px; width:32px; height:32px; border:0; border-radius:50%; background:transparent; color:#ddd5c3; font:24px/1 sans-serif; cursor:pointer; }
+.tribute-close:hover { background:#ffffff10; }
+.tribute-ornament { text-align:center; color:#dec58c; font-size:32px; line-height:1.2; }
+.tribute-eyebrow { margin:12px 0; color:#ccb98d; text-align:center; font-size:10px; letter-spacing:.24em; }
+.tribute-editor h2 { margin:0; text-align:center; color:#f5ecda; font:26px/1.5 SimSun,serif; letter-spacing:.18em; }
+.tribute-subtitle { margin:10px 0 26px; color:#b5bfb4; text-align:center; font-size:12px; }
+.tribute-editor .tribute-input { gap:10px; color:#d8d3c2; font-size:11px; letter-spacing:.06em; }
+.tribute-editor textarea { padding:13px 14px; border:1px solid #d5bd8440; border-radius:10px; background:linear-gradient(#ffffff04,#ffffff04),#11251f; color:#f5ecda; font:16px/1.9 SimSun,serif; caret-color:#dec58c; }
+.tribute-editor textarea::placeholder { color:#819489; }
+.tribute-editor textarea:focus-visible { outline:1px solid #dec58c; outline-offset:2px; }
+.tribute-editor .tribute-input small { color:#a1b0a3; text-align:right; font-size:10px; }
+.tribute-done { display:flex; justify-content:center; align-items:center; gap:20px; margin-top:24px; padding:13px; border:1px solid #edd7a5; border-radius:10px; background:linear-gradient(120deg,#ecdbb2,#ceb37b); color:#263b2d; font-size:13px; letter-spacing:.1em; box-shadow:0 4px 18px #0002; }
+.tribute-done:hover { filter:brightness(1.06); }
+.ceremony-tribute { border:1px solid #dec58c40; background:linear-gradient(135deg,rgba(33,53,43,.92),rgba(12,31,24,.88)); box-shadow:0 12px 40px #0002; }
+.ceremony-tribute p { color:#f5ecda; letter-spacing:.08em; }
+@media (max-width:480px) { .tribute-dialog { padding:26px 22px; } .tribute-subtitle { margin-bottom:20px; } }
+@media (prefers-reduced-motion:no-preference) { .tribute-dialog[open] { animation:tribute-appear .25s ease-out; } @keyframes tribute-appear { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } } }
+.tribute-done:disabled { opacity:.45; cursor:not-allowed; filter:none; }
+@media (width < 1280px) {
+ .tribute-dialog {
+   inset:0;
+
+   transform:none;
+   margin:auto;
+   max-height:calc(100dvh - 24px);
+   overflow-y:auto;
+   overscroll-behavior:contain;
+   scroll-padding-block:12px;
+   padding:22px;
+ }
+ .tribute-dialog[open] { animation:none; }
+ .tribute-ornament { font-size:23px; }
+ .tribute-eyebrow { margin:8px 0; }
+ .tribute-subtitle { margin:6px 0 16px; }
+ .tribute-editor textarea { scroll-margin-block:12px; }
+ .tribute-done { margin-top:16px; }
+}
+.tribute-dialog { padding:22px; }
+.tribute-ornament { font-size:22px; }
+.tribute-eyebrow { margin:6px 0; }
+.tribute-editor h2 { margin-bottom:14px; font-size:23px; }
+.tribute-editor .tribute-input { gap:6px; }
+.tribute-editor textarea { padding:10px 12px; line-height:1.7; }
+.tribute-done { margin-top:12px; padding:11px; }
+@media (width < 1280px) {
+ .tribute-dialog { padding:18px 20px; }
+ .tribute-eyebrow { margin:5px 0; }
+ .tribute-editor h2 { margin-bottom:12px; font-size:22px; }
+ .tribute-done { margin-top:10px; }
+}
+.tribute-dialog { padding:28px; }
+.tribute-editor h2 { margin-bottom:18px; }
+.tribute-editor .tribute-input { gap:10px; }
+.tribute-done { margin-top:18px; }
+@media (width < 1280px) {
+ .tribute-dialog { padding:24px 22px; }
+ .tribute-editor h2 { margin-bottom:16px; }
+ .tribute-done { margin-top:16px; }
+}
+.tribute-input-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; }
+.tribute-desktop-detail { display:none; }
+@media (width >= 1280px) {
+ .tribute-dialog { padding:32px; }
+ .tribute-ornament { font-size:32px; }
+ .tribute-eyebrow { margin:12px 0; }
+ .tribute-editor h2 { margin-bottom:0; font-size:26px; }
+ .tribute-desktop-detail { display:block; }
+ .tribute-subtitle { margin:10px 0 26px; }
+ .tribute-input-heading > small { display:none; }
+ .tribute-editor textarea { padding:13px 14px; line-height:1.9; }
+ .tribute-done { margin-top:24px; padding:13px; }
+}
+.ceremony-tribute {
+ top:auto; bottom:14%; left:50%; transform:translateX(-50%);
+ width:min(600px,calc(100% - 64px)); padding:14px 22px;
+}
+.ceremony-tribute p { margin:0; }
+@media (width < 1280px) {
+ .ceremony-tribute {
+  position:relative; grid-row:1; grid-column:1;
+  align-self:end; justify-self:center;
+  inset:auto; transform:none; margin:0 0 24px;
+  width:calc(100% - 32px); max-width:600px;
+  max-height:40%; padding:12px 16px;
+ }
+}

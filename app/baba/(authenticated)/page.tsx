@@ -71,20 +71,30 @@ export default async function ContentReviewPage() {
 
   return (
     <section aria-labelledby="admin-review-title">
-      <header className="admin-review-heading">
-        <h2 className="admin-review-title" id="admin-review-title">待审核内容</h2>
+      <header className={`admin-review-heading flex-wrap justify-between items-center gap-3 mb-4 flex`}>
+        <h2 className={`admin-review-title m-0 text-[1.25rem] font-bold`} id="admin-review-title">待审核内容</h2>
         <AddContentDialog />
       </header>
-      {items.length === 0 ? <p className="admin-review-empty">暂无待审核内容。</p> : (
-        <ol className="admin-review-list" role="list">
+      {items.length === 0 ? <p className={`
+        admin-review-empty [border:1px_dashed_var(--admin-border)] [min-block-size:308px] text-[var(--admin-muted)]
+        text-center rounded-[12px] [place-items:center] px-3 grid
+      `}>暂无待审核内容。</p> : (
+        <ol className={`admin-review-list gap-3 m-0 p-0 [list-style:none] grid`} role="list">
           {items.map(({ source, id, dateTime, topic, body }) => (
-            <li className="admin-review-item" key={`${source}:${id}`}>
-              <header className="admin-review-meta">
-                <span className="admin-review-source">{sourceLabels[source]}</span>
-                <span className="admin-review-topic" title={topic}>{topic}</span>
+            <li className={`
+              admin-review-item [border:1px_solid_var(--admin-border)] [overflow-wrap:anywhere] bg-[#fafaff] rounded-[12px]
+              max-[720.001px]:grid-cols-[minmax(0,1fr)] grid-cols-[minmax(0,1fr)_auto] gap-y-2 gap-x-5 max-[720.001px]:p-3
+              p-4 grid
+            `} key={`${source}:${id}`}>
+              <header className={`
+                admin-review-meta whitespace-nowrap items-center gap-2.5 text-[.875rem] flex [&_time]:text-[var(--admin-muted)]
+                [&_time]:flex-none
+              `}>
+                <span className={`admin-review-source text-[var(--admin-accent)] flex-none font-[650]`}>{sourceLabels[source]}</span>
+                <span className={`admin-review-topic text-ellipsis min-w-0 font-semibold overflow-hidden`} title={topic}>{topic}</span>
                 <time dateTime={dateTime.toISOString()}>{formatReviewDateTime(dateTime)}</time>
               </header>
-              <p className="admin-review-body">{body}</p>
+              <p className={`admin-review-body whitespace-pre-wrap col-[1] m-0 leading-[1.65]`}>{body}</p>
               <ReviewForm source={source} id={id} />
             </li>
           ))}

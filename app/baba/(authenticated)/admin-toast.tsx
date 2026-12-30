@@ -26,9 +26,15 @@ export function AdminToastProvider({ children }: { children: ReactNode }) {
   return (
     <AdminToastContext.Provider value={showToast}>
       {children}
-      <div className="admin-toast" role="status" aria-atomic="true">
+      <div className={`
+        admin-toast z-20 pointer-events-none justify-items-center grid fixed
+        [inset-block-start:max(20px,_calc(env(safe-area-inset-top)_+_12px))] inset-x-4
+      `} role="status" aria-atomic="true">
         {toast && (
-          <div className="admin-toast-message" key={toast.id}>
+          <div className={`
+            admin-toast-message text-[#205c38] bg-[#effaf3] [border:1px_solid_#cce7d6] rounded-[10px] items-center gap-2
+            py-2.5 px-4 text-[.875rem] font-[650] flex [box-shadow:0_6px_20px_#171b3226]
+          `} key={toast.id}>
             <span aria-hidden="true">✓</span>
             {toast.message}
           </div>

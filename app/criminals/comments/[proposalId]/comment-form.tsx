@@ -20,20 +20,51 @@ export default function CommentForm({ proposalId, onCommentPosted }: { proposalI
 
   return (
     <>
-      <button className="criminals-comment-button" type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+      <button className={`
+        criminals-comment-button [.proposal-comments-heading_>_&]:cursor-pointer
+        [.proposal-comments-heading_>_&]:gap-[9px] [.proposal-comments-heading_>_&]:px-4
+        [.proposal-comments-heading_>_&::before]:[content:""]
+        [.proposal-comments-heading_>_&::before]:[background:linear-gradient(currentColor,currentColor)_50%/2px_12px_no-repeat,linear-gradient(currentColor,currentColor)_50%/12px_2px_no-repeat]
+        [.proposal-comments-heading_>_&::before]:w-3.5 [.proposal-comments-heading_>_&::before]:h-3.5
+        [.proposal-comments-heading_>_&::before]:block [.proposal-comment-actions_&]:rounded-[8px]
+        [.proposal-comment-actions_&]:px-[15px] [.proposal-comment-form_&:disabled]:opacity-60
+        [.proposal-comment-form_&:disabled]:cursor-default min-h-11 text-[var(--case-accent)] whitespace-nowrap
+        bg-[#ffbe9f13] [border:1px_solid_#a2756a] rounded-full justify-center items-center gap-[7px] py-1 px-3
+        text-[.875rem] font-[650] inline-flex [&:hover:not(:disabled)]:bg-[#ffbe9f26] [&_span]:tabular-nums
+        [&_span]:text-center [&_span]:bg-[#ffbe9f26] [&_span]:rounded-full [&_span]:min-w-[1.65em] [&_span]:px-1
+      `} type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
         发表评论
       </button>
       <dialog
-        className="proposal-comment-dialog"
+        className={`
+          proposal-comment-dialog [--proposal-dialog-gutter:clamp(16px,_5vw,_26px)] [scrollbar-width:none]
+          [border:1px_solid_var(--case-line)] [background:var(--case-panel)] w-[min(520px,100%_-_32px)]
+          max-h-[calc(100dvh_-_16px)] text-[var(--case-text)] overscroll-contain rounded-[18px] m-auto inset-0
+          [box-shadow:0_20px_56px_#121317bf] [&::backdrop]:bg-[#121317e6]
+        `}
         ref={dialog}
         aria-labelledby="comment-dialog-title"
         onCancel={(event) => { if (pending) event.preventDefault(); }}
       >
-        <form className="proposal-comment-form" action={action}>
-          <header className="proposal-comment-dialog-header">
+        <form className={`
+          proposal-comment-form [&_textarea]:overscroll-contain [&_textarea]:w-full [&_textarea]:resize-none
+          max-[767.001px]:[&_textarea]:[scrollbar-width:thin] [&_textarea]:[scrollbar-width:none]
+          [&_textarea]:[overflow-wrap:anywhere] [&_textarea]:[background:var(--case-bg)]
+          max-[767.001px]:[&_textarea]:[block-size:clamp(160px,27dvh_+_16px,196px)] [&_textarea]:[block-size:190px]
+          [&_textarea]:text-[var(--case-text)] max-[767.001px]:[&_textarea]:[scrollbar-color:#c48d7c_#352a30]
+          [&_textarea]:[border:1px_solid_#75656c] [&_textarea]:rounded-[10px] [&_textarea]:py-3 [&_textarea]:px-3.5
+          [&_textarea]:leading-[1.65] [&_textarea]:overflow-y-auto min-w-0 grid [&_h2]:text-[1.3rem]
+          [&_h2]:leading-[1.35] [&_textarea:focus-visible]:[border-color:var(--case-accent)]
+          [&_textarea:focus-visible]:[outline:none] [&_textarea:focus-visible]:[box-shadow:0_0_0_2px_#ffbe9f26]
+          [&_[role="alert"]]:text-[var(--case-accent)]
+        `} action={action}>
+          <header className={`
+            proposal-comment-dialog-header pt-5 pr-[var(--proposal-dialog-gutter)] pb-4 pl-[var(--proposal-dialog-gutter)]
+            [border-bottom:1px_solid_var(--case-line)]
+          `}>
             <h2 id="comment-dialog-title">发表评论</h2>
           </header>
-          <div className="proposal-comment-field">
+          <div className={`proposal-comment-field py-4.5 px-[var(--proposal-dialog-gutter)] gap-2 grid`}>
             <span className="sr-only" id="comment-length-guide">{minCommentLength}–{maxProposalCommentLength} 字</span>
             <textarea
               name="body"
@@ -58,15 +89,50 @@ export default function CommentForm({ proposalId, onCommentPosted }: { proposalI
             />
             {error && <p id="comment-error" role="alert">{error}</p>}
           </div>
-          <div className="proposal-comment-dialog-footer">
-            <span className={`proposal-comment-length${length >= maxProposalCommentLength ? " proposal-comment-length-over" : ""}`} aria-hidden="true">
+          <div className={`
+            proposal-comment-dialog-footer pt-3 pr-[var(--proposal-dialog-gutter)] pb-4 pl-[var(--proposal-dialog-gutter)]
+            [border-top:1px_solid_var(--case-line)] flex-wrap justify-between items-center gap-y-2.5 gap-x-4 flex
+          `}>
+            <span className={`proposal-comment-length text-[var(--case-muted)] tabular-nums text-[.8125rem] leading-[1.4] ${length >= maxProposalCommentLength ? " proposal-comment-length-over" : ""}`} aria-hidden="true">
               {length}/{maxProposalCommentLength}
             </span>
-            <div className="proposal-comment-actions">
-              <button className="criminals-comment-button" type="button" disabled={pending} onClick={() => dialog.current?.close()}>
+            <div className={`
+              proposal-comment-actions flex-wrap justify-end gap-2 [margin-inline-start:auto] flex
+              [&_button[type="button"]]:[border-color:var(--case-line)] [&_button[type="button"]]:text-[var(--case-text)]
+              [&_button[type="button"]]:[background:0_0] [&_button[type="button"]:hover:not(:disabled)]:bg-[#ffbe9f13]
+              [&_button[type="submit"]]:[border-color:var(--case-accent)]
+              [&_button[type="submit"]]:[background:var(--case-accent)] [&_button[type="submit"]]:text-[var(--case-bg)]
+              [&_button[type="submit"]:hover:not(:disabled)]:bg-[#ffd4bd]
+              [&_button[type="submit"]:hover:not(:disabled)]:[border-color:#ffd4bd]
+            `}>
+              <button className={`
+                criminals-comment-button [.proposal-comments-heading_>_&]:cursor-pointer
+                [.proposal-comments-heading_>_&]:gap-[9px] [.proposal-comments-heading_>_&]:px-4
+                [.proposal-comments-heading_>_&::before]:[content:""]
+                [.proposal-comments-heading_>_&::before]:[background:linear-gradient(currentColor,currentColor)_50%/2px_12px_no-repeat,linear-gradient(currentColor,currentColor)_50%/12px_2px_no-repeat]
+                [.proposal-comments-heading_>_&::before]:w-3.5 [.proposal-comments-heading_>_&::before]:h-3.5
+                [.proposal-comments-heading_>_&::before]:block [.proposal-comment-actions_&]:rounded-[8px]
+                [.proposal-comment-actions_&]:px-[15px] [.proposal-comment-form_&:disabled]:opacity-60
+                [.proposal-comment-form_&:disabled]:cursor-default min-h-11 text-[var(--case-accent)] whitespace-nowrap
+                bg-[#ffbe9f13] [border:1px_solid_#a2756a] rounded-full justify-center items-center gap-[7px] py-1 px-3
+                text-[.875rem] font-[650] inline-flex [&:hover:not(:disabled)]:bg-[#ffbe9f26] [&_span]:tabular-nums
+                [&_span]:text-center [&_span]:bg-[#ffbe9f26] [&_span]:rounded-full [&_span]:min-w-[1.65em] [&_span]:px-1
+              `} type="button" disabled={pending} onClick={() => dialog.current?.close()}>
                 取消
               </button>
-              <button className="criminals-comment-button" type="submit" disabled={pending || composing || length < minCommentLength || length > maxProposalCommentLength}>
+              <button className={`
+                criminals-comment-button [.proposal-comments-heading_>_&]:cursor-pointer
+                [.proposal-comments-heading_>_&]:gap-[9px] [.proposal-comments-heading_>_&]:px-4
+                [.proposal-comments-heading_>_&::before]:[content:""]
+                [.proposal-comments-heading_>_&::before]:[background:linear-gradient(currentColor,currentColor)_50%/2px_12px_no-repeat,linear-gradient(currentColor,currentColor)_50%/12px_2px_no-repeat]
+                [.proposal-comments-heading_>_&::before]:w-3.5 [.proposal-comments-heading_>_&::before]:h-3.5
+                [.proposal-comments-heading_>_&::before]:block [.proposal-comment-actions_&]:rounded-[8px]
+                [.proposal-comment-actions_&]:px-[15px] [.proposal-comment-form_&:disabled]:opacity-60
+                [.proposal-comment-form_&:disabled]:cursor-default min-h-11 text-[var(--case-accent)] whitespace-nowrap
+                bg-[#ffbe9f13] [border:1px_solid_#a2756a] rounded-full justify-center items-center gap-[7px] py-1 px-3
+                text-[.875rem] font-[650] inline-flex [&:hover:not(:disabled)]:bg-[#ffbe9f26] [&_span]:tabular-nums
+                [&_span]:text-center [&_span]:bg-[#ffbe9f26] [&_span]:rounded-full [&_span]:min-w-[1.65em] [&_span]:px-1
+              `} type="submit" disabled={pending || composing || length < minCommentLength || length > maxProposalCommentLength}>
                 {pending ? "发布中…" : "发布评论"}
               </button>
             </div>

@@ -49,7 +49,7 @@ const proposalSupportBootstrap = `(() => {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="zh-CN" data-scroll-behavior="smooth">
+    <html lang="zh-CN" data-scroll-behavior="smooth" className="scroll-smooth [scrollbar-gutter:stable] motion-reduce:scroll-auto">
       <head>
         <style id="proposal-support-state" />
         <script dangerouslySetInnerHTML={{ __html: proposalSupportBootstrap }} />
@@ -65,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }
         ` }} />
       </head>
-      <body>
+      <body className="m-0 bg-[var(--paper)] text-[var(--ink)] [font-family:Microsoft_YaHei,PingFang_SC,sans-serif]">
         {children}
         <ServiceWorkerRegistration />
       </body>
