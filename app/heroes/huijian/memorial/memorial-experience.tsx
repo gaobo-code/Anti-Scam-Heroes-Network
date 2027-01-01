@@ -190,9 +190,13 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
 
   useEffect(() => {
     const viewport = window.visualViewport;
+    const dialog = tributeDialog.current;
     const updateViewport = () => {
       document.documentElement.style.setProperty("--memorial-viewport-height", `${viewport?.height ?? window.innerHeight}px`);
       document.documentElement.style.setProperty("--memorial-viewport-top", `${viewport?.offsetTop ?? 0}px`);
+      const viewportAboveKeyboard = viewport && Math.abs(viewport.scale - 1) < 0.01 &&
+        document.documentElement.clientHeight - viewport.height >= 80;
+      dialog?.toggleAttribute("data-tribute-keyboard-visible", Boolean(viewportAboveKeyboard));
     };
     updateViewport();
     viewport?.addEventListener("resize", updateViewport);
@@ -202,6 +206,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
       viewport?.removeEventListener("resize", updateViewport);
       viewport?.removeEventListener("scroll", updateViewport);
       window.removeEventListener("resize", updateViewport);
+      dialog?.removeAttribute("data-tribute-keyboard-visible");
       document.documentElement.style.removeProperty("--memorial-viewport-height");
       document.documentElement.style.removeProperty("--memorial-viewport-top");
     };
