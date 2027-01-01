@@ -1,4 +1,3 @@
-import type { Viewport } from "next";
 import { huijianCommentTopic } from "@/lib/sentencing-proposals";
 import { pageMetadata } from "../../../seo";
 import { CommentsLayout } from "./comments-layout";
@@ -6,7 +5,6 @@ import CommentThread from "./comment-thread";
 import CommentHeading from "./comment-heading";
 
 export const metadata = pageMetadata("/heroes/huijian/comments");
-export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 
 export default function HuijianCommentsPage() {
   return (

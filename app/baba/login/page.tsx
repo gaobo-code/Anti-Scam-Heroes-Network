@@ -1,10 +1,5 @@
-import type { Viewport } from "next";
 import Link from "next/link";
 import LoginForm from "./login-form";
-
-export const viewport: Viewport = {
-  interactiveWidget: "resizes-content",
-};
 
 export default function AdminLoginPage() {
   return (

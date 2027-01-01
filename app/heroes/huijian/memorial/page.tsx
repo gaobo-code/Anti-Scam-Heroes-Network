@@ -1,4 +1,3 @@
-import type { Viewport } from "next";
 import "./memorial.css";
 import { pageMetadata } from "../../../seo";
 import SiteHeader from "../../../site-header";
@@ -6,8 +5,6 @@ import MemorialExperience from "./memorial-experience";
 import { memorialPortraitSrc } from "./memorial-portrait";
 
 export const metadata = pageMetadata("/heroes/huijian/memorial");
-
-export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 
 export default function MemorialPage() {
   return <main className={`
