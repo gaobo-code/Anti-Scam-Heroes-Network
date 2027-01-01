@@ -11,3 +11,13 @@
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+@media (width < 1280px) and (pointer: coarse) {
+  .tribute-dialog:not([data-legacy-zhihu-keyboard]) {
+    inset-block-start: 24px;
+  }
+
+  .tribute-dialog[open][data-legacy-zhihu-keyboard] {
+    inset-block-end: calc(50dvh + 4px);
+  }
+}
