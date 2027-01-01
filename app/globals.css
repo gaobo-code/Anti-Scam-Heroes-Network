@@ -45,10 +45,10 @@
   }
 }
 
-/* Old Zhihu WebViews can leave both viewports unchanged when the keyboard covers the lower half. */
+/* Keep the dialog just above the space reserved for the unreported keyboard. */
 dialog[open][data-legacy-zhihu-keyboard] {
   position: fixed;
-  inset-block: 8px auto;
+  inset-block: auto calc(50dvh + 8px);
   margin-block: 0;
   max-block-size: calc(50dvh - 16px);
   overflow-y: auto;
