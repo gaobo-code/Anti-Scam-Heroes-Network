@@ -2,6 +2,7 @@
 
 import { type FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { useLegacyZhihuKeyboard } from "@/lib/use-legacy-zhihu-keyboard";
 import { startMemorialMusic } from "./memorial-music";
 import { flowers, type FlowerId } from "./flowers";
 import { initializeFlowerBed, offerFlower } from "./flower-bed";
@@ -144,6 +145,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
   const [visibleTribute, setVisibleTribute] = useState("");
   const ritualTimers = useRef<number[]>([]);
   const tributeDialog = useRef<HTMLDialogElement>(null);
+  useLegacyZhihuKeyboard(tributeDialog);
   const composingTribute = useRef(false);
   const stopMusic = useRef<(() => void) | null>(null);
 

@@ -1,9 +1,11 @@
 import { useActionState, useRef, useState } from "react";
+import { useLegacyZhihuKeyboard } from "@/lib/use-legacy-zhihu-keyboard";
 import { getCommentLength, maxCommentLength, minCommentLength } from "@/lib/sentencing-proposals";
 import { postComment } from "./actions";
 
 export default function CommentForm({ hero, onCommentPosted }: { hero: number; onCommentPosted: (body: string) => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  useLegacyZhihuKeyboard(dialog);
   const [body, setBody] = useState("");
   const [bodyBeforeComposition, setBodyBeforeComposition] = useState<string | null>(null);
   const composing = bodyBeforeComposition !== null;

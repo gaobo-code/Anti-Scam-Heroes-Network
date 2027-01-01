@@ -45,6 +45,20 @@
   }
 }
 
+/* Old Zhihu WebViews can leave both viewports unchanged when the keyboard covers the lower half. */
+dialog[open][data-legacy-zhihu-keyboard] {
+  position: fixed;
+  inset-block: 8px auto;
+  margin-block: 0;
+  max-block-size: calc(50dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+dialog[open][data-legacy-zhihu-keyboard] textarea {
+  max-block-size: min(120px, 28dvh);
+}
+
 /* Apply reduced motion to transitions created by any component. */
 
 @media (prefers-reduced-motion: reduce) {
