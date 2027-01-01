@@ -145,6 +145,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
   const [visibleTribute, setVisibleTribute] = useState("");
   const ritualTimers = useRef<number[]>([]);
   const tributeDialog = useRef<HTMLDialogElement>(null);
+  const tributeViewportBeforeKeyboard = useRef<number | null>(null);
   useLegacyZhihuKeyboard(tributeDialog);
   const composingTribute = useRef(false);
   const stopMusic = useRef<(() => void) | null>(null);
@@ -192,11 +193,14 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
     const viewport = window.visualViewport;
     const dialog = tributeDialog.current;
     const updateViewport = () => {
-      document.documentElement.style.setProperty("--memorial-viewport-height", `${viewport?.height ?? window.innerHeight}px`);
-      document.documentElement.style.setProperty("--memorial-viewport-top", `${viewport?.offsetTop ?? 0}px`);
-      const viewportAboveKeyboard = viewport && Math.abs(viewport.scale - 1) < 0.01 &&
-        document.documentElement.clientHeight - viewport.height >= 80;
-      dialog?.toggleAttribute("data-tribute-keyboard-visible", Boolean(viewportAboveKeyboard));
+      const root = document.documentElement;
+      const height = viewport?.height ?? window.innerHeight;
+      root.style.setProperty("--memorial-viewport-height", `${height}px`);
+      root.style.setProperty("--memorial-viewport-top", `${viewport?.offsetTop ?? 0}px`);
+      // Some WebView hosts shrink the layout viewport along with the visual viewport.
+      const fullHeight = Math.max(root.clientHeight, tributeViewportBeforeKeyboard.current ?? 0);
+      const keyboardVisible = dialog?.open && Math.abs((viewport?.scale ?? 1) - 1) < 0.01 && fullHeight - height >= 80;
+      dialog?.toggleAttribute("data-tribute-keyboard-visible", Boolean(keyboardVisible));
     };
     updateViewport();
     viewport?.addEventListener("resize", updateViewport);
@@ -219,6 +223,17 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
       stopMusic.current = null;
     };
   }, []);
+
+  function openTributeDialog() {
+    const dialog = tributeDialog.current;
+    if (!dialog || dialog.open) return;
+
+    tributeViewportBeforeKeyboard.current = window.visualViewport?.height ?? window.innerHeight;
+    dialog.removeAttribute("data-tribute-keyboard-visible");
+    dialog.showModal();
+    // Focus inside the initiating tap so mobile browsers can open the keyboard.
+    dialog.querySelector("textarea")?.focus({ preventScroll: true });
+  }
 
   function toggleMusic() {
     if (stopMusic.current) {
@@ -359,7 +374,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
         disabled:cursor-wait disabled:opacity-80 [&_strong]:font-[SimSun,serif] [&_strong]:text-[18px]
         [&_strong]:tracking-[.15em] max-xl:[&_strong]:text-[14px] max-xl:[&_strong]:tracking-normal [&_span]:text-[9px]
         [&_span]:tracking-[.14em]
-      `} type="button" onClick={() => { const dialog = tributeDialog.current; if (!dialog) return; dialog.showModal(); dialog.focus({ preventScroll: true }); }} disabled={saving || ritual !== "idle"}><strong>{ritual === "idle" ? (saving ? "正在保存…" : "开始祭奠") : ritual === "complete" ? "祭奠完成" : "仪式进行中"}</strong></button>
+      `} type="button" onClick={openTributeDialog} disabled={saving || ritual !== "idle"}><strong>{ritual === "idle" ? (saving ? "正在保存…" : "开始祭奠") : ritual === "complete" ? "祭奠完成" : "仪式进行中"}</strong></button>
     </div>
     </aside>
     <dialog className={`
@@ -367,8 +382,12 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
       rounded-[20px] border border-[#cbb78255] bg-[radial-gradient(ellipse_at_50%_0%,#385044_0%,#1b332b_65%)] p-8
       text-[#fff5df] shadow-[0_32px_100px_#0007,inset_0_0_0_6px_#ffffff03] backdrop:bg-[rgba(5,18,14,.66)]
       backdrop:backdrop-blur-[7px] xl:motion-safe:open:animate-[tribute-appear_.25s_ease-out] max-xl:inset-0
-      max-xl:max-h-[calc(100dvh_-_24px)] max-xl:overflow-y-auto max-xl:overscroll-contain max-xl:px-5.5 max-xl:py-6
-      max-xl:[scroll-padding-block:12px]
+      max-xl:top-12 max-xl:max-h-[calc(100dvh_-_48px)] max-xl:overflow-y-auto max-xl:overscroll-contain
+      max-xl:px-5.5 max-xl:py-6 max-xl:[scroll-padding-block:12px]
+      max-xl:data-tribute-keyboard-visible:top-[calc(var(--memorial-viewport-top)_+_8px)]
+      max-xl:data-tribute-keyboard-visible:bottom-[max(8px,calc(100%_-_var(--memorial-viewport-top)_-_var(--memorial-viewport-height)_+_8px))]
+      max-xl:data-tribute-keyboard-visible:max-h-[calc(var(--memorial-viewport-height)_-_16px)]
+      max-xl:data-legacy-zhihu-keyboard:[--legacy-zhihu-keyboard-gap:4px] max-xl:data-legacy-zhihu-keyboard:pb-3
     `} ref={tributeDialog} aria-labelledby="tribute-title" tabIndex={-1}>
       <form className="tribute-editor" onSubmit={submitOffering}>
         <button className={`
@@ -416,6 +435,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
           tribute-done mt-6 flex w-full cursor-pointer items-center justify-center gap-5 rounded-[10px] border
           border-[#edd7a5] bg-[linear-gradient(120deg,#ecdbb2,#ceb37b)] p-[13px] text-[13px] tracking-[.1em]
           text-[#263b2d] shadow-[0_4px_18px_#0002] max-xl:mt-4 max-xl:p-[11px] hover:brightness-[1.06]
+          max-xl:[.tribute-dialog[data-legacy-zhihu-keyboard]_&]:mt-2
           focus-visible:outline-2 focus-visible:outline-[#dec58c] focus-visible:-outline-offset-3
           disabled:cursor-not-allowed disabled:opacity-45 disabled:filter-none
         `} type="submit" disabled={!tributeIsLongEnough || ritual !== "idle"}>献花祭奠 <span aria-hidden="true">→</span></button>
