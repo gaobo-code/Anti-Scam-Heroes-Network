@@ -9,7 +9,7 @@ export const textDialogClassName = `
   max-xl:[&:not([data-legacy-zhihu-keyboard])]:my-0
   max-xl:[&:not([data-legacy-zhihu-keyboard])]:[translate:0_-50%]
   max-xl:[&:not([data-legacy-zhihu-keyboard])]:max-h-[calc(var(--text-dialog-viewport-height,100dvh)_-_16px)]
-  max-xl:motion-safe:[&:not([data-legacy-zhihu-keyboard])]:[transition:top_160ms_ease-out]
+  max-xl:motion-safe:[&[data-edge-browser]:not([data-legacy-zhihu-keyboard])]:[transition:top_160ms_ease-out]
   max-xl:data-legacy-zhihu-keyboard:[--legacy-zhihu-keyboard-space:min(50dvh,max(44dvh,280px))]
   open:data-legacy-zhihu-keyboard:top-auto
   open:data-legacy-zhihu-keyboard:bottom-[calc(var(--legacy-zhihu-keyboard-space,50dvh)_+_8px)]
@@ -29,9 +29,12 @@ export function useTextDialog(
   useLegacyZhihuKeyboard(dialogRef);
 
   useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
     const viewport = window.visualViewport;
-    const target = viewportScope === "root" ? document.documentElement : dialogRef.current;
-    if (!target) return;
+    const target = viewportScope === "root" ? document.documentElement : dialog;
+    dialog.toggleAttribute("data-edge-browser", /\bEdg(?:A|iOS)?\//.test(navigator.userAgent));
     const updateViewport = () => {
       const height = viewport?.height ?? window.innerHeight;
       target.style.setProperty("--text-dialog-viewport-height", `${height}px`);
@@ -42,6 +45,7 @@ export function useTextDialog(
     viewport?.addEventListener("scroll", updateViewport);
     window.addEventListener("resize", updateViewport);
     return () => {
+      dialog.removeAttribute("data-edge-browser");
       viewport?.removeEventListener("resize", updateViewport);
       viewport?.removeEventListener("scroll", updateViewport);
       window.removeEventListener("resize", updateViewport);
