@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { findSentencingProposal, proposalAnchorId, proposalCommentsPath, proposalList } from "@/lib/sentencing-proposals";
 import { proposalCommentsMetadata } from "../../../seo";
@@ -8,6 +9,8 @@ import { CommentsLayout } from "./comments-layout";
 type CommentsPageProps = {
   params: Promise<{ proposalId: string }>;
 };
+
+export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 
 export function generateStaticParams() {
   return proposalList.map(({ id }) => ({ proposalId: id }));

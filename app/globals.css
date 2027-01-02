@@ -45,19 +45,7 @@
   }
 }
 
-/* Keep the dialog just above the space reserved for the unreported keyboard. */
-dialog[open][data-legacy-zhihu-keyboard] {
-  position: fixed;
-  inset-block: auto calc(var(--legacy-zhihu-keyboard-space, 50dvh) + 8px);
-  margin-block: 0;
-  max-block-size: calc(100dvh - var(--legacy-zhihu-keyboard-space, 50dvh) - 16px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-dialog[open][data-legacy-zhihu-keyboard] textarea {
-  max-block-size: min(120px, 28dvh);
-}
+@custom-variant compact-text-dialog (@container text-entry (height < 296px));
 
 /* Apply reduced motion to transitions created by any component. */
 

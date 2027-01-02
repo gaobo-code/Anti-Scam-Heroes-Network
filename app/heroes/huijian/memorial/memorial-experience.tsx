@@ -2,7 +2,7 @@
 
 import { type FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { useLegacyZhihuKeyboard } from "@/lib/use-legacy-zhihu-keyboard";
+import { textDialogClassName, textDialogTextareaClassName, useTextDialog } from "@/lib/use-text-dialog";
 import { startMemorialMusic } from "./memorial-music";
 import { flowers, type FlowerId } from "./flowers";
 import { initializeFlowerBed, offerFlower } from "./flower-bed";
@@ -145,7 +145,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
   const [visibleTribute, setVisibleTribute] = useState("");
   const ritualTimers = useRef<number[]>([]);
   const tributeDialog = useRef<HTMLDialogElement>(null);
-  useLegacyZhihuKeyboard(tributeDialog);
+  const openTributeDialog = useTextDialog(tributeDialog, "root");
   const composingTribute = useRef(false);
   const stopMusic = useRef<(() => void) | null>(null);
 
@@ -189,95 +189,12 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
   }, []);
 
   useEffect(() => {
-    const viewport = window.visualViewport;
-    const updateViewport = () => {
-      const root = document.documentElement;
-      const height = viewport?.height ?? window.innerHeight;
-      root.style.setProperty("--memorial-viewport-height", `${height}px`);
-      root.style.setProperty("--memorial-viewport-top", `${viewport?.offsetTop ?? 0}px`);
-    };
-    updateViewport();
-    viewport?.addEventListener("resize", updateViewport);
-    viewport?.addEventListener("scroll", updateViewport);
-    window.addEventListener("resize", updateViewport);
-    return () => {
-      viewport?.removeEventListener("resize", updateViewport);
-      viewport?.removeEventListener("scroll", updateViewport);
-      window.removeEventListener("resize", updateViewport);
-      document.documentElement.style.removeProperty("--memorial-viewport-height");
-      document.documentElement.style.removeProperty("--memorial-viewport-top");
-    };
-  }, []);
-
-  useEffect(() => {
-    const dialog = tributeDialog.current;
-    if (!dialog) return;
-
-    const input = dialog.querySelector("textarea");
-    let previousTouch: Touch | undefined;
-    let touchStartedInDialog = false;
-
-    const keepTouchInsideDialog = (event: TouchEvent) => {
-      if (!dialog.open) return;
-
-      const touch = event.touches[0];
-      const lastTouch = previousTouch;
-      previousTouch = touch;
-
-      if (touchStartedInDialog && event.touches.length === 1 && lastTouch && touch) {
-        const deltaY = lastTouch.clientY - touch.clientY;
-        if (Math.abs(deltaY) > Math.abs(lastTouch.clientX - touch.clientX)) {
-          const scrollAreas = event.target === input ? [input, dialog] : [dialog];
-          const canScroll = scrollAreas.some((area) => area && (deltaY < 0
-            ? area.scrollTop > 0
-            : area.scrollTop + area.clientHeight < area.scrollHeight - 1));
-          if (canScroll) return;
-        }
-      }
-
-      if (event.cancelable) event.preventDefault();
-    };
-
-    const startTouch = (event: TouchEvent) => {
-      if (!dialog.open) return;
-
-      const touch = event.touches[0];
-      previousTouch = touch;
-      // A touch on the native backdrop can also report the dialog as its target.
-      const { left, right, top, bottom } = dialog.getBoundingClientRect();
-      touchStartedInDialog = Boolean(touch && event.target instanceof Node && dialog.contains(event.target) &&
-        touch.clientX >= left && touch.clientX <= right && touch.clientY >= top && touch.clientY <= bottom);
-      document.addEventListener("touchmove", keepTouchInsideDialog, { capture: true, passive: false });
-    };
-
-    const stopTouch = () => {
-      document.removeEventListener("touchmove", keepTouchInsideDialog, true);
-    };
-    document.addEventListener("touchstart", startTouch, { capture: true, passive: true });
-    dialog.addEventListener("close", stopTouch);
-    return () => {
-      document.removeEventListener("touchstart", startTouch, true);
-      dialog.removeEventListener("close", stopTouch);
-      stopTouch();
-    };
-  }, []);
-
-  useEffect(() => {
     stopMusic.current = startMemorialMusic();
     return () => {
       stopMusic.current?.();
       stopMusic.current = null;
     };
   }, []);
-
-  function openTributeDialog() {
-    const dialog = tributeDialog.current;
-    if (!dialog || dialog.open) return;
-
-    dialog.showModal();
-    // Focus inside the initiating tap so mobile browsers can open the keyboard.
-    dialog.querySelector("textarea")?.focus({ preventScroll: true });
-  }
 
   function toggleMusic() {
     if (stopMusic.current) {
@@ -422,39 +339,32 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
     </div>
     </aside>
     <dialog className={`
-      tribute-dialog fixed m-auto box-border h-[456px] max-h-[calc(100dvh_-_32px)] w-[min(420px,calc(100%_-_36px))]
+      ${textDialogClassName}
+      tribute-dialog box-border xl:h-[456px] max-h-[calc(100dvh_-_32px)] w-[min(420px,calc(100%_-_36px))]
       rounded-[20px] border border-[#cbb78255] bg-[radial-gradient(ellipse_at_50%_0%,#385044_0%,#1b332b_65%)] px-8 xl:py-9
       text-[#fff5df] shadow-[0_32px_100px_#0007,inset_0_0_0_6px_#ffffff03] backdrop:bg-[rgba(5,18,14,.66)]
-      backdrop:backdrop-blur-[7px] xl:motion-safe:open:animate-[tribute-appear_.25s_ease-out] max-xl:inset-x-0
-      overflow-x-hidden overflow-y-auto overscroll-contain max-xl:h-[344px]
-      max-xl:px-5.5 max-xl:[container:tribute-dialog/size] max-xl:[scroll-padding-block:12px]
-      max-xl:py-[clamp(8px,calc((var(--memorial-viewport-height,100dvh)_-_220px)_/_4),24px)]
-      max-xl:[&:not([data-legacy-zhihu-keyboard])]:top-[calc(var(--memorial-viewport-top,0px)_+_var(--memorial-viewport-height,100dvh)_/_2)]
-      max-xl:[&:not([data-legacy-zhihu-keyboard])]:bottom-auto
-      max-xl:[&:not([data-legacy-zhihu-keyboard])]:my-0
-      max-xl:[&:not([data-legacy-zhihu-keyboard])]:[translate:0_-50%]
-      max-xl:[&:not([data-legacy-zhihu-keyboard])]:max-h-[calc(var(--memorial-viewport-height,100dvh)_-_16px)]
-      max-xl:motion-safe:[&:not([data-legacy-zhihu-keyboard])]:[transition:top_160ms_ease-out]
-      max-xl:data-legacy-zhihu-keyboard:[--legacy-zhihu-keyboard-space:min(50dvh,max(44dvh,280px))]
-      max-xl:data-legacy-zhihu-keyboard:pb-3
+      backdrop:backdrop-blur-[7px] xl:motion-safe:open:animate-[tribute-appear_.25s_ease-out] max-xl:px-5.5
     `} ref={tributeDialog} aria-labelledby="tribute-title" tabIndex={-1}>
-      <form className="tribute-editor" onSubmit={submitOffering}>
+      <form className={`
+        tribute-editor max-xl:flex max-xl:min-h-full max-xl:flex-col max-xl:justify-center-safe
+        max-xl:py-3 max-xl:[&>*]:shrink-0 compact-text-dialog:py-2
+      `} onSubmit={submitOffering}>
         <button className={`
           tribute-close absolute top-2.5 right-3 size-8 cursor-pointer rounded-full border-0 bg-transparent
           font-[sans-serif] text-[24px] leading-none text-[#ddd5c3] hover:bg-[#ffffff10] focus-visible:outline-2
           focus-visible:outline-[#dec58c] focus-visible:-outline-offset-3
         `} type="button" onClick={() => tributeDialog.current?.close()} aria-label="关闭悼词窗口">×</button>
-        <div className="tribute-ornament text-center text-[32px] leading-[1.2] text-[#dec58c] max-xl:text-[22px]" aria-hidden="true">✧</div>
-        <p className="tribute-eyebrow mx-0 my-2 text-center text-[10px] tracking-[.24em] text-[#ccb98d] max-xl:mt-1 max-xl:mb-1.5">一笺追思 · 寄予山河</p>
+        <div className="tribute-ornament text-center text-[32px] leading-[1.2] text-[#dec58c] max-xl:text-xl compact-text-dialog:hidden" aria-hidden="true">✧</div>
+        <p className="tribute-eyebrow mx-0 my-2 text-center text-[10px] tracking-[.24em] text-[#ccb98d] max-xl:my-0.5 compact-text-dialog:hidden">一笺追思 · 寄予山河</p>
         <h2 className={`
           m-0 text-center font-[SimSun,serif] text-[26px] leading-[1.5] tracking-[.18em] text-[#f5ecda]
-          max-xl:mb-[18px] max-xl:text-[22px] max-xl:leading-[1.4]
+          max-xl:mb-2.5 max-xl:text-[22px] max-xl:leading-[1.4] compact-text-dialog:mb-1.5
         `} id="tribute-title">写下悼词</h2>
         <p className={`
           tribute-subtitle mx-0 mt-2 mb-7 hidden text-center text-[12px] text-[#b5bfb4] xl:block
         `}>把未尽的话，轻轻留在这里。</p>
         <label className={`
-          tribute-input col-span-full grid gap-2 p-0 text-[11px] tracking-[.06em] text-[#d8d3c2] [&_small]:text-right
+          tribute-input col-span-full grid gap-2 p-0 max-xl:gap-1.5 compact-text-dialog:gap-1 text-[11px] tracking-[.06em] text-[#d8d3c2] [&_small]:text-right
           [&_small]:text-[10px] [&_small]:text-[#a1b0a3]
         `} htmlFor="memorial-tribute">
           <span className="tribute-input-heading flex items-end justify-between gap-3">
@@ -464,10 +374,11 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
           
           <textarea
             className={`
+              ${textDialogTextareaClassName}
               box-border w-full resize-none overflow-y-auto rounded-[10px] border border-[#d5bd8440] bg-[#11251f]
               bg-[linear-gradient(#ffffff04,#ffffff04)] px-3.5 py-[13px] font-[SimSun,serif] text-[16px] leading-[1.9]
               text-[#f5ecda] caret-[#dec58c] placeholder:text-[#819489] focus-visible:outline focus-visible:outline-[#dec58c]
-              focus-visible:outline-offset-2 max-xl:px-3 max-xl:py-[9px] max-xl:leading-[1.7] max-xl:[scroll-margin-block:12px]
+              focus-visible:outline-offset-2 max-xl:px-3 max-xl:py-2 max-xl:leading-[1.7] compact-text-dialog:py-1.5
             `}
             id="memorial-tribute"
             aria-label={`悼词（${minimumTributeLength}–40 字）`}
@@ -488,8 +399,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
         <button className={`
           tribute-done mt-6.5 flex w-full cursor-pointer items-center justify-center gap-5 rounded-[10px] border
           border-[#edd7a5] bg-[linear-gradient(120deg,#ecdbb2,#ceb37b)] p-[13px] text-[13px] tracking-[.1em]
-          text-[#263b2d] shadow-[0_4px_18px_#0002] max-xl:mt-5 max-xl:p-[11px] hover:brightness-[1.06]
-          max-xl:[.tribute-dialog[data-legacy-zhihu-keyboard]_&]:mt-2
+          text-[#263b2d] shadow-[0_4px_18px_#0002] max-xl:mt-3 max-xl:p-2.5 compact-text-dialog:mt-2 hover:brightness-[1.06]
           focus-visible:outline-2 focus-visible:outline-[#dec58c] focus-visible:-outline-offset-3
           disabled:cursor-not-allowed disabled:opacity-45 disabled:filter-none
         `} type="submit" disabled={!tributeIsLongEnough || ritual !== "idle"}>献花祭奠 <span aria-hidden="true">→</span></button>

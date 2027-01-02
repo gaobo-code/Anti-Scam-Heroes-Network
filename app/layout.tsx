@@ -54,6 +54,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       max-xl:data-[memorial-active]:h-full max-xl:data-[memorial-active]:overflow-hidden
       max-xl:data-[memorial-active]:overscroll-none max-xl:data-[memorial-active]:[&_body]:h-full
       max-xl:data-[memorial-active]:[&_body]:overflow-hidden max-xl:data-[memorial-active]:[&_body]:overscroll-none
+      has-[.text-entry-dialog[open]]:overflow-hidden has-[.text-entry-dialog[open]]:overscroll-none
+      has-[.text-entry-dialog[open]]:[scrollbar-gutter:auto]
+      has-[.text-entry-dialog[open]]:[&>body]:overflow-hidden has-[.text-entry-dialog[open]]:[&>body]:overscroll-none
+      has-[.text-entry-dialog[open]]:[&>body]:[scrollbar-gutter:auto]
     `}>
       <head>
         <style id="proposal-support-state" />

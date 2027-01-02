@@ -11,7 +11,7 @@ export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 export default function MemorialPage() {
   return <main className={`
     memorial-page relative min-h-screen overflow-x-hidden bg-[#142b25] text-[#f7f1df] max-xl:fixed max-xl:inset-x-0
-    max-xl:top-[var(--memorial-viewport-top,0px)] max-xl:h-[var(--memorial-viewport-height,100dvh)] max-xl:min-h-0
+    max-xl:top-[var(--text-dialog-viewport-top,0px)] max-xl:h-[var(--text-dialog-viewport-height,100dvh)] max-xl:min-h-0
     max-xl:overflow-hidden
   `}>
     <link rel="preload" as="image" href={memorialPortraitSrc} fetchPriority="high" />

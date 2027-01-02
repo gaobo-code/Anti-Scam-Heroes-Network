@@ -1,11 +1,11 @@
 import { useActionState, useRef, useState } from "react";
-import { useLegacyZhihuKeyboard } from "@/lib/use-legacy-zhihu-keyboard";
+import { textDialogClassName, textDialogTextareaClassName, useTextDialog } from "@/lib/use-text-dialog";
 import { getCommentLength, maxCommentLength, minCommentLength } from "@/lib/sentencing-proposals";
 import { postComment } from "./actions";
 
 export default function CommentForm({ hero, onCommentPosted }: { hero: number; onCommentPosted: (body: string) => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  useLegacyZhihuKeyboard(dialog);
+  const openDialog = useTextDialog(dialog);
   const [body, setBody] = useState("");
   const [bodyBeforeComposition, setBodyBeforeComposition] = useState<string | null>(null);
   const composing = bodyBeforeComposition !== null;
@@ -43,28 +43,30 @@ export default function CommentForm({ hero, onCommentPosted }: { hero: number; o
         [.huijian-comments-page_.huijian-comments-load-more_&]:bg-[#d5ee9113]
         [.huijian-comments-page_.huijian-comments-load-more_&]:[border-color:#778d52]
         [.huijian-comments-page_.huijian-comments-load-more_&:hover:not(:disabled)]:bg-[#d5ee9126]
-      `} type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+      `} type="button" aria-haspopup="dialog" onClick={openDialog}>
         发表评论
       </button>
       <dialog
         className={`
+          ${textDialogClassName}
           huijian-comment-dialog [--huijian-dialog-gutter:clamp(16px,_5vw,_26px)] [scrollbar-width:none]
           [border:1px_solid_var(--case-line)] [background:var(--case-panel)] w-[min(520px,100%_-_32px)]
-          max-h-[calc(100dvh_-_16px)] text-[var(--case-text)] overscroll-contain rounded-[18px] m-auto inset-0
+          max-h-[calc(100dvh_-_16px)] text-[var(--case-text)] rounded-[18px] inset-0
           [box-shadow:0_20px_56px_#121317bf] [&::backdrop]:bg-[#121317e6]
         `}
         ref={dialog}
         aria-labelledby="comment-dialog-title"
+        tabIndex={-1}
         onCancel={(event) => { if (pending) event.preventDefault(); }}
       >
         <form className={`
-          huijian-comment-form [&_textarea]:overscroll-contain [&_textarea]:w-full [&_textarea]:resize-none
+          huijian-comment-form [&_textarea]:w-full [&_textarea]:resize-none
           max-767:[&_textarea]:[scrollbar-width:thin] [&_textarea]:[scrollbar-width:none]
           [&_textarea]:[overflow-wrap:anywhere] [&_textarea]:[background:var(--case-bg)]
-          max-767:[&_textarea]:[block-size:clamp(160px,27dvh_+_16px,196px)] [&_textarea]:[block-size:190px]
+          xl:[&_textarea]:h-[190px]
           [&_textarea]:text-[var(--case-text)] max-767:[&_textarea]:[scrollbar-color:#9fb676_#303b2d]
-          [&_textarea]:[border:1px_solid_#75656c] [&_textarea]:rounded-[10px] [&_textarea]:py-3 [&_textarea]:px-3.5
-          [&_textarea]:leading-[1.65] [&_textarea]:overflow-y-auto min-w-0 grid [&_h2]:text-[1.3rem]
+          [&_textarea]:[border:1px_solid_#75656c] [&_textarea]:rounded-[10px] xl:[&_textarea]:py-3 [&_textarea]:px-3.5
+          [&_textarea]:leading-[1.65] [&_textarea]:overflow-y-auto min-w-0 grid max-xl:min-h-full max-xl:grid-rows-[auto_1fr_auto] [&_h2]:text-[1.3rem]
           [&_h2]:leading-[1.35] [&_textarea:focus-visible]:[border-color:var(--case-accent)]
           [&_textarea:focus-visible]:[outline:none] [&_textarea:focus-visible]:[box-shadow:0_0_0_2px_#ffbe9f26]
           [&_[role="alert"]]:text-[var(--case-accent)] [.huijian-comments-page_&_textarea]:[border-color:#667554]
@@ -72,14 +74,15 @@ export default function CommentForm({ hero, onCommentPosted }: { hero: number; o
           [.huijian-comments-page_&_textarea:focus-visible]:[box-shadow:0_0_0_2px_#d5ee9126]
         `} action={action}>
           <header className={`
-            huijian-comment-dialog-header pt-5 pr-[var(--huijian-dialog-gutter)] pb-4 pl-[var(--huijian-dialog-gutter)]
+            huijian-comment-dialog-header pt-5 max-xl:py-2.5 compact-text-dialog:py-1.5 pr-[var(--huijian-dialog-gutter)] pb-4 pl-[var(--huijian-dialog-gutter)]
             [border-bottom:1px_solid_var(--case-line)]
           `}>
             <h2 id="comment-dialog-title">发表评论</h2>
           </header>
-          <div className={`huijian-comment-field py-4.5 px-[var(--huijian-dialog-gutter)] gap-2 grid`}>
+          <div className={`huijian-comment-field py-4.5 max-xl:content-center max-xl:py-2.5 compact-text-dialog:py-1.5 px-[var(--huijian-dialog-gutter)] gap-2 grid`}>
             <span className="sr-only" id="comment-length-guide">{minCommentLength}–{maxCommentLength} 字</span>
             <textarea
+              className={`${textDialogTextareaClassName} max-xl:py-2 compact-text-dialog:py-1.5`}
               name="body"
               rows={6}
               required
@@ -103,7 +106,7 @@ export default function CommentForm({ hero, onCommentPosted }: { hero: number; o
             {error && <p id="comment-error" role="alert">{error}</p>}
           </div>
           <div className={`
-            huijian-comment-dialog-footer pt-3 pr-[var(--huijian-dialog-gutter)] pb-4 pl-[var(--huijian-dialog-gutter)]
+            huijian-comment-dialog-footer pt-3 max-xl:py-2.5 compact-text-dialog:py-1.5 pr-[var(--huijian-dialog-gutter)] pb-4 pl-[var(--huijian-dialog-gutter)]
             [border-top:1px_solid_var(--case-line)] flex-wrap justify-between items-center gap-y-2.5 gap-x-4 flex
           `}>
             <span className={`huijian-comment-length text-[var(--case-muted)] tabular-nums text-[.8125rem] leading-[1.4] ${length >= maxCommentLength ? " huijian-comment-length-over" : ""}`} aria-hidden="true">

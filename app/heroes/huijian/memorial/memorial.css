@@ -11,39 +11,3 @@
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
-html:has(.memorial-page .tribute-dialog[open]),
-html:has(.memorial-page .tribute-dialog[open]) > body {
-  overflow: hidden;
-  overscroll-behavior: none;
-  scrollbar-gutter: auto;
-}
-
-.tribute-dialog::backdrop {
-  touch-action: none;
-}
-
-/* The full 344px mobile dialog has 294px inside its padding and border. */
-@container tribute-dialog (height < 294px) {
-  .tribute-ornament,
-  .tribute-eyebrow {
-    display: none;
-  }
-
-  #tribute-title {
-    margin-bottom: 8px;
-  }
-
-  .tribute-input {
-    gap: 6px;
-  }
-
-  .tribute-input textarea {
-    max-block-size: clamp(50px, calc(100cqh - 118px), 104px);
-    padding-block: 7px;
-  }
-
-  .tribute-done {
-    margin-top: 8px;
-  }
-}
