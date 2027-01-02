@@ -435,7 +435,8 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
       max-xl:[&:not([data-legacy-zhihu-keyboard])]:[translate:0_-50%]
       max-xl:[&:not([data-legacy-zhihu-keyboard])]:max-h-[calc(var(--memorial-viewport-height,100dvh)_-_16px)]
       max-xl:motion-safe:[&:not([data-legacy-zhihu-keyboard])]:[transition:top_160ms_ease-out]
-      max-xl:data-legacy-zhihu-keyboard:[--legacy-zhihu-keyboard-gap:4px] max-xl:data-legacy-zhihu-keyboard:pb-3
+      max-xl:data-legacy-zhihu-keyboard:[--legacy-zhihu-keyboard-space:min(50dvh,max(44dvh,280px))]
+      max-xl:data-legacy-zhihu-keyboard:pb-3
     `} ref={tributeDialog} aria-labelledby="tribute-title" tabIndex={-1}>
       <form className="tribute-editor" onSubmit={submitOffering}>
         <button className={`
