@@ -40,6 +40,7 @@ html:has(.memorial-page .tribute-dialog[open]) > body {
 
   .tribute-input textarea {
     max-block-size: clamp(50px, calc(100cqh - 118px), 104px);
+    padding-block: 7px;
   }
 
   .tribute-done {

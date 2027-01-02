@@ -445,17 +445,17 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
           focus-visible:outline-[#dec58c] focus-visible:-outline-offset-3
         `} type="button" onClick={() => tributeDialog.current?.close()} aria-label="关闭悼词窗口">×</button>
         <div className="tribute-ornament text-center text-[32px] leading-[1.2] text-[#dec58c] max-xl:text-[22px]" aria-hidden="true">✧</div>
-        <p className="tribute-eyebrow mx-0 my-2 text-center text-[10px] tracking-[.24em] text-[#ccb98d] max-xl:my-[5px]">一笺追思 · 寄予山河</p>
+        <p className="tribute-eyebrow mx-0 my-2 text-center text-[10px] tracking-[.24em] text-[#ccb98d] max-xl:mt-1 max-xl:mb-1.5">一笺追思 · 寄予山河</p>
         <h2 className={`
-          m-0 text-center font-[SimSun,serif] text-[26px] leading-[1.5] tracking-[.18em] text-[#f5ecda] max-xl:mb-4
-          max-xl:text-[22px]
+          m-0 text-center font-[SimSun,serif] text-[26px] leading-[1.5] tracking-[.18em] text-[#f5ecda]
+          max-xl:mb-[18px] max-xl:text-[22px] max-xl:leading-[1.4]
         `} id="tribute-title">写下悼词</h2>
         <p className={`
           tribute-subtitle mx-0 mt-2 mb-7 hidden text-center text-[12px] text-[#b5bfb4] xl:block
         `}>把未尽的话，轻轻留在这里。</p>
         <label className={`
-          tribute-input col-span-full grid gap-2.5 p-0 text-[11px] tracking-[.06em] text-[#d8d3c2] [&_small]:text-right
-          [&_small]:text-[10px] [&_small]:text-[#a1b0a3] xl:gap-2
+          tribute-input col-span-full grid gap-2 p-0 text-[11px] tracking-[.06em] text-[#d8d3c2] [&_small]:text-right
+          [&_small]:text-[10px] [&_small]:text-[#a1b0a3]
         `} htmlFor="memorial-tribute">
           <span className="tribute-input-heading flex items-end justify-between gap-3">
             <span>悼词（至少 {minimumTributeLength} 字）</span>
@@ -467,7 +467,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
               box-border w-full resize-none overflow-y-auto rounded-[10px] border border-[#d5bd8440] bg-[#11251f]
               bg-[linear-gradient(#ffffff04,#ffffff04)] px-3.5 py-[13px] font-[SimSun,serif] text-[16px] leading-[1.9]
               text-[#f5ecda] caret-[#dec58c] placeholder:text-[#819489] focus-visible:outline focus-visible:outline-[#dec58c]
-              focus-visible:outline-offset-2 max-xl:px-3 max-xl:py-2.5 max-xl:leading-[1.7] max-xl:[scroll-margin-block:12px]
+              focus-visible:outline-offset-2 max-xl:px-3 max-xl:py-[9px] max-xl:leading-[1.7] max-xl:[scroll-margin-block:12px]
             `}
             id="memorial-tribute"
             aria-label={`悼词（${minimumTributeLength}–40 字）`}
@@ -488,7 +488,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
         <button className={`
           tribute-done mt-6.5 flex w-full cursor-pointer items-center justify-center gap-5 rounded-[10px] border
           border-[#edd7a5] bg-[linear-gradient(120deg,#ecdbb2,#ceb37b)] p-[13px] text-[13px] tracking-[.1em]
-          text-[#263b2d] shadow-[0_4px_18px_#0002] max-xl:mt-4 max-xl:p-[11px] hover:brightness-[1.06]
+          text-[#263b2d] shadow-[0_4px_18px_#0002] max-xl:mt-5 max-xl:p-[11px] hover:brightness-[1.06]
           max-xl:[.tribute-dialog[data-legacy-zhihu-keyboard]_&]:mt-2
           focus-visible:outline-2 focus-visible:outline-[#dec58c] focus-visible:-outline-offset-3
           disabled:cursor-not-allowed disabled:opacity-45 disabled:filter-none
