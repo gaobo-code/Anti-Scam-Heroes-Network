@@ -82,7 +82,7 @@ export default function CommentForm({ hero, onCommentPosted }: { hero: number; o
           <div className={`huijian-comment-field py-4.5 max-xl:content-center max-xl:py-2.5 compact-text-dialog:py-1.5 px-[var(--huijian-dialog-gutter)] gap-2 grid`}>
             <span className="sr-only" id="comment-length-guide">{minCommentLength}–{maxCommentLength} 字</span>
             <textarea
-              className={`${textDialogTextareaClassName} max-xl:[--text-dialog-input-height:152px] max-xl:py-2 compact-text-dialog:py-1.5`}
+              className={`${textDialogTextareaClassName} max-xl:[--text-dialog-input-height:160px] max-xl:py-2 compact-text-dialog:py-1.5`}
               name="body"
               rows={6}
               required

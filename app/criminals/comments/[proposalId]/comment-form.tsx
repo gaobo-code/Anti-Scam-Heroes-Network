@@ -71,7 +71,7 @@ export default function CommentForm({ proposalId, onCommentPosted }: { proposalI
           <div className={`proposal-comment-field py-4.5 max-xl:content-center max-xl:py-2.5 compact-text-dialog:py-1.5 px-[var(--proposal-dialog-gutter)] gap-2 grid`}>
             <span className="sr-only" id="comment-length-guide">{minCommentLength}–{maxProposalCommentLength} 字</span>
             <textarea
-              className={`${textDialogTextareaClassName} max-xl:[--text-dialog-input-height:152px] max-xl:py-2 compact-text-dialog:py-1.5`}
+              className={`${textDialogTextareaClassName} max-xl:[--text-dialog-input-height:160px] max-xl:py-2 compact-text-dialog:py-1.5`}
               name="body"
               rows={6}
               required

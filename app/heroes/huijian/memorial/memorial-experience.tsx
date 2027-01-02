@@ -341,7 +341,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
     <dialog className={`
       ${textDialogClassName}
       tribute-dialog box-border xl:h-[456px] max-h-[calc(100dvh_-_32px)] w-[min(420px,calc(100%_-_36px))]
-      rounded-[20px] border border-[#cbb78255] bg-[radial-gradient(ellipse_at_50%_0%,#385044_0%,#1b332b_65%)] px-8 xl:py-8
+      rounded-[20px] border border-[#cbb78255] bg-[radial-gradient(ellipse_at_50%_0%,#385044_0%,#1b332b_65%)] px-8 xl:py-9
       text-[#fff5df] shadow-[0_32px_100px_#0007,inset_0_0_0_6px_#ffffff03] backdrop:bg-[rgba(5,18,14,.66)]
       backdrop:backdrop-blur-[7px] xl:motion-safe:open:animate-[tribute-appear_.25s_ease-out] max-xl:px-5.5
     `} ref={tributeDialog} aria-labelledby="tribute-title" tabIndex={-1}>
@@ -358,7 +358,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
         <p className="tribute-eyebrow mx-0 my-2 text-center text-[10px] tracking-[.24em] text-[#ccb98d] max-xl:my-0.5 compact-text-dialog:hidden">一笺追思 · 寄予山河</p>
         <h2 className={`
           m-0 text-center font-[SimSun,serif] text-[26px] leading-[1.5] tracking-[.18em] text-[#f5ecda]
-          max-xl:mb-2.5 max-xl:text-[22px] max-xl:leading-[1.4] compact-text-dialog:mb-1.5
+          max-xl:mb-2 max-xl:text-[22px] max-xl:leading-[1.4] compact-text-dialog:mb-1.5
         `} id="tribute-title">写下悼词</h2>
         <p className={`
           tribute-subtitle mx-0 mt-2 mb-7 hidden text-center text-[12px] text-[#b5bfb4] xl:block
@@ -399,7 +399,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
         <button className={`
           tribute-done mt-6.5 flex w-full cursor-pointer items-center justify-center gap-5 rounded-[10px] border
           border-[#edd7a5] bg-[linear-gradient(120deg,#ecdbb2,#ceb37b)] p-[13px] text-[13px] tracking-[.1em]
-          text-[#263b2d] shadow-[0_4px_18px_#0002] max-xl:mt-3 max-xl:p-2.5 compact-text-dialog:mt-2 hover:brightness-[1.06]
+          text-[#263b2d] shadow-[0_4px_18px_#0002] max-xl:mt-2.5 max-xl:p-2.5 compact-text-dialog:mt-2 hover:brightness-[1.06]
           focus-visible:outline-2 focus-visible:outline-[#dec58c] focus-visible:-outline-offset-3
           disabled:cursor-not-allowed disabled:opacity-45 disabled:filter-none
         `} type="submit" disabled={!tributeIsLongEnough || ritual !== "idle"}>献花祭奠 <span aria-hidden="true">→</span></button>
