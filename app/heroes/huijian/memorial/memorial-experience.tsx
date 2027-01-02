@@ -341,13 +341,13 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
     <dialog className={`
       ${textDialogClassName}
       tribute-dialog box-border xl:h-[456px] max-h-[calc(100dvh_-_32px)] w-[min(420px,calc(100%_-_36px))]
-      rounded-[20px] border border-[#cbb78255] bg-[radial-gradient(ellipse_at_50%_0%,#385044_0%,#1b332b_65%)] px-8 xl:py-9
+      rounded-[20px] border border-[#cbb78255] bg-[radial-gradient(ellipse_at_50%_0%,#385044_0%,#1b332b_65%)] px-8 xl:py-8
       text-[#fff5df] shadow-[0_32px_100px_#0007,inset_0_0_0_6px_#ffffff03] backdrop:bg-[rgba(5,18,14,.66)]
       backdrop:backdrop-blur-[7px] xl:motion-safe:open:animate-[tribute-appear_.25s_ease-out] max-xl:px-5.5
     `} ref={tributeDialog} aria-labelledby="tribute-title" tabIndex={-1}>
       <form className={`
         tribute-editor max-xl:flex max-xl:min-h-full max-xl:flex-col max-xl:justify-center-safe
-        max-xl:py-3 max-xl:[&>*]:shrink-0 compact-text-dialog:py-2
+        max-xl:py-2 max-xl:[&>*]:shrink-0 compact-text-dialog:py-1.5
       `} onSubmit={submitOffering}>
         <button className={`
           tribute-close absolute top-2.5 right-3 size-8 cursor-pointer rounded-full border-0 bg-transparent

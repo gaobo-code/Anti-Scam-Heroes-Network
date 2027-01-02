@@ -18,7 +18,8 @@ export const textDialogClassName = `
 `;
 
 export const textDialogTextareaClassName = `
-  max-xl:h-25 max-xl:max-h-[clamp(44px,calc(100cqh_-_136px),100px)] max-xl:[scroll-margin-block:8px]
+  max-xl:h-[var(--text-dialog-input-height,100px)] max-xl:[scroll-margin-block:8px]
+  max-xl:max-h-[max(44px,calc(100cqh_-_136px))]
 `;
 
 export function useTextDialog(
