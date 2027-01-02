@@ -145,7 +145,6 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
   const [visibleTribute, setVisibleTribute] = useState("");
   const ritualTimers = useRef<number[]>([]);
   const tributeDialog = useRef<HTMLDialogElement>(null);
-  const tributeViewportBeforeKeyboard = useRef<number | null>(null);
   useLegacyZhihuKeyboard(tributeDialog);
   const composingTribute = useRef(false);
   const stopMusic = useRef<(() => void) | null>(null);
@@ -191,16 +190,11 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
 
   useEffect(() => {
     const viewport = window.visualViewport;
-    const dialog = tributeDialog.current;
     const updateViewport = () => {
       const root = document.documentElement;
       const height = viewport?.height ?? window.innerHeight;
       root.style.setProperty("--memorial-viewport-height", `${height}px`);
       root.style.setProperty("--memorial-viewport-top", `${viewport?.offsetTop ?? 0}px`);
-      // Some WebView hosts shrink the layout viewport along with the visual viewport.
-      const fullHeight = Math.max(root.clientHeight, tributeViewportBeforeKeyboard.current ?? 0);
-      const keyboardVisible = dialog?.open && Math.abs((viewport?.scale ?? 1) - 1) < 0.01 && fullHeight - height >= 80;
-      dialog?.toggleAttribute("data-tribute-keyboard-visible", Boolean(keyboardVisible));
     };
     updateViewport();
     viewport?.addEventListener("resize", updateViewport);
@@ -210,9 +204,61 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
       viewport?.removeEventListener("resize", updateViewport);
       viewport?.removeEventListener("scroll", updateViewport);
       window.removeEventListener("resize", updateViewport);
-      dialog?.removeAttribute("data-tribute-keyboard-visible");
       document.documentElement.style.removeProperty("--memorial-viewport-height");
       document.documentElement.style.removeProperty("--memorial-viewport-top");
+    };
+  }, []);
+
+  useEffect(() => {
+    const dialog = tributeDialog.current;
+    if (!dialog) return;
+
+    const input = dialog.querySelector("textarea");
+    let previousTouch: Touch | undefined;
+    let touchStartedInDialog = false;
+
+    const keepTouchInsideDialog = (event: TouchEvent) => {
+      if (!dialog.open) return;
+
+      const touch = event.touches[0];
+      const lastTouch = previousTouch;
+      previousTouch = touch;
+
+      if (touchStartedInDialog && event.touches.length === 1 && lastTouch && touch) {
+        const deltaY = lastTouch.clientY - touch.clientY;
+        if (Math.abs(deltaY) > Math.abs(lastTouch.clientX - touch.clientX)) {
+          const scrollAreas = event.target === input ? [input, dialog] : [dialog];
+          const canScroll = scrollAreas.some((area) => area && (deltaY < 0
+            ? area.scrollTop > 0
+            : area.scrollTop + area.clientHeight < area.scrollHeight - 1));
+          if (canScroll) return;
+        }
+      }
+
+      if (event.cancelable) event.preventDefault();
+    };
+
+    const startTouch = (event: TouchEvent) => {
+      if (!dialog.open) return;
+
+      const touch = event.touches[0];
+      previousTouch = touch;
+      // A touch on the native backdrop can also report the dialog as its target.
+      const { left, right, top, bottom } = dialog.getBoundingClientRect();
+      touchStartedInDialog = Boolean(touch && event.target instanceof Node && dialog.contains(event.target) &&
+        touch.clientX >= left && touch.clientX <= right && touch.clientY >= top && touch.clientY <= bottom);
+      document.addEventListener("touchmove", keepTouchInsideDialog, { capture: true, passive: false });
+    };
+
+    const stopTouch = () => {
+      document.removeEventListener("touchmove", keepTouchInsideDialog, true);
+    };
+    document.addEventListener("touchstart", startTouch, { capture: true, passive: true });
+    dialog.addEventListener("close", stopTouch);
+    return () => {
+      document.removeEventListener("touchstart", startTouch, true);
+      dialog.removeEventListener("close", stopTouch);
+      stopTouch();
     };
   }, []);
 
@@ -228,8 +274,6 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
     const dialog = tributeDialog.current;
     if (!dialog || dialog.open) return;
 
-    tributeViewportBeforeKeyboard.current = window.visualViewport?.height ?? window.innerHeight;
-    dialog.removeAttribute("data-tribute-keyboard-visible");
     dialog.showModal();
     // Focus inside the initiating tap so mobile browsers can open the keyboard.
     dialog.querySelector("textarea")?.focus({ preventScroll: true });
@@ -378,15 +422,19 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
     </div>
     </aside>
     <dialog className={`
-      tribute-dialog fixed m-auto box-border max-h-[calc(100dvh_-_32px)] w-[min(420px,calc(100%_-_36px))]
-      rounded-[20px] border border-[#cbb78255] bg-[radial-gradient(ellipse_at_50%_0%,#385044_0%,#1b332b_65%)] p-8
+      tribute-dialog fixed m-auto box-border h-[456px] max-h-[calc(100dvh_-_32px)] w-[min(420px,calc(100%_-_36px))]
+      rounded-[20px] border border-[#cbb78255] bg-[radial-gradient(ellipse_at_50%_0%,#385044_0%,#1b332b_65%)] px-8 xl:py-9
       text-[#fff5df] shadow-[0_32px_100px_#0007,inset_0_0_0_6px_#ffffff03] backdrop:bg-[rgba(5,18,14,.66)]
-      backdrop:backdrop-blur-[7px] xl:motion-safe:open:animate-[tribute-appear_.25s_ease-out] max-xl:inset-0
-      max-xl:top-12 max-xl:max-h-[calc(100dvh_-_48px)] max-xl:overflow-y-auto max-xl:overscroll-contain
-      max-xl:px-5.5 max-xl:py-6 max-xl:[scroll-padding-block:12px]
-      max-xl:data-tribute-keyboard-visible:top-[calc(var(--memorial-viewport-top)_+_8px)]
-      max-xl:data-tribute-keyboard-visible:bottom-[max(8px,calc(100%_-_var(--memorial-viewport-top)_-_var(--memorial-viewport-height)_+_8px))]
-      max-xl:data-tribute-keyboard-visible:max-h-[calc(var(--memorial-viewport-height)_-_16px)]
+      backdrop:backdrop-blur-[7px] xl:motion-safe:open:animate-[tribute-appear_.25s_ease-out] max-xl:inset-x-0
+      overflow-x-hidden overflow-y-auto overscroll-contain max-xl:h-[344px]
+      max-xl:px-5.5 max-xl:[container:tribute-dialog/size] max-xl:[scroll-padding-block:12px]
+      max-xl:py-[clamp(8px,calc((var(--memorial-viewport-height,100dvh)_-_220px)_/_4),24px)]
+      max-xl:[&:not([data-legacy-zhihu-keyboard])]:top-[calc(var(--memorial-viewport-top,0px)_+_var(--memorial-viewport-height,100dvh)_/_2)]
+      max-xl:[&:not([data-legacy-zhihu-keyboard])]:bottom-auto
+      max-xl:[&:not([data-legacy-zhihu-keyboard])]:my-0
+      max-xl:[&:not([data-legacy-zhihu-keyboard])]:[translate:0_-50%]
+      max-xl:[&:not([data-legacy-zhihu-keyboard])]:max-h-[calc(var(--memorial-viewport-height,100dvh)_-_16px)]
+      max-xl:motion-safe:[&:not([data-legacy-zhihu-keyboard])]:[transition:top_160ms_ease-out]
       max-xl:data-legacy-zhihu-keyboard:[--legacy-zhihu-keyboard-gap:4px] max-xl:data-legacy-zhihu-keyboard:pb-3
     `} ref={tributeDialog} aria-labelledby="tribute-title" tabIndex={-1}>
       <form className="tribute-editor" onSubmit={submitOffering}>
@@ -394,22 +442,28 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
           tribute-close absolute top-2.5 right-3 size-8 cursor-pointer rounded-full border-0 bg-transparent
           font-[sans-serif] text-[24px] leading-none text-[#ddd5c3] hover:bg-[#ffffff10] focus-visible:outline-2
           focus-visible:outline-[#dec58c] focus-visible:-outline-offset-3
-        `} type="button" onClick={() => tributeDialog.current?.close()} aria-label="关闭悼词窗口">×</button><div className={`tribute-ornament text-center text-[32px] leading-[1.2] text-[#dec58c] max-xl:text-[22px]`} aria-hidden="true">✧</div><p className={`tribute-eyebrow mx-0 my-3 text-center text-[10px] tracking-[.24em] text-[#ccb98d] max-xl:my-[5px]`}>一笺追思 · 寄予山河</p><h2 className={`
+        `} type="button" onClick={() => tributeDialog.current?.close()} aria-label="关闭悼词窗口">×</button>
+        <div className="tribute-ornament text-center text-[32px] leading-[1.2] text-[#dec58c] max-xl:text-[22px]" aria-hidden="true">✧</div>
+        <p className="tribute-eyebrow mx-0 my-2 text-center text-[10px] tracking-[.24em] text-[#ccb98d] max-xl:my-[5px]">一笺追思 · 寄予山河</p>
+        <h2 className={`
           m-0 text-center font-[SimSun,serif] text-[26px] leading-[1.5] tracking-[.18em] text-[#f5ecda] max-xl:mb-4
           max-xl:text-[22px]
-        `} id="tribute-title">写下悼词</h2><p className={`
-          tribute-subtitle tribute-desktop-detail mt-2.5 mr-0 mb-6.5 ml-0 text-center text-[12px] text-[#b5bfb4]
-          max-xl:mt-1.5 max-xl:mb-4 hidden xl:block
+        `} id="tribute-title">写下悼词</h2>
+        <p className={`
+          tribute-subtitle mx-0 mt-2 mb-7 hidden text-center text-[12px] text-[#b5bfb4] xl:block
         `}>把未尽的话，轻轻留在这里。</p>
         <label className={`
           tribute-input col-span-full grid gap-2.5 p-0 text-[11px] tracking-[.06em] text-[#d8d3c2] [&_small]:text-right
-          [&_small]:text-[10px] [&_small]:text-[#a1b0a3]
+          [&_small]:text-[10px] [&_small]:text-[#a1b0a3] xl:gap-2
         `} htmlFor="memorial-tribute">
-          <span className={`tribute-input-heading flex items-end justify-between gap-3 xl:[&_>_small]:hidden`}><span>悼词（至少 {minimumTributeLength} 字）</span><small>{tribute.length}/40</small></span>
+          <span className="tribute-input-heading flex items-end justify-between gap-3">
+            <span>悼词（至少 {minimumTributeLength} 字）</span>
+            <small>{tribute.length}/40</small>
+          </span>
           
           <textarea
             className={`
-              box-border w-full resize-none rounded-[10px] border border-[#d5bd8440] bg-[#11251f]
+              box-border w-full resize-none overflow-y-auto rounded-[10px] border border-[#d5bd8440] bg-[#11251f]
               bg-[linear-gradient(#ffffff04,#ffffff04)] px-3.5 py-[13px] font-[SimSun,serif] text-[16px] leading-[1.9]
               text-[#f5ecda] caret-[#dec58c] placeholder:text-[#819489] focus-visible:outline focus-visible:outline-[#dec58c]
               focus-visible:outline-offset-2 max-xl:px-3 max-xl:py-2.5 max-xl:leading-[1.7] max-xl:[scroll-margin-block:12px]
@@ -429,10 +483,9 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
             rows={3}
             placeholder="英名长存，山河铭记。"
           />
-          <small className={`tribute-desktop-detail hidden xl:block`}>{tribute.length}/40 · 祭奠时将展示悼词</small>
         </label>
         <button className={`
-          tribute-done mt-6 flex w-full cursor-pointer items-center justify-center gap-5 rounded-[10px] border
+          tribute-done mt-6.5 flex w-full cursor-pointer items-center justify-center gap-5 rounded-[10px] border
           border-[#edd7a5] bg-[linear-gradient(120deg,#ecdbb2,#ceb37b)] p-[13px] text-[13px] tracking-[.1em]
           text-[#263b2d] shadow-[0_4px_18px_#0002] max-xl:mt-4 max-xl:p-[11px] hover:brightness-[1.06]
           max-xl:[.tribute-dialog[data-legacy-zhihu-keyboard]_&]:mt-2
