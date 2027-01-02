@@ -377,8 +377,8 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
               ${textDialogTextareaClassName}
               box-border w-full resize-none overflow-y-auto rounded-[10px] border border-[#d5bd8440] bg-[#11251f]
               bg-[linear-gradient(#ffffff04,#ffffff04)] px-3.5 py-[13px] font-[SimSun,serif] text-[16px] leading-[1.9]
-              text-[#f5ecda] caret-[#dec58c] placeholder:text-[#819489] focus-visible:outline focus-visible:outline-[#dec58c]
-              focus-visible:outline-offset-2 max-xl:px-3 max-xl:py-2 max-xl:leading-[1.7] compact-text-dialog:py-1.5
+              text-[#f5ecda] caret-[#dec58c] placeholder:text-[#819489] focus:border-[#dec58c] focus:outline-hidden
+              max-xl:px-3 max-xl:py-2 max-xl:leading-[1.7] compact-text-dialog:py-1.5
             `}
             id="memorial-tribute"
             aria-label={`悼词（${minimumTributeLength}–40 字）`}
