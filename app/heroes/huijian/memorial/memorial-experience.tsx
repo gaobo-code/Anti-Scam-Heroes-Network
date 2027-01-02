@@ -347,7 +347,7 @@ function MemorialVisit({ initialFlowers, onSceneStatus }: {
     `} ref={tributeDialog} aria-labelledby="tribute-title" tabIndex={-1}>
       <form className={`
         tribute-editor max-xl:flex max-xl:min-h-full max-xl:flex-col max-xl:justify-center-safe
-        max-xl:py-1.5 max-xl:[&>*]:shrink-0 compact-text-dialog:py-1
+        max-xl:py-1 max-xl:[&>*]:shrink-0 compact-text-dialog:py-0.5
       `} onSubmit={submitOffering}>
         <button className={`
           tribute-close absolute top-2.5 right-3 size-8 cursor-pointer rounded-full border-0 bg-transparent
